@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sportas darbe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B1714">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --paper:#1B1714; --paper2:#2B241F; --card:#241E1A;
+  --ink:#E9DCC7; --ink-soft:#9C8B76;
+  --sanguine:#D9542B; --verdigris:#A3B18A; --amber:#E8792B;
+  --lung-dark:#0E0B09; --lung-light:#FFD9A8;
+  --onacc:#1B1714; --skin:#A87656; --cloth:#5E4A3C; --boyc:#3C4327; --girlc:#6A5524; --shorts:#2F3A44; --line:#2A1A10; --shade:#2A1A10; --hair:#3A271B;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  font-size:17px; line-height:1.5; min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.08), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.08), transparent 60%);
+}
+main{max-width:440px;margin:0 auto;padding:14px 16px 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--sanguine);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.value{font-size:32px;line-height:1.1;font-style:italic}
+.value-note{font-size:14px;color:var(--ink-soft)}
+.money{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:2px}
+.lbl{font-size:.68em;opacity:.85;letter-spacing:.02em}
+.stagewrap{position:relative}
+.stageinfo{position:absolute;left:8px;top:3px;font-size:12.5px;font-style:italic;line-height:1.25;opacity:.65;pointer-events:none}
+.stagepace{position:absolute;left:0;right:0;bottom:6px;text-align:center;pointer-events:none}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-style:italic;opacity:.7;line-height:1.2;margin-bottom:2px}
+.lvl{font-size:14px;color:var(--ink-soft);margin-top:4px;display:flex;align-items:center;gap:8px}
+.lvlbar{display:inline-block;width:90px;height:5px;border-radius:3px;background:var(--paper2);overflow:hidden}
+.lvlbar b{display:block;height:100%;width:0;background:var(--amber)}
+.pace{font-size:13.5px;color:var(--ink);margin-top:3px;display:flex;align-items:center;gap:6px}
+.pace b{font-weight:700;letter-spacing:.01em}
+.pace b.great{color:#3FB25E}.pace b.ok{color:#E2AE1E}.pace b.bad{color:#E5392B}
+.lvlup{text-align:center}
+.lvlup .big{font-size:44px;line-height:1.1;font-style:italic;margin:4px 0}
+.lvlup .say{font-size:20px;margin:14px 0 4px;font-style:italic}
+.money-today{font-size:14px;opacity:.7;margin-left:4px}
+.move{
+  align-self:center;border:1.5px solid var(--sanguine);background:var(--sanguine);color:var(--onacc);
+  border-radius:16px 11px 16px 10px;padding:12px 22px;font-size:20px;font-style:italic;min-height:48px
+}
+.ex{display:block;width:100%;text-align:left;border:1px solid var(--ink-soft);background:transparent;border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.ex small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.35;margin-top:2px}
+.sec-h{font-size:15px;color:var(--ink-soft);margin:16px 0 8px;letter-spacing:.02em}
+.routine{border:1.5px solid var(--sanguine);border-radius:14px;padding:12px 14px;margin:0 0 6px}
+.routine b{font-weight:normal;font-size:19px}
+.routine small{display:block;color:var(--ink-soft);font-size:13px;margin:2px 0 10px}
+.go{width:100%;border:0;background:var(--sanguine);color:var(--onacc);border-radius:12px;padding:13px;font-size:18px;font-style:italic;min-height:48px}
+.ex .reps{display:block;font-size:14px;color:var(--sanguine);margin-top:2px}
+.ex.done{opacity:.55}
+.ex .ok{float:right;color:var(--verdigris)}
+.timer{text-align:center}
+.timer .cnt{font-size:13px;color:var(--ink-soft);letter-spacing:.05em}
+.timer h3{margin:4px 0 6px !important}
+.timer .now{font-size:14px;color:var(--sanguine);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.timer.rest .clock{color:var(--verdigris)}
+.timer.rest .bar i{background:var(--verdigris)}
+.timer .tfig{display:block;width:160px;height:150px;margin:0 auto 4px}
+.timer .clock{font-size:64px;line-height:1;font-variant-numeric:tabular-nums;font-style:italic}
+.timer .bar{height:5px;background:var(--paper2);border-radius:3px;margin:12px 0 8px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--sanguine);width:0}
+.timer .cue{font-size:15px;color:var(--ink-soft);min-height:66px;margin:6px 0}
+.timer .ctl{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.timer .ctl button{border:1.5px solid var(--ink);background:transparent;border-radius:12px;min-width:56px;min-height:48px;font-size:17px}
+.timer .ctl .main{background:var(--ink);color:var(--paper);min-width:110px}
+.timer .up{font-size:14px;color:var(--ink-soft)}
+.offbox{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 10px;color:var(--ink)}
+.offbox input{width:20px;height:20px;accent-color:var(--verdigris)}
+.offbox small{color:var(--ink-soft);font-size:12.5px}
+.timer .offbox{justify-content:center;margin:10px 0 0}
+.credit{width:100%;margin-top:8px;border:1.5px solid var(--verdigris);background:transparent;color:var(--verdigris);border-radius:12px;padding:11px;font-size:16px;min-height:46px}
+.backup{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink-soft)}
+.backup .row button{flex:1}
+.linkbtn{border:0;background:transparent;color:var(--ink-soft);text-decoration:underline;padding:6px 0;font-size:15px}
+#wordLine{display:block;width:calc(100% + 20px);height:auto;margin:8px -10px 0}
+
+#stage{display:block;width:100%;height:auto;margin:6px 0 0;touch-action:manipulation}
+#stage .zone{cursor:pointer}
+
+.scrub{margin:0 0 16px}
+.scrub input{width:100%;accent-color:var(--amber);margin:0}
+.scrub-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-soft)}
+.scrub-row button{border:1px solid var(--ink-soft);background:transparent;border-radius:8px;padding:4px 10px;font-size:14px}
+.scrub-row button[hidden]{display:none}
+
+.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.habit{
+  border:1.5px solid var(--ink-soft);background:transparent;border-radius:14px 10px 14px 9px;
+  min-height:72px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:14px;line-height:1.2;text-align:center
+}
+.habit b{font-weight:normal;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.habit.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.habit.on b{color:var(--paper2)}
+
+.mood{margin:16px 0 4px}
+.mood p{margin:0 0 6px;font-size:15px;color:var(--ink-soft)}
+.mood-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mood-row button{border:1px solid var(--ink-soft);background:transparent;border-radius:10px;padding:8px 0;font-size:13px}
+.mood-row button.on{background:var(--ink);color:var(--paper)}
+
+details{border-top:1px solid var(--ink-soft);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--ink-soft)}
+summary{cursor:pointer;padding:12px 0;font-size:19px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--ink-soft)}
+details[open] summary::after{content:"–"}
+.sec{padding:0 0 16px}
+.hint{font-size:14px;color:var(--ink-soft);margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+label{font-size:14px;color:var(--ink-soft)}
+input,select{
+  font:inherit;font-size:16px;color:var(--ink);background:var(--card);
+  border:1px solid var(--ink-soft);border-radius:8px;padding:8px 10px
+}
+input[type=number]{width:90px}
+input[type=range]{width:100%;padding:0;background:transparent;border:0;accent-color:var(--sanguine)}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 14px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--paper2)}
+.item:last-child{border-bottom:0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.x{border:0;background:transparent;color:var(--ink-soft);font-size:20px;padding:4px 8px}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.goal input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--verdigris)}
+.goal.done span{text-decoration:line-through;color:var(--ink-soft)}
+.notice{background:var(--sanguine);color:var(--onacc);padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:10px;display:none}
+
+dialog{
+  border:1.5px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);
+  padding:18px;width:min(92vw,380px)
+}
+dialog::backdrop{background:rgba(20,14,8,.45)}
+dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
+.mins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.mins button{border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:12px 0}
+.dlg-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.stagepace.pace{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+  <div class="notice" id="notice"></div>
+
+  <div class="top">
+    <div>
+      <div class="money"><small class="lbl">Gold</small> <span id="totalValue">0,00 €</span> <span class="money-today" id="todayValue">+0,00 €</span></div>
+      <div class="money"><small class="lbl">XP</small> <span id="xpTotal">0</span> <span class="money-today" id="xpToday">+0</span></div>
+    </div>
+    <button class="move" id="moveBtn">Judėk</button>
+  </div>
+  <svg id="wordLine" viewBox="0 0 340 27" aria-label="Būsenų progresas"></svg>
+
+  <div class="stagewrap">
+    <svg id="stage" viewBox="0 -45 340 405" role="img" aria-label="Tavo avataras"></svg>
+    <div class="stageinfo"><div><small class="lbl">Day</small> <span id="dayLabel">1 / 143</span></div><div id="lvlBig">Lvl 1/30</div></div>
+    <div class="stagepace pace" style="justify-content:center">Tempas: <b id="paceWord">Geras</b></div>
+  </div>
+
+  <div class="scrub">
+    <input type="range" id="progress" min="0" max="100" value="0" aria-label="Formos peržiūra">
+    <div class="scrub-row">
+      <span id="progLabel">Forma: 0%</span>
+    </div>
+  </div>
+
+  <div class="habits">
+    <button class="habit" data-habit="food"><span>Sveiki pietūs</span><b id="s-food">0 d.</b></button>
+    <button class="habit" data-habit="nofap"><span>NFP</span><b id="s-nofap">0 d.</b></button>
+    <button class="habit" data-habit="smoke"><span>Nerūkiau</span><b id="s-smoke">0 d.</b></button>
+  </div>
+
+
+  <details>
+    <summary>Kūnas ir traumos</summary>
+    <div class="sec">
+      <p class="hint">Pažymėk, kas skauda. Kartą per savaitę atnaujink skausmą — taškas ant avataro keis spalvą nuo raudonos iki žalios. Paspausk tašką ant avataro, kad greitai atnaujintum.</p>
+      <div class="row">
+        <select id="zoneSel"></select>
+        <input id="zoneName" placeholder="Pastaba (pvz. senas patempimas)" style="flex:1;min-width:150px">
+      </div>
+      <label for="zonePain">Skausmas: <span id="zonePainVal">5</span>/10</label>
+      <input type="range" id="zonePain" min="0" max="10" value="5">
+      <div class="row"><button class="btn" id="addZone">Pridėti traumą</button></div>
+      <div id="zoneList"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Svoris ir sudėtis</summary>
+    <div class="sec">
+      <p class="hint">Sverkis kartą per savaitę, tą pačią dieną ir valandą. Riebalų ir raumenų procentus įvesk, jei turi svarstykles, kurios juos rodo.</p>
+      <div class="row">
+        <input type="number" id="wKg" step="0.1" placeholder="kg">
+        <input type="number" id="wFat" step="0.1" placeholder="riebalai %">
+        <input type="number" id="wMus" step="0.1" placeholder="raumenys %">
+      </div>
+      <div class="row"><button class="btn" id="addWeight">Įrašyti</button></div>
+      <svg id="spark" viewBox="0 0 300 70" style="width:100%;height:70px;display:none"></svg>
+      <div id="weightList"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Tikslai 90 dienų</summary>
+    <div class="sec">
+      <div id="goalList"></div>
+      <div class="row">
+        <input id="goalText" placeholder="Naujas tikslas" style="flex:1">
+        <button class="btn" id="addGoal">Pridėti</button>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Nustatymai</summary>
+    <div class="sec">
+      <label class="offbox" style="margin-top:6px"><input type="checkbox" id="devChk"> Kūrėjo peržiūra <small>(slankiklis iki 100 %, neatšoka)</small></label>
+      <label for="smokePrev">Peržiūra: kaip atrodo praleistos „Nerūkiau“ dienos</label>
+      <select id="smokePrev" style="width:100%;margin:4px 0 14px"><option value="">Tikri duomenys</option><option value="1">1 diena</option><option value="3">3 dienos iš eilės</option><option value="5">5 dienos iš eilės</option><option value="7">7 dienos iš eilės</option></select>
+      <label for="editDate">Redaguoti dieną</label>
+      <input type="date" id="editDate" style="width:100%;margin:4px 0 8px">
+      <div id="editBox" style="margin-bottom:14px"></div>
+      <div class="row"><label for="smokedBefore" style="flex:1">Rūkiau dienų iš eilės prieš pradžią</label><input type="number" id="smokedBefore" min="0" step="1"></div>
+      <label for="offDate">Mano laisvos dienos (neįskaičiuojamos į savaitės ir mėnesio priedus)</label>
+      <div class="row"><input type="date" id="offDate"><button class="btn ghost" id="addOff">Pridėti</button></div>
+      <div id="offList" style="margin-bottom:12px"></div>
+      <p class="hint">Uždarbis: rutina 1,50 €, kiekvienas papildomas pratimas 0,50 €. Diena su rutina ir 3 papildomais +15 %, su 5 papildomais +20 %. Visa savaitė su rutina +10 %, su rutina ir 3 papildomais kasdien +15 %. Visas mėnuo su rutina kiekvieną darbo dieną +15 %. Lietuvos valstybinės šventės nelaikomos darbo dienomis.</p>
+      <div class="row"><label for="startDate" style="flex:1">Pradžios data</label><input type="date" id="startDate"></div>
+      <div class="row"><label for="endDate" style="flex:1">Pabaigos data</label><input type="date" id="endDate"></div>
+      <label for="wordsFrom">Būsenos, iš kurių išeini (per kablelį)</label>
+      <input id="wordsFrom" style="width:100%;margin:4px 0 10px">
+      <label for="wordsTo">Būsenos, į kurias eini</label>
+      <input id="wordsTo" style="width:100%;margin:4px 0 14px">
+      <div class="row" style="margin-top:20px"><button class="btn ghost" id="reset">Ištrinti visus duomenis</button></div>
+    </div>
+  </details>
+  <div class="backup">
+    <p class="hint" style="margin:0 0 8px">Prieš atnaujindamas programėlę nusikopijuok duomenis, o naujoje versijoje juos įkelk.</p>
+    <div class="row"><button class="btn ghost" id="exportBtn">Kopijuoti mano duomenis</button><button class="btn ghost" id="importBtn">Įkelti duomenis</button></div>
+    <p class="hint" id="backupMsg" role="status"></p>
+  </div>
+</main>
+
+<dialog id="dlgData">
+  <h3 id="dataTitle">Duomenys</h3>
+  <p class="hint" id="dataHint"></p>
+  <textarea id="dataText" rows="7" style="width:100%;font:13px/1.35 ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);border:1px solid var(--ink-soft);border-radius:8px;padding:8px"></textarea>
+  <div class="dlg-actions">
+    <button class="btn ghost" id="dataClose">Uždaryti</button>
+    <button class="btn" id="dataGo">Įkelti</button>
+  </div>
+</dialog>
+
+<dialog id="dlgMove">
+  <div id="moveBody"></div>
+  <p class="hint" id="workToday"></p>
+  <div class="dlg-actions">
+    <span></span>
+    <button class="btn" id="closeWork">Uždaryti</button>
+  </div>
+</dialog>
+
+<dialog id="dlgZone">
+  <h3 id="zTitle">Trauma</h3>
+  <label for="zPain">Skausmas šiandien: <span id="zPainVal">5</span>/10</label>
+  <input type="range" id="zPain" min="0" max="10">
+  <p class="hint" id="zHist"></p>
+  <div class="dlg-actions">
+    <button class="btn ghost" id="zCancel">Uždaryti</button>
+    <button class="btn" id="zSave">Išsaugoti</button>
+  </div>
+</dialog>
+
+<script>
+const KEY = 'sportas-darbe:state';
+const $ = s => document.querySelector(s);
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2,'0');
+const dk = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey = k => new Date(k + 'T12:00:00');
+const addDays = (k,n) => { const d = fromKey(k); d.setDate(d.getDate()+n); return dk(d); };
+const today = () => dk(new Date());
+const daysBetween = (a,b) => Math.round((fromKey(b)-fromKey(a))/86400000);
+const mondayKey = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay()+6)%7); return dk(d); };
+const eur = v => v.toFixed(2).replace('.',',') + ' €';
+
+/* ---------- state ---------- */
+function defaults(){
+  return {
+    start: '2026-12-14', startFixed: true, smokedBefore: 1, end: '2027-05-05', daysOff: ['2027-02-02','2027-02-03'], wage: 7, streakPct: 5, streakCap: 50, fullPct: 20,
+    workouts: [], habits: {food:[], nofap:[], smoke:[]},
+    mood: {}, injuries: [], weights: [],
+    words: {from:['Apatija','Liūdesys','Nerimas'], to:['Aiškumas','Džiaugsmas','Ramybė']}, wordsV2: true, wordsV3: true, wordsV4: true,
+    goals: [
+      {t:'30 d.: 20 treniruočių darbe', done:false},
+      {t:'60 d.: 30 dienų be rūkymo', done:false},
+      {t:'90 d.: tvirtai iškelti vaiką virš galvos ir išlaikyti', done:false}
+    ]
+  };
+}
+let state = defaults();
+let canSave = true;
+let preview = null;
+let smokePreview = null;   // settings: preview of missed no-smoking days      // 0..1 override from the slider under the image
+
+async function load(){
+  try{
+    let raw;
+    if(window.storage){ const r = await window.storage.get(KEY, false); raw = r.value; }
+    else { raw = window.localStorage.getItem(KEY); if(!raw) throw {code:'none'}; }
+    const s = JSON.parse(raw);
+    state = Object.assign(defaults(), s);
+    state.habits = Object.assign(defaults().habits, s.habits || {});
+    if(s.smokedBefore === undefined) state.smokedBefore = 1;
+    if(!s.wordsV4){ state.words = defaults().words; state.wordsV2 = state.wordsV3 = state.wordsV4 = true; setTimeout(save, 0); }
+    if(!s.startFixed){                       // fresh start on 14 Dec: drop test entries from the sketching days
+      const D = '2026-12-14';
+      state.start = D; state.startFixed = true;
+      state.workouts = state.workouts.filter(w=>w.d>=D);
+      for(const h in state.habits) state.habits[h] = state.habits[h].filter(d=>d>=D);
+      setTimeout(save, 0);
+    }
+  }catch(e){
+    if(e && e.code === 'read_failed'){
+      canSave = false;
+      const n = $('#notice');
+      n.textContent = 'Nepavyko įkelti išsaugotų duomenų. Kad jų neperrašyčiau, šioje sesijoje pakeitimai nebus saugomi. Atidaryk programėlę iš naujo.';
+      n.style.display = 'block';
+    }
+  }
+  fillSettings();
+  if(state.lastLevel === undefined) state.lastLevel = xpData().level;
+  render();
+}
+async function save(){
+  if(!canSave) return;
+  if(window.storage){
+    try{ await window.storage.set(KEY, JSON.stringify(state), false); }
+    catch(e){ console.error('Storage error', e); }
+  } else {
+    try{ window.localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}   // only used outside Claude
+  }
+}
+// XP per day: routine 20, each extra exercise 10 (max 5), healthy lunch 10, NFP 15, no smoking 15
+const MAX_LEVEL = 30, XP_TOTAL = 8900;
+const xpFor = n => n <= 1 ? 0 : Math.round(XP_TOTAL * Math.pow((n-1)/(MAX_LEVEL-1), 1.25));   // a bit more needed for every next level
+const TITLES = [[3,'Drąsus'],[5,'Ryžtingas'],[10,'Atkaklus'],[12,'Kantrus'],[14,'Save mylintis'],[16,'Sąžiningas'],[18,'Pasitikintis'],[20,'Atsidavęs'],[23,'Disciplinuotas'],[25,'Tvirtas'],[27,'Sveikas'],[29,'Įkvepiantis'],[30,'Vyras']];
+const titleFor = n => (TITLES.filter(t => t[0] <= n).pop() || [0,''])[1];
+// exercise XP for one day: routine 20, extras 10 each (max 5); done outside work time = +50 %
+function exerciseXP(k){
+  const r9 = state.workouts.filter(w => w.d === k && w.ex === 'r9');
+  const ex = {};
+  state.workouts.forEach(w => { if(w.d === k && w.ex && w.ex !== 'r9') ex[w.ex] = ex[w.ex] || !!w.off; });
+  const r9xp = r9.length ? (r9.some(w => w.off) ? 30 : 20) : 0;
+  const exVals = Object.values(ex).map(off => off ? 15 : 10).sort((a,b) => b-a).slice(0,5);
+  return r9xp + exVals.reduce((a,b) => a+b, 0);
+}
+function xpData(){
+  let xp = 0;
+  [...new Set(state.workouts.map(w => w.d))].forEach(k => xp += exerciseXP(k));
+  xp += 10*state.habits.food.length + 15*state.habits.nofap.length + 15*state.habits.smoke.length;
+  let level = 1; while(level < MAX_LEVEL && xp >= xpFor(level+1)) level++;
+  const a = xpFor(level), b = level < MAX_LEVEL ? xpFor(level+1) : a;
+  return {xp, level, title: titleFor(level), frac: b > a ? (xp - a)/(b - a) : 1};
+}
+const KID_SAYS = {   // level: [text, 'boy' | 'girl' | 'both']
+  1:['Tėti, pradedam!','boy'], 2:['Tėti, tu stiprus!','girl'], 3:['Tėti, aš irgi noriu sportuoti su tavim!','boy'],
+  4:['Tėti, pakelk mane!','girl'], 5:['Tu geriausias tėtis!','boy'], 6:['Tėti, aš tave myliu!','girl'],
+  7:['Tėti, tavo raumenys auga!','boy'], 8:['Tėti, apkabink mane!','girl'], 9:['Kai užaugsiu, būsiu kaip tu!','boy'],
+  10:['Tėti, tu kaip superherojus!','girl'], 11:['Tėti, lenktyniaukim!','boy'], 12:['Tėti, pagauk mane!','girl'],
+  13:['Tėti, nesustok, tau puikiai sekasi!','boy'], 14:['Tėti, tu šviesus kaip saulytė!','girl'], 15:['Aš didžiuojuosi tavimi, tėti!','boy'],
+  16:['Tėti, eime žaisti lauke!','girl'], 17:['Tėti, tu niekada nepasiduodi!','boy'], 18:['Tėti, tu vis daugiau juokiesi!','girl'],
+  19:['Tėti, tu tvirtas kaip ąžuolas!','boy'], 20:['Tėti, pakelk mus abu!','girl'], 21:['Tėti, išmokyk mane būti stipriu!','boy'],
+  22:['Tėti, man su tavim smagiausia!','girl'], 23:['Tėti, tu laikai savo žodį!','boy'], 24:['Tėti, tu mano didvyris!','girl'],
+  25:['Tėti, tu mums rodai kelią!','boy'], 26:['Tėti, nešk mane ant pečių!','girl'], 27:['Tėti, tu jau beveik viršūnėje!','boy'],
+  28:['Tėti, tu gražiausiai šypsaisi!','girl'], 29:['Tėti, mes visada su tavim!','boy'], 30:['Tėti, tu tai padarei! Mes tave mylim!','both']
+};
+function xpOn(k){
+  return exerciseXP(k) + (state.habits.food.includes(k) ? 10 : 0) + (state.habits.nofap.includes(k) ? 15 : 0) + (state.habits.smoke.includes(k) ? 15 : 0);
+}
+function checkLevelUp(){
+  const x = xpData();
+  state.levelUps = state.levelUps || {};
+  if(state.lastLevel === undefined){ state.lastLevel = x.level; return; }
+  if(x.level > state.lastLevel){ for(let n = state.lastLevel + 1; n <= x.level; n++) state.levelUps[n] = today(); }
+  state.lastLevel = x.level;
+}
+// pace towards level 30 by the last day: compare XP with a "good plan" schedule (routine + 3 extras on workdays, habits daily)
+function pace(xp){
+  const plan = k => 40 + (isWorkday(k) ? 50 : 0);
+  let all = 0, soFar = 0; const t = today();
+  for(let k = state.start; k <= state.end; k = addDays(k,1)){ const v = plan(k); all += v; if(k < t) soFar += v; }
+  const target = soFar * XP_TOTAL / all;
+  if(target < 1) return {txt:'Geras', cls:'ok'};
+  const r = xp / target;
+  if(r >= 1.08) return {txt:'Puikus', cls:'great'};
+  if(r >= 0.9) return {txt:'Geras', cls:'ok'};
+  return {txt:'Susikaupk', cls:'bad'};
+}
+function commit(){ checkLevelUp(); render(); save(); }
+
+/* ---------- metrics ---------- */
+function gauge(dates, gain, decay){
+  const set = new Set(dates), t = today();
+  let k = state.start > addDays(t,-180) ? state.start : addDays(t,-180);
+  let v = 0;
+  while(k <= t){
+    if(set.has(k)) v = Math.min(1, v + gain);
+    else if(k !== t) v *= decay;           // missed days fade slowly, not reset
+    k = addDays(k,1);
+  }
+  return v;
+}
+function streak(dates){
+  const set = new Set(dates); let k = today(), n = 0;
+  if(!set.has(k)) k = addDays(k,-1);
+  while(set.has(k)){ n++; k = addDays(k,-1); }
+  return n;
+}
+function metrics(){
+  const sportDays = [...new Set(state.workouts.map(w=>w.d))];
+  const m = {
+    sport: gauge(sportDays, 0.08, 0.93),
+    food:  gauge(state.habits.food, 0.10, 0.90),
+    nofap: gauge(state.habits.nofap, 1/30, 0.90),
+    smoke: gauge(state.habits.smoke, 1/45, 0.85)
+  };
+  m.L = 0.4*m.sport + 0.2*m.food + 0.2*m.nofap + 0.2*m.smoke;
+  // recent unmarked "Nerūkiau" days (yesterday counts most) -> red spots on the lungs
+  const sset = new Set(state.habits.smoke); let miss = 0;
+  const firstCounted = addDays(state.start, -(state.smokedBefore || 0));   // days smoked right before the start count too
+  [1,2,3].forEach((n,i) => { const k = addDays(today(), -n); if(k >= firstCounted && !sset.has(k)) miss += [1, 0.55, 0.25][i]; });
+  m.smokeMiss = clamp(miss);
+  let run = 0; for(let n = 1; n < 400; n++){ const k = addDays(today(), -n); if(k < firstCounted || sset.has(k)) break; run++; }
+  m.missRun = run;
+  m.real = m.L;
+  if(preview !== null){ m.L = preview; m.sport=m.food=m.nofap=m.smoke=preview; m.smokeMiss = 0; m.missRun = 0; }
+  if(smokePreview !== null){ m.missRun = smokePreview; m.smokeMiss = smokePreview > 0 ? 1 : 0; }
+  m.mood = m.L;
+  return m;
+}
+// ---------- money ----------
+// Day:   9-min routine = 1.50 €, each extra exercise (counted once per day) = 0.50 €
+//        routine + at least 3 extras: +15 % on the day; routine + at least 5 extras: +20 % instead
+// Week:  routine on every workday (Mon–Fri, Lithuanian public holidays excluded): +10 % on the week's sum; routine + 3 extras on every workday: +15 % instead
+// Month: routine on every workday of the calendar month: +15 % on the month's sum
+const PRICE_ROUTINE = 1.5, PRICE_EXTRA = 0.5;
+// Lithuanian public holidays (days off): fixed dates + Easter Sunday and Monday
+function easterKey(y){
+  const a = y%19, b = Math.floor(y/100), c = y%100, d = Math.floor(b/4), e = b%4, f = Math.floor((b+8)/25), g = Math.floor((b-f+1)/3);
+  const h = (19*a + b - d - g + 15) % 30, i = Math.floor(c/4), k = c%4, l = (32 + 2*e + 2*i - h - k) % 7, m = Math.floor((a + 11*h + 22*l)/451);
+  const month = Math.floor((h + l - 7*m + 114)/31), day = ((h + l - 7*m + 114) % 31) + 1;
+  return `${y}-${pad(month)}-${pad(day)}`;
+}
+const holidayCache = {};
+function isHoliday(k){
+  const y = +k.slice(0,4);
+  if(!holidayCache[y]){
+    const fixed = ['01-01','02-16','03-11','05-01','06-24','07-06','08-15','11-01','11-02','12-24','12-25','12-26'].map(md => `${y}-${md}`);
+    const e = easterKey(y);
+    holidayCache[y] = new Set([...fixed, e, addDays(e, 1)]);
+  }
+  return holidayCache[y].has(k);
+}
+const isWorkday = k => { const g = fromKey(k).getDay(); return g >= 1 && g <= 5 && !isHoliday(k) && !(state.daysOff || []).includes(k); };
+function earnings(){
+  const byDay = {};
+  state.workouts.forEach(w => {
+    if(!w.ex) return;
+    const o = byDay[w.d] || (byDay[w.d] = {r9:false, r9Paid:false, extras:new Set(), paid:new Set()});
+    if(w.ex === 'r9'){ o.r9 = true; if(!w.off) o.r9Paid = true; }
+    else { o.extras.add(w.ex); if(!w.off) o.paid.add(w.ex); }
+  });
+  const days = {};
+  for(const d in byDay){
+    const o = byDay[d], n = o.extras.size, np = o.paid.size;
+    const base = (o.r9Paid ? PRICE_ROUTINE : 0) + np*PRICE_EXTRA;                 // only work-time exercises earn gold
+    const pct = o.r9Paid && np >= 5 ? 20 : (o.r9Paid && np >= 3 ? 15 : 0);
+    days[d] = {r9:o.r9, n, r9Paid:o.r9Paid, np, base, pct, value: base*(1 + pct/100)};
+  }
+  const t = today(), last = state.end;
+  const done = (k, full) => days[k] && days[k].r9 && (!full || days[k].n >= 3);
+  // periods: weeks (Mon–Sun) and calendar months within the programme
+  const weeks = {}, months = {};
+  for(let k = state.start; k <= last; k = addDays(k,1)){
+    const dt = fromKey(k), wk = addDays(k, -((dt.getDay()+6)%7)), mo = k.slice(0,7);
+    (weeks[wk] = weeks[wk] || []).push(k); (months[mo] = months[mo] || []).push(k);
+  }
+  const sumOf = ks => ks.reduce((a,k) => a + (days[k] ? days[k].value : 0), 0);
+  const bonuses = [];
+  for(const wk in weeks){
+    const ks = weeks[wk], wd = ks.filter(isWorkday); if(!wd.length) continue;
+    if(wd.every(k => done(k, true))) bonuses.push({kind:'week', key:wk, pct:15, amount: sumOf(ks)*0.15, date: wd[wd.length-1]});
+    else if(wd.every(k => done(k, false))) bonuses.push({kind:'week', key:wk, pct:10, amount: sumOf(ks)*0.10, date: wd[wd.length-1]});
+  }
+  for(const mo in months){
+    const ks = months[mo], wd = ks.filter(isWorkday); if(!wd.length) continue;
+    if(wd.every(k => done(k, false))) bonuses.push({kind:'month', key:mo, pct:15, amount: sumOf(ks)*0.15, date: wd[wd.length-1]});
+  }
+  const total = Object.values(days).reduce((a,v) => a + v.value, 0) + bonuses.reduce((a,b) => a + b.amount, 0);
+  const todayV = (days[t] ? days[t].value : 0) + bonuses.filter(b => b.date === t).reduce((a,b) => a + b.amount, 0);
+  // this week's progress (workdays so far)
+  const curWk = addDays(t, -((fromKey(t).getDay()+6)%7)), wdNow = (weeks[curWk] || []).filter(isWorkday);
+  const weekInfo = {total: wdNow.length, routine: wdNow.filter(k => done(k,false)).length, full: wdNow.filter(k => done(k,true)).length};
+  return {days, bonuses, total, todayV, weekInfo};
+}
+
+/* ---------- injuries ---------- */
+const ZONES = {
+  galva:'Galva', kaklas:'Kaklas',
+  petysK:'Kairys petys', petysD:'Dešinys petys',
+  alkuneK:'Kairė alkūnė', alkuneD:'Dešinė alkūnė',
+  riesasK:'Kairys riešas', riesasD:'Dešinys riešas',
+  nugaraV:'Viršutinė nugara', nugaraA:'Apatinė nugara',
+  klubasK:'Kairys klubas', klubasD:'Dešinys klubas',
+  kelisK:'Kairys kelis', kelisD:'Dešinys kelis',
+  kulkK:'Kairė kulkšnis', kulkD:'Dešinė kulkšnis'
+};
+function painColor(p){
+  if(p >= 7) return 'var(--sanguine)';
+  if(p >= 4) return 'var(--amber)';
+  if(p >= 1) return '#9AA04A';
+  return 'var(--verdigris)';
+}
+
+/* ---------- avatar: anatomical figure in the manner of Leonardo's study ---------- */
+const clamp = v => Math.min(1, Math.max(0, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+// Torso, legs and neck as one contour (front view, centre x=170)
+const BODY = 'M161,77 L160,88 Q148,89 140,95 Q134,102 137,112 Q139,117 143,118 Q141,135 147,150 Q150,158 148,166 Q146,174 148,180 Q142,205 147,240 Q149,252 147,262 Q143,280 147,300 L151,312 Q144,316 143,321 L161,322 Q161,314 160,310 Q157,290 159,272 Q162,258 162,250 Q164,215 170,186 Q176,215 178,250 Q178,258 181,272 Q183,290 180,310 Q179,314 179,322 L197,321 Q196,316 189,312 L193,300 Q197,280 193,262 Q191,252 193,240 Q198,205 192,180 Q194,174 192,166 Q190,158 193,150 Q199,135 197,118 Q201,117 203,112 Q206,102 200,95 Q192,89 180,88 L179,77 Z';
+const MUSCLES = 'M158,92 Q150,94 143,97 M182,92 Q190,94 197,97 M147,104 Q152,121 168,118 M193,104 Q188,121 172,118 M170,100 L170,166 M162,128 Q170,131 178,128 M162,140 Q170,143 178,140 M163,152 Q170,155 177,152 M161,122 Q159,145 163,166 M179,122 Q181,145 177,166 M150,160 Q158,172 166,182 M190,160 Q182,172 174,182 M169,160 q1,2 2,0 M152,195 Q150,222 157,246 M188,195 Q190,222 183,246 M160,228 Q166,240 164,250 M180,228 Q174,240 176,250 M151,253 q5,4 10,0 M179,253 q5,4 10,0 M149,268 Q153,282 152,296 M191,268 Q187,282 188,296 M163,78 L166,90 M177,78 L174,90';
+// One arm without the hand, pointing right from the shoulder joint at (0,0)
+const ARM = 'M-2,-9 Q12,-13 28,-8 Q38,-6 46,-5 Q58,-8 72,-5 L87,-3.5 L87,3.5 L72,4 Q60,7 50,6 Q46,6 44,6 Q30,10 16,10 Q6,11 -2,12 Z';
+const UPPER = 'M0,-10 Q12,-13 28,-8 Q38,-6 47,-5 Q51,0 47,6 Q45,6.5 44,6 Q30,10 16,10 Q6,11 0,11 Q-11,0 0,-10 Z';
+const FORE = 'M-4,-5.5 Q10,-8 26,-5 L41,-3.5 L41,3.5 L26,4 Q14,7 4,6.5 Q-1,6.5 -4,6 Z';
+const ease = t => t*t*(3-2*t);
+const ARM_MUSCLES = 'M10,-12 Q18,-2 12,10 M22,-1 Q33,2 43,-1 M52,-4 Q62,0 72,-1';
+// Woman: body silhouette with feet at (0,0)
+const W_BODY = 'M-5,-224 Q-13,-217 -22,-212 Q-22,-195 -16,-180 Q-13,-168 -15,-155 Q-25,-135 -26,-110 Q-31,-85 -30,-62 L-11,-60 Q-10,-30 -8,-4 L-12,0 L-2,0 Q-3,-30 -2,-60 L2,-60 Q3,-30 2,0 L12,0 L8,-4 Q10,-30 11,-60 L30,-62 Q31,-85 26,-110 Q25,-135 15,-155 Q13,-168 16,-180 Q22,-195 22,-212 Q13,-217 5,-224 Z';
+const W_HAIR = 'M-12,-236 Q-15,-256 0,-254 Q15,-256 13,-236 Q16,-214 24,-198 Q14,-204 10,-222 Q0,-228 -10,-222 Q-14,-204 -24,-198 Q-16,-214 -12,-236 Z';
+const W_ARMS = 'M-21,-208 Q-28,-175 -24,-128 M21,-208 Q28,-175 24,-128';
+
+// mouth: sad/flat line (f<0.6) that opens into a smile with upper teeth
+function mouthPath(cx, cy, f, scale){
+  const open = clamp((f-0.6)/0.3);
+  if(open <= 0) return `<path d="M${cx-6*scale},${cy} Q${cx},${cy+(f-0.45)*9*scale} ${cx+6*scale},${cy}" style="stroke-width:${1.1*scale}"/>`;
+  const hw = (6 + 2.5*open)*scale, my = cy - 1.8*open*scale, low = my + (4 + 5*open)*scale;
+  const lx = cx-hw, rx = cx+hw;
+  const lip = `M${lx},${my} Q${cx},${my+2.2*scale} ${rx},${my} Q${cx},${low} ${lx},${my} Z`;
+  return `<path d="${lip}" style="fill:var(--ink-soft);fill-opacity:.55;stroke:none"/>
+    <path d="M${lx+1.2*scale},${my+0.7*scale} Q${cx},${my+2.6*scale} ${rx-1.2*scale},${my+0.7*scale} Q${cx},${my+(2.6+3.2*open)*scale} ${lx+1.2*scale},${my+0.7*scale} Z" style="fill:#FFF8EA;stroke:none"/>
+    <path d="${lip}" style="stroke-width:${1.1*scale}"/>`;
+}
+// Baltic ornaments (child local coordinates): rhomb chain with dots, small suns, fir-tree chevrons and a zigzag band
+function balticOrnament(girl){
+  const red = '#B3261E', cream = '#F6EBD3';
+  const rhomb = (x, y, r) => `<path d="M${x},${y-r} L${x+r},${y} L${x},${y+r} L${x-r},${y} Z" style="fill:${red};stroke:none"/>
+    <path d="M${x},${y-r*0.45} L${x+r*0.45},${y} L${x},${y+r*0.45} L${x-r*0.45},${y} Z" style="fill:${cream};stroke:none"/>`;
+  const sun = (x, y) => { let o = `<circle cx="${x}" cy="${y}" r="2.6" style="fill:none;stroke:${red};stroke-width:1"/><circle cx="${x}" cy="${y}" r=".9" style="fill:${red};stroke:none"/>`;
+    for(let i = 0; i < 8; i++){ const a = i*Math.PI/4; o += `<path d="M${(x+3.6*Math.cos(a)).toFixed(1)},${(y+3.6*Math.sin(a)).toFixed(1)} L${(x+5*Math.cos(a)).toFixed(1)},${(y+5*Math.sin(a)).toFixed(1)}" style="stroke:${red};stroke-width:.9"/>`; }
+    return o; };
+  const fir = (x, y) => `<path d="M${x-3},${y+2} L${x},${y-1} L${x+3},${y+2} M${x-3},${y+5} L${x},${y+2} L${x+3},${y+5} M${x},${y-1} L${x},${y+8}" style="stroke:${red};stroke-width:1;fill:none"/>`;
+  const zig = (y, c) => { let d = `M-24,${y}`; for(let x = -24; x < 24; x += 4) d += ` L${x+2},${y-2.5} L${x+4},${y}`; return `<path d="${d}" style="stroke:${c};stroke-width:1.1;fill:none"/>`; };
+  let o = `<path d="M-24,-99.5 L24,-99.5 M-24,-95 L24,-95" style="stroke:${red};stroke-width:1"/>` + zig(-96.2, cream);
+  o += [-12,-6,0,6,12].map(x => rhomb(x, -87.5, 2.8)).join('');
+  o += `<path d="M-24,-83 L24,-83" style="stroke:${red};stroke-width:.9"/>`;
+  if(girl){
+    o += sun(-9, -72) + sun(9, -72) + fir(0, -76);
+    o += `<path d="M-24,-60 L24,-60 M-24,-54.5 L24,-54.5" style="stroke:${red};stroke-width:1.1"/>` + zig(-56.5, red);
+  } else {
+    o += sun(0, -73) + `<path d="M-24,-64 L24,-64" style="stroke:${red};stroke-width:1"/>` + zig(-61.5, red);
+  }
+  return o;
+}
+// little folk flowers on the woman's dress (woman local coordinates)
+function floralDress(){
+  const flower = (x, y, k) => {
+    const pet = k % 2 ? '#C9473A' : '#E7B94A', ctr = k % 2 ? '#E7B94A' : '#C9473A';
+    let o = '';
+    for(let i = 0; i < 5; i++){ const a = i*72*Math.PI/180; o += `<circle cx="${(x+3*Math.cos(a)).toFixed(1)}" cy="${(y+3*Math.sin(a)).toFixed(1)}" r="1.9" style="fill:${pet};stroke:none"/>`; }
+    return o + `<circle cx="${x}" cy="${y}" r="1.3" style="fill:${ctr};stroke:none"/>`;
+  };
+  const leaf = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.1" transform="rotate(${a} ${x} ${y})" style="fill:#6E8B4E;stroke:none"/>`;
+  const spots = [[-8,-196],[9,-180],[-12,-160],[6,-148],[-4,-128],[14,-118],[-17,-104],[3,-100],[-9,-84],[16,-86],[-21,-74],[9,-72]];
+  let o = spots.map(([x,y],k) => leaf(x+4,y+4,35) + leaf(x-4,y+4,-35) + flower(x,y,k)).join('');
+  let d = 'M-32,-66'; for(let x = -32; x < 32; x += 8) d += ` q2,-4 4,0 t4,0`;
+  o += `<path d="${d}" style="stroke:#6E8B4E;stroke-width:1.1;fill:none"/>`;
+  return o;
+}
+function handSVG(x, y, ang, sc, thumbUp){
+  const t = thumbUp ? -1 : 1;
+  const fingers = [-3.3,-1.1,1.1,3.3].map((fy,i) => `M8,${fy} L${[13.5,15,14.6,12.6][i]},${fy*1.15}`).join(' ');
+  const thumb = `M3,${-4*t} Q6,${-7.5*t} 9,${-6.8*t}`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc})">
+    <path d="${fingers} ${thumb}" style="stroke:var(--line);stroke-width:3.4;fill:none;stroke-linecap:round"/>
+    <path d="M-1,-4.3 Q5,-5.2 9,-4.4 Q10.5,0 9,4.4 Q5,5.2 -1,4.3 Z" style="fill:var(--skin);stroke:var(--line);stroke-width:1.1"/>
+    <path d="${fingers} ${thumb}" style="stroke:var(--skin);stroke-width:1.6;fill:none;stroke-linecap:round"/>
+  </g>`;
+}
+// hand at the end of a limb drawn as a quadratic curve from p0 via c to p1
+const limbHand = (c, p1, sc, thumbUp) => handSVG(p1[0], p1[1], Math.atan2(p1[1]-c[1], p1[0]-c[0])*180/Math.PI, sc, thumbUp);
+function arm2(S, H, l1, l2, pick){
+  const dx = H[0]-S[0], dy = H[1]-S[1], dist = Math.hypot(dx, dy) || 1;
+  const d = Math.min(dist, l1 + l2 - 0.01), ux = dx/dist, uy = dy/dist;
+  const Hr = [S[0] + ux*d, S[1] + uy*d];
+  const a = Math.acos(Math.max(-1, Math.min(1, (l1*l1 + d*d - l2*l2) / (2*l1*d))));
+  const e1 = [S[0] + l1*(ux*Math.cos(a) - uy*Math.sin(a)), S[1] + l1*(ux*Math.sin(a) + uy*Math.cos(a))];
+  const e2 = [S[0] + l1*(ux*Math.cos(-a) - uy*Math.sin(-a)), S[1] + l1*(ux*Math.sin(-a) + uy*Math.cos(-a))];
+  const E = pick(e1, e2) ? e1 : e2;
+  return {E, H: Hr};
+}
+const f1 = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+// ---- tattoos (in forearm / upper-arm local coordinates; the forearm runs along +x from the elbow) ----
+// left forearm: dark band with stylised mountains
+const TAT_BAND_DARK = `<rect x="5" y="-10" width="8.5" height="20" style="fill:#2B3336;stroke:none"/>
+  <path d="M5.4,3 L7,-0.5 L8.3,1.5 L10,-3 L11.6,0.5 L13.1,3" style="stroke:#A9BCC0;stroke-width:.7;fill:none;stroke-linejoin:round"/>
+  <path d="M5,-10 L5,10 M13.5,-10 L13.5,10" style="stroke:#111;stroke-width:.6"/>`;
+// right forearm: red and yellow band, black outlines, Baltic rhombs
+const TAT_BAND_BALTIC = `<rect x="5" y="-10" width="8.5" height="20" style="fill:#C9A24A;stroke:none"/>
+  <rect x="5" y="-10" width="1.6" height="20" style="fill:#9E3A2E;stroke:none"/><rect x="11.9" y="-10" width="1.6" height="20" style="fill:#9E3A2E;stroke:none"/>
+  ${[-4.2, 0, 4.2].map(y => `<path d="M9.25,${y-1.7} L10.9,${y} L9.25,${y+1.7} L7.6,${y} Z" style="fill:#9E3A2E;stroke:#222;stroke-width:.45"/>`).join('')}
+  <path d="M5,-10 L5,10 M6.6,-10 L6.6,10 M11.9,-10 L11.9,10 M13.5,-10 L13.5,10" style="stroke:#111;stroke-width:.5"/>`;
+// right upper arm: colourful sleeve with a stylised face and a little angel, filled in with flowers and swirls
+const TAT_SLEEVE = `
+  <path d="M2,-12 Q8,-6 4,0 Q1,6 6,12" style="stroke:#2F7F8C;stroke-width:1.2;fill:none"/>
+  <circle cx="13" cy="0" r="4.6" style="fill:#E59A3A;stroke:#111;stroke-width:.6"/>
+  <path d="M8.8,-1.5 Q13,-7.5 17.2,-1.5" style="stroke:#2F7F8C;stroke-width:1.6;fill:none"/>
+  <circle cx="11.4" cy="-0.4" r=".6" style="fill:#111;stroke:none"/><circle cx="14.6" cy="-0.4" r=".6" style="fill:#111;stroke:none"/>
+  <path d="M11.3,2 Q13,3.3 14.7,2" style="stroke:#8E1E1E;stroke-width:.6;fill:none"/>
+  <circle cx="23" cy="6.2" r="2.4" style="fill:#C9473A;stroke:#111;stroke-width:.5"/><circle cx="23" cy="6.2" r=".9" style="fill:#F2C14E;stroke:none"/>
+  <ellipse cx="20" cy="7.5" rx="1.8" ry=".8" transform="rotate(-25 20 7.5)" style="fill:#5E8C4A;stroke:none"/>
+  <ellipse cx="22" cy="-6.3" rx="1.6" ry=".7" transform="rotate(30 22 -6.3)" style="fill:#5E8C4A;stroke:none"/>
+  <g>
+    <ellipse cx="30" cy="-2" rx="3.2" ry="1.7" transform="rotate(-30 30 -2)" style="fill:#5F86B8;stroke:#1d2a3a;stroke-width:.45"/>
+    <ellipse cx="34.6" cy="-2" rx="3.2" ry="1.7" transform="rotate(30 34.6 -2)" style="fill:#5F86B8;stroke:#1d2a3a;stroke-width:.45"/>
+    <path d="M30.8,0.5 L32.3,-1.6 L33.8,0.5 L33.2,4.2 L31.4,4.2 Z" style="fill:#F7F1E6;stroke:#111;stroke-width:.45"/>
+    <circle cx="32.3" cy="-2.9" r="1.4" style="fill:#F3C9A2;stroke:#111;stroke-width:.45"/>
+    <ellipse cx="32.3" cy="-4.9" rx="1.6" ry=".5" style="fill:none;stroke:#E8B630;stroke-width:.6"/>
+  </g>
+  <path d="M38,5 q2,-3 4,0 t-2,3" style="stroke:#3D5FA8;stroke-width:.9;fill:none"/>
+  <path d="M40,-5 l.6,1.3 1.4,.2 -1,.9 .3,1.4 -1.3,-.7 -1.3,.7 .3,-1.4 -1,-.9 1.4,-.2 Z" style="fill:#F2C14E;stroke:none"/>
+  <path d="M44,-6 Q46,0 44,7" style="stroke:#6E4A8E;stroke-width:1;fill:none"/>
+  <path d="M0,-10.5 Q10,-12 20,-10 T42,-10.5" style="stroke:#4E7F5A;stroke-width:1.3;fill:none"/>
+  ${[[5,-10.6,30],[12,-11.6,-25],[18,-10.2,35],[27,-11,-30],[35,-10.6,25]].map(([x,y,a]) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1" transform="rotate(${a} ${x} ${y})" style="fill:#5A8F5E;stroke:none"/>`).join('')}
+  ${[0,72,144,216,288].map(a => `<circle cx="${(6+2.4*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(7+2.4*Math.sin(a*Math.PI/180)).toFixed(1)}" r="1.6" style="fill:#7B5AA6;stroke:none"/>`).join('')}
+  <circle cx="6" cy="7" r=".9" style="fill:#E3C35A;stroke:none"/>
+  <path d="M26,10 q2,-2.5 4,0 t4,0 t4,0" style="stroke:#3E6FB0;stroke-width:1.1;fill:none"/>
+  <path d="M16,-7.5 q2.5,-1.5 3,1 t-2.5,2" style="stroke:#6E4A8E;stroke-width:.9;fill:none"/>
+  <circle cx="19" cy="9" r="1.2" style="fill:#3E6FB0;stroke:none"/><circle cx="41" cy="1" r="1" style="fill:#5A8F5E;stroke:none"/>
+  <path d="M28,-8 l1.5,2.5 -1.5,2.5 -1.5,-2.5 Z" style="fill:#3E6FB0;stroke:#1d2a3a;stroke-width:.4"/>`;
+// prints on the children's clothes (child local coordinates, chest around y=-82)
+const CAR = `<g transform="translate(0 2)">
+  <path d="M-11,-77 L-11,-81.5 Q-10.5,-83.5 -7,-84 L-4.5,-88 Q-3.8,-89 -2.5,-89 L3,-89 Q4.3,-89 5,-88 L7.5,-84 Q10.6,-83.6 11,-81.5 L11,-77 Z" style="fill:#C8452F;stroke:#2A1A10;stroke-width:.8"/>
+  <path d="M-3.8,-87.4 L-0.4,-87.4 L-0.4,-84 L-6,-84 Z M0.6,-87.4 L3.6,-87.4 L5.9,-84 L0.6,-84 Z" style="fill:#BFE3F2;stroke:#2A1A10;stroke-width:.5"/>
+  <circle cx="-6" cy="-77" r="2.6" style="fill:#222;stroke:#111;stroke-width:.5"/><circle cx="-6" cy="-77" r="1" style="fill:#BBB;stroke:none"/>
+  <circle cx="6" cy="-77" r="2.6" style="fill:#222;stroke:#111;stroke-width:.5"/><circle cx="6" cy="-77" r="1" style="fill:#BBB;stroke:none"/>
+  <circle cx="10" cy="-81" r=".9" style="fill:#F6D04D;stroke:none"/>
+</g>`;
+const UNICORN = `<g transform="translate(0 4)">
+  <path d="M-6,-72 Q-9.5,-80 -4,-86.5 Q0,-89.5 4,-86.5 L9.2,-82 Q10.4,-79 7.4,-78 L3.2,-79 Q2.2,-74.5 0,-71.5 Z" style="fill:#FBF7F2;stroke:#2A1A10;stroke-width:.7"/>
+  <path d="M1.6,-87.2 L5.2,-95.5 L5.4,-86.2 Z" style="fill:#E8B630;stroke:#2A1A10;stroke-width:.5"/>
+  <path d="M2.6,-89.6 L4.2,-89.9 M2.9,-91.7 L4.6,-92" style="stroke:#B98A1E;stroke-width:.4"/>
+  <path d="M-0.6,-87.6 L0.4,-91.4 L2,-87.8" style="fill:#FBF7F2;stroke:#2A1A10;stroke-width:.5"/>
+  <circle cx="-4.6" cy="-87.2" r="1.9" style="fill:#E58FB4;stroke:none"/><circle cx="-6.9" cy="-84.4" r="1.9" style="fill:#9B7BC8;stroke:none"/>
+  <circle cx="-8.1" cy="-80.8" r="1.8" style="fill:#E58FB4;stroke:none"/><circle cx="-7.8" cy="-77.2" r="1.7" style="fill:#7FB7E6;stroke:none"/>
+  <circle cx="-6.6" cy="-73.8" r="1.5" style="fill:#9B7BC8;stroke:none"/>
+  <circle cx="3.4" cy="-83.2" r=".8" style="fill:#2A1A10;stroke:none"/>
+  <circle cx="8" cy="-79.6" r=".4" style="fill:#2A1A10;stroke:none"/>
+  <path d="M6.5,-91 l.5,1 1.1,.15 -.8,.75 .2,1.1 -1,-.55 -1,.55 .2,-1.1 -.8,-.75 1.1,-.15 Z" style="fill:#F2F2F2;stroke:none"/>
+</g>`;
+function limb(d, w){
+  return `<path d="${d}" style="stroke:var(--line);stroke-width:${w};fill:none;stroke-linecap:round"/>
+          <path d="${d}" style="stroke:var(--skin);stroke-width:${w-2.6};fill:none;stroke-linecap:round"/>`;
+}
+
+function drawAvatar(m){
+  const L = m.L;
+  const all = Math.max(1, daysBetween(state.start, state.end) + 1);
+  const dayNow = preview !== null ? 1 + preview*(all-1) : daysBetween(state.start, today()) + 1;
+  const pose = clamp(L/0.85);                 // straightening of the posture
+  const u1 = ease(clamp((L-0.85)/0.06));      // squat down, reach behind both children
+  const u2 = ease(clamp((L-0.91)/0.09));      // stand up, each child sitting on a bent arm
+  const crouch = u1*(1-u2), drop = 75*crouch;
+  const slump = (1 - (0.5*L + 0.5*m.nofap)) * 10;
+  const droop = (1 - pose) * 6;
+  const face  = 0.6*m.mood + 0.4*L;
+  const k     = 0.9 + 0.14*L;
+  const armK  = 0.85 + 0.28*L;
+  const def   = (0.08 + 0.8*L).toFixed(2);
+  const sw    = (0.9 + 0.8*L).toFixed(2);
+  const fo    = "1";   // opaque, so the arms tucked under the torso never show through
+  const hO    = '0';   // clean skin, no hatching
+  const sx = 32*k, sy = 98 + droop;
+  const aBase = 84 - 26*pose;                 // arms hang at the sides, then open outwards
+  const palm = pose;
+  const T = `translate(170 0) scale(${k.toFixed(3)} 1) translate(-170 0)`;
+  const P = (a,b,t) => [lerp(a[0],b[0],t), lerp(a[1],b[1],t)];
+
+  /* ----- father: kinematics ----- */
+  const ox = sx - 7, UA = 46, FA = 47;
+  const S = side => [170 + side*ox, sy + 2];
+  const fk = (side, up, rel, len) => {
+    const sh = S(side), a = up*Math.PI/180, b = (up+rel)*Math.PI/180;
+    const e = [sh[0] + side*UA*Math.cos(a), sh[1] + UA*Math.sin(a)];
+    return len === undefined ? e : [e[0] + side*len*Math.cos(b), e[1] + len*Math.sin(b)];
+  };
+  const toWorld = ([x,y]) => [x, y + drop];
+  const toLocal = ([x,y]) => [x, y - drop];
+  const ik = (side, T0, sign) => {
+    const T = [170 + side*(T0[0]-170), T0[1]];           // mirror the left side onto the right
+    const sh = S(1), vx = T[0]-sh[0], vy = T[1]-sh[1];
+    const d = Math.max(1, Math.min(Math.hypot(vx,vy), UA+FA-0.01));
+    const th = Math.atan2(vy, vx);
+    const al = Math.acos(Math.max(-1, Math.min(1, (UA*UA + d*d - FA*FA)/(2*UA*d))));
+    const up = th + sign*al;
+    const e = [sh[0] + UA*Math.cos(up), sh[1] + UA*Math.sin(up)];
+    let rel = (Math.atan2(T[1]-e[1], T[0]-e[0]) - up)*180/Math.PI;
+    rel = ((rel + 540) % 360) - 180;
+    return [up*180/Math.PI, rel];
+  };
+  const armG = (side, up, rel) => {
+    const sh = S(side);
+    const tx = side < 0 ? `translate(${sh[0].toFixed(1)} ${sh[1]}) scale(-1 1)` : `translate(${sh[0].toFixed(1)} ${sh[1]})`;
+    const h = 0.6 + 0.5*palm, ak = armK.toFixed(3);
+    const hand = `M39,${-4*h} Q51,${-7*h} 55,-1 Q51,${6*h} 39,${4*h} Z`;
+    return `<g transform="${tx} rotate(${up.toFixed(1)})">
+      <g transform="translate(46 0) rotate(${rel.toFixed(1)})">
+        <g transform="scale(1 ${ak})"><path d="${FORE}" style="fill:var(--skin)"/>
+          <clipPath id="fa${side}"><path d="${FORE}"/></clipPath><g clip-path="url(#fa${side})" style="opacity:.62">${side > 0 ? TAT_BAND_DARK : TAT_BAND_BALTIC}</g><path d="${FORE}" style="fill:url(#hatch);fill-opacity:${hO};stroke:none"/><path d="M6,-4 Q16,0 26,-1" style="opacity:${def};stroke-width:0.9"/></g>
+        ${handSVG(40, 0, 0, 1.05, true)}
+      </g>
+      <g transform="scale(1 ${ak})"><path d="${UPPER}" style="fill:var(--skin)"/>
+        ${side < 0 ? `<clipPath id="ua${side}"><path d="${UPPER}"/></clipPath><g clip-path="url(#ua${side})"><g transform="translate(10 0) scale(.8 1)" style="opacity:.78">${TAT_SLEEVE}</g></g>` : ''}<path d="${UPPER}" style="fill:url(#hatch);fill-opacity:${hO};stroke:none"/><path d="M22,-1 Q33,2 43,-1" style="opacity:${def};stroke-width:0.9"/></g>
+    </g>`;
+  };
+
+  // legs: thigh + shin per side; in the squat the knees go out and the thighs foreshorten
+  const legPts = side => {
+    const H = [170 + side*13*k, 190 + drop], A = [170 + side*17, 313];
+    const K = [lerp(H[0],A[0],0.5) + side*(4 + 18*crouch), lerp(H[1],A[1],0.55)];
+    return {H, K, A};
+  };
+  const segT = (side, from, to, base, wide) => {
+    const vx = side*(to[0]-from[0]), vy = to[1]-from[1];
+    const ang = Math.atan2(vy, vx)*180/Math.PI, len = Math.hypot(vx, vy);
+    return `translate(${from[0].toFixed(1)} ${from[1].toFixed(1)}) scale(${side} 1) rotate(${ang.toFixed(1)}) scale(${(len/base).toFixed(3)} ${wide.toFixed(3)})`;
+  };
+  const THIGH = 'M-6,-10 Q28,-13 66,-7 Q71,0 66,7 Q30,12 -6,10 Q-11,0 -6,-10 Z';
+  const SHIN = 'M-4,-7 Q18,-10.5 34,-7 Q52,-4.5 68,-4 Q71,0 68,4 Q52,5 34,7.5 Q18,9.5 -4,7 Q-8,0 -4,-7 Z';
+  // outlines first (double width), then fills on top: joints between the pieces disappear
+  const legParts = [-1,1].map(side => {
+    const {H,K,A} = legPts(side), w = 0.95 + 0.12*L + 0.15*crouch;
+    const tT = segT(side, H, K, 66, w), sT = segT(side, K, A, 68, w);
+    const foot = `M${A[0]-side*5},${A[1]-2} Q${A[0]+side*13},${A[1]+2} ${A[0]+side*15},${A[1]+8} L${A[0]-side*6},${A[1]+8} Z`;
+    return {
+      stroke: `<path d="${foot}" transform="translate(0 0)"/><g transform="${sT}"><path d="${SHIN}"/></g><g transform="${tT}"><path d="${THIGH}"/></g>`,
+      fill: `<path d="${foot}" style="fill:var(--skin);stroke:none"/>
+             <g transform="${sT}"><path d="${SHIN}" style="fill:var(--skin);stroke:none"/><path d="${SHIN}" style="fill:url(#hatch);fill-opacity:${hO};stroke:none"/></g>
+             <g transform="${tT}"><path d="${THIGH}" style="fill:var(--skin);stroke:none"/><path d="${THIGH}" style="fill:url(#hatch);fill-opacity:${hO};stroke:none"/><path d="M60,-4.5 q4.5,4.5 0,9" style="opacity:.55;stroke-width:0.9"/></g>`
+    };
+  });
+  // shorts: waist -> hips -> each thigh to just above mid-thigh, following the legs (world coordinates)
+  const shortsD = (() => {
+    const wy = 170 + drop, hy = 186 + drop, wHalf = 22.5*k, hHalf = 24*k;
+    const hem = side => {
+      const {H, K} = legPts(side), P = [lerp(H[0],K[0],0.44), lerp(H[1],K[1],0.44)];
+      const len = Math.hypot(K[0]-H[0], K[1]-H[1]) || 1, d = [(K[0]-H[0])/len, (K[1]-H[1])/len], n = [-d[1], d[0]];
+      const hw = 12.5*(0.95 + 0.12*L + 0.15*crouch), a = [P[0]+n[0]*hw, P[1]+n[1]*hw], b = [P[0]-n[0]*hw, P[1]-n[1]*hw];
+      return side*a[0] > side*b[0] ? {out:a, inn:b} : {out:b, inn:a};
+    };
+    const l = hem(-1), r = hem(1), cy = Math.max(l.inn[1], r.inn[1]) - 6;
+    const f = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+    return {
+      d: `M${f([170-wHalf,wy])} Q${f([170-hHalf-1,hy-6])} ${f([170-hHalf,hy])} L${f(l.out)} L${f(l.inn)} Q${f([170,cy-4])} ${f([170,cy-8])} Q${f([170,cy-4])} ${f(r.inn)} L${f(r.out)} L${f([170+hHalf,hy])} Q${f([170+hHalf+1,hy-6])} ${f([170+wHalf,wy])} Z`,
+      band: `M${f([170-wHalf+1,wy+4])} L${f([170+wHalf-1,wy+4])} M170,${(wy+4).toFixed(1)} L170,${(cy-8).toFixed(1)}`
+    };
+  })();
+  const shorts = `<path d="${shortsD.d}" style="fill:var(--shorts);stroke:var(--line)"/>
+    <path d="${shortsD.d}" style="fill:url(#hatch);fill-opacity:.12;stroke:none"/>
+    <path d="${shortsD.band}" style="stroke:var(--line);stroke-width:1;opacity:.6"/>`;
+  const legs = `<g style="stroke-width:${(sw*2).toFixed(2)}">${legParts.map(x=>x.stroke).join('')}</g>${legParts.map(x=>x.fill).join('')}`;
+
+  // father's head
+  const hy = slump*0.9;
+  const early = clamp((dayNow-1)/29);
+  const mf = dayNow < 30 ? lerp(0.05, 0.45, early) : Math.max(0.45, face);
+  const sad = clamp(1 - mf*1.6);
+  const eyes = dayNow < 30
+    ? `<path d="M161,${61+sad} q4,2 8,0 M171,${61+sad} q4,2 8,0"/>`
+    : `<path d="M161,60 q4,-3 8,0 q-4,2 -8,0 M171,60 q4,-3 8,0 q-4,2 -8,0" style="stroke-width:0.9"/>
+       <circle cx="165" cy="60" r="1.3" style="fill:var(--line);stroke:none"/><circle cx="175" cy="60" r="1.3" style="fill:var(--line);stroke:none"/>`;
+  const bIn = 53.5 - sad*2.5, bOut = 54 + sad*1.2;
+  const brows = `<path d="M158,${bOut} Q162,${Math.min(bIn,bOut)-2.2} 167.5,${bIn} M182,${bOut} Q178,${Math.min(bIn,bOut)-2.2} 172.5,${bIn}" style="stroke-width:1.7"/>`;
+  const mouth = mouthPath(170, 75, mf, 1);
+  const head = `<g transform="translate(0 ${hy.toFixed(1)})">
+    <circle cx="151.4" cy="68" r="1.9" style="fill:#151515;stroke:#000;stroke-width:.8"/><circle cx="151.4" cy="68" r=".7" style="fill:#3a3a3a;stroke:none"/>
+    <circle cx="188.6" cy="68" r="1.9" style="fill:#151515;stroke:#000;stroke-width:.8"/><circle cx="188.6" cy="68" r=".7" style="fill:#3a3a3a;stroke:none"/>
+    <path d="M170,40 C185,40 189,52 188,62 C187,72 180,79 170,80 C160,79 153,72 152,62 C151,52 155,40 170,40 Z" style="fill:var(--skin)"/>
+    <path d="M152.5,60 Q149,45 157,38 Q167,31 180,34 Q191,38 189.5,52 L188,60 Q187,52 184,48.5 Q178,45.5 171,46.5 Q163,45 158,48.5 Q154,52 152.5,60 Z" style="fill:var(--hair);fill-opacity:.95;stroke-width:1"/>
+    <path d="M152.5,60 Q149,45 157,38 Q167,31 180,34 Q191,38 189.5,52 L188,60 Q187,52 184,48.5 Q178,45.5 171,46.5 Q163,45 158,48.5 Q154,52 152.5,60 Z" style="fill:url(#hatch);fill-opacity:.5;stroke:none"/>
+    <path d="M163,35 Q160,40 158.5,47 M165,37 Q173,35 183,39 M164,41 Q174,38 185,44 M159,42 q-3,4 -4,10" style="stroke-width:0.7;opacity:.8"/>
+    <path d="M152,60 q-4,3 0,8 M188,60 q4,3 0,8 M170,61 Q168,68 166,69 Q170,71 174,69" style="stroke-width:0.9"/>
+
+    ${eyes}${brows}${mouth}
+  </g>`;
+
+  const lungPath = 'M166,104 Q150,106 150,128 Q151,142 166,138 Z M174,104 Q190,106 190,128 Q189,142 174,138 Z';
+  // lungs (no smoking): black -> faint lightening -> clearly lighter from 35% -> close to skin at 60% (outline starts fading) -> skin -> gone
+  const skinHex = (document.documentElement.style.getPropertyValue('--skin') || '#C99A72').trim();
+  const sm = m.smoke, near = mixHex(skinHex, '#000000', 0.16);
+  let lungFill;
+  if(sm <= 0.15) lungFill = '#141010';
+  else if(sm <= 0.35) lungFill = mixHex('#141010', '#2E2420', (sm-0.15)/0.20);
+  else if(sm <= 0.60) lungFill = mixHex('#2E2420', near, (sm-0.35)/0.25);
+  else lungFill = mixHex(near, skinHex, clamp((sm-0.60)/0.25));
+  const lungFillA = 1 - clamp((sm-0.90)/0.10), lungLineA = 1 - clamp((sm-0.60)/0.30);
+  if(m.smokeMiss > 0) lungFill = mixHex(lungFill, '#0b0808', 0.3*m.smokeMiss);
+  const SPOTS = [[156,112],[160,121],[154,128],[161,133],[157,118],[163,108],[153,135],[178,110],[184,117],[180,124],[186,129],[179,134],[183,107],[187,122]];
+  const spots = m.smokeMiss > 0 ? SPOTS.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="${(1.1 + (i%3)*0.35).toFixed(2)}" style="fill:#C2302A;stroke:#6E1210;stroke-width:.35;opacity:${(0.25 + 0.75*m.smokeMiss).toFixed(2)}"/>`).join('') : '';
+  // veins: 3 missed days in a row -> dark capillaries start growing out of the lungs, 6+ days -> across the whole torso
+  const vein = clamp((m.missRun - 2) / 4);
+  let veins = '';
+  if(vein > 0){
+    let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    const segs = [];
+    // lightning-like capillaries: jagged steps, tapering, branching
+    const grow = (x, y, ang, steps, w, depth) => {
+      let px = x, py = y, d = `M${x.toFixed(1)},${y.toFixed(1)}`;
+      const n = Math.round(steps * (0.5 + 0.5*vein));
+      for(let i = 0; i < n; i++){
+        ang += (rnd()-0.5)*0.9;
+        const st = 3.2 + rnd()*2.2;
+        px += Math.cos(ang)*st; py += Math.sin(ang)*st; d += ` L${px.toFixed(1)},${py.toFixed(1)}`;
+        if(depth < 3 && rnd() < 0.22 + 0.25*vein) grow(px, py, ang + (rnd() < 0.5 ? -1 : 1)*(0.5 + rnd()*0.7), steps*0.6, w*0.65, depth+1);
+      }
+      segs.push({d, w});
+    };
+    const UP = -Math.PI/2, DN = Math.PI/2;
+    const roots = [[164,104,UP-0.4],[176,104,UP+0.4],[155,107,UP-0.9],[185,107,UP+0.9],[151,118,Math.PI],[189,118,0],
+                   [152,132,DN+0.7],[188,132,DN-0.7],[160,139,DN+0.15],[180,139,DN-0.15],[166,128,DN],[174,128,DN]];
+    roots.forEach(([x,y,a]) => grow(x, y, a, 7 + 5*vein, 1.5, 0));
+    veins = `<g clip-path="url(#torsoClip)" style="opacity:${(0.45 + 0.5*vein).toFixed(2)}">
+      <path d="${BODY}" style="fill:#3b3a3a;opacity:${(0.18*vein).toFixed(2)};stroke:none"/>
+      ${segs.map(g => `<path d="${g.d}" style="stroke:#170d10;stroke-width:${g.w.toFixed(2)};fill:none;stroke-linecap:round;stroke-linejoin:round"/>`).join('')}
+    </g>`;
+  }
+  const lungs = `<clipPath id="torsoClip"><path d="${BODY}"/></clipPath>${veins}<path d="${lungPath}" style="fill:${lungFill};fill-opacity:${lungFillA.toFixed(2)};stroke-opacity:${lungLineA.toFixed(2)};stroke-width:0.7"/>${spots}`;
+  // green heart in the middle of the chest: brighter and bigger with progress, from 65% it radiates soft rays outwards
+  const hv = clamp(0.5*m.mood + 0.5*L), hsc = 0.75 + 0.75*hv, ray = clamp((L-0.65)/0.35);
+  const heartD = 'M0,7 C-9,1 -11,-7 -4.5,-8 C-2.3,-8.3 -0.8,-6.8 0,-5 C0.8,-6.8 2.3,-8.3 4.5,-8 C11,-7 9,1 0,7 Z';
+  const HX = 170, HY = 114;
+  const heartRays = ray > 0 ? Array.from({length:14}, (_,i) => {
+      const a = i*2*Math.PI/14 + 0.12, r1 = 11*hsc, r2 = r1 + (5 + 16*ray)*(i%2 ? 0.65 : 1);
+      return `M${(HX+r1*Math.cos(a)).toFixed(1)},${(HY+r1*Math.sin(a)).toFixed(1)} L${(HX+r2*Math.cos(a)).toFixed(1)},${(HY+r2*Math.sin(a)).toFixed(1)}`;
+    }).join(' ') : '';
+  const heart = `
+    ${ray > 0 ? `<path d="${heartRays}" style="stroke:#F4FFF6;stroke-width:2.6;stroke-linecap:round;opacity:${(0.35*ray).toFixed(2)}"/>
+      <path d="${heartRays}" style="stroke:#36B25B;stroke-width:1.5;stroke-linecap:round;opacity:${(0.25 + 0.65*ray).toFixed(2)}"/>` : ''}
+    <g transform="translate(${HX} ${HY}) scale(${hsc.toFixed(3)})">
+      <path d="${heartD}" style="fill:${mixHex('#2F4A35', '#3FAA5C', hv)};opacity:${(0.25 + 0.75*hv).toFixed(2)};stroke-width:${(0.8/hsc).toFixed(2)}"/>
+      <path d="M-5,-4 Q-6.5,-1 -4.5,1.5" style="stroke:#CFF5D8;stroke-width:${(0.9/hsc).toFixed(2)};opacity:${(0.6*hv).toFixed(2)};fill:none"/>
+    </g>`;
+  const gut = '';
+
+
+  /* ----- children: boy on the right, girl (smaller) on the left ----- */
+  const appr = clamp((L-0.35)/0.35);
+  const turn = clamp((L-0.3)/0.3), grip = clamp((L-0.5)/0.25), cMood = clamp(L*1.15);
+  const wNear0 = clamp(m.nofap), wSeen0 = clamp((dayNow-30)/7) * clamp(m.sport);
+  const lr0 = 6*wNear0*Math.PI/180, wx0 = 30 + 70*wNear0;
+  const momW = (lx, ly) => [wx0 + lx*Math.cos(lr0) - ly*Math.sin(lr0), 322 + lx*Math.sin(lr0) + ly*Math.cos(lr0)];
+  const momHug = wSeen0 > 0.5 && wNear0 > 0.7;
+  const kids = [
+    {side: 1, s: 1,    x: 290 - 30*appr - 28*u1, carryX: 234, carryDy: -110, girl: false},
+    {side:-1, s: 0.84, x: 62 + 42*appr + 14*u1,  carryX: 100, carryDy: -120, girl: true}
+  ];
+  const holdUp = {1: aBase, '-1': lerp(aBase, 78, grip)};   // the arm holding the little girl's hand stays lower
+  const arm = {1: [holdUp[1], 0], '-1': [holdUp[-1], 0]};
+  kids.forEach(c => {
+    c.tx = c.x + (c.carryX - c.x)*u2;
+    c.ty = 322 + c.carryDy*u2;
+    c.W = ([lx,ly]) => [c.tx + c.side*c.s*lx, c.ty + c.s*ly];
+    c.Lc = ([wx,wy]) => [(wx - c.tx)/(c.side*c.s), (wy - c.ty)/c.s];
+    c.hold = fk(c.side, holdUp[c.side], 0, FA);
+    const behind = c.W([8, -63]);                            // dad's hand behind the child's bottom
+    if(u1 > 0){
+      const tW = u2 > 0 ? behind : P(c.hold, behind, u1);
+      arm[c.side] = ik(c.side, toLocal(tW), u2 > 0 ? 1 : -1);
+    }
+    const shW = toWorld(S(c.side));
+    c.hugMom = false;
+    const hugT = c.hugMom ? momW(4, -214) : toWorld([170 + c.side*(ox+1), sy - 4]);
+    c.nearT = u2 > 0 ? P(shW, hugT, u2) : P(c.hold, shW, u1);
+  });
+
+  const drawKid = c => {
+    const fx = -5*turn, cs = 1 - cMood;
+    const hang = [-19,-64];
+    const hugFront = u2 > 0.55 && !c.girl;
+    // near arm: holds dad's hand, reaches up while being picked up; the girl's then rests bent at her side
+    let nearTarget = P(hang, c.Lc(c.nearT), grip);
+    if(c.girl && u2 > 0) nearTarget = P(nearTarget, [-21,-70], u2);
+    const nearIK = arm2([-14,-100], nearTarget, 22, 22, (a,b) => a[0] < b[0]);   // elbow points outwards, away from the body
+    let near = nearIK;
+    if(!(c.girl && u2 > 0) && u1 === 0){
+      // arm hangs down -> bends at the elbow out towards dad -> straightens towards dad's hand (never across the face)
+      const S0 = [-14,-100], D = Math.PI/180;
+      const norm = d => { d = ((d % 360) + 360) % 360; return d < 90 ? d + 360 : d; };   // keep angles on the outward side
+      const u0 = Math.atan2(18,-3)/D, fMid = 180;
+      const uF = norm(Math.atan2(nearIK.E[1]-S0[1], nearIK.E[0]-S0[0])/D), fF = norm(Math.atan2(nearIK.H[1]-nearIK.E[1], nearIK.H[0]-nearIK.E[0])/D);
+      let uA, fA;
+      if(grip < 0.5){ const a = ease(grip/0.5); uA = u0; fA = lerp(u0, fMid, a); }
+      else { const b = ease((grip-0.5)/0.5); uA = lerp(u0, uF, b); fA = lerp(fMid, fF, b); }
+      const E = [S0[0] + 22*Math.cos(uA*D), S0[1] + 22*Math.sin(uA*D)];
+      near = {E, H: [E[0] + 22*Math.cos(fA*D), E[1] + 22*Math.sin(fA*D)]};
+    }
+    const farT = P([19,-64],[22,-67],u2);
+    const far = arm2([14,-100], farT, 22, 22, (a,b) => a[0] > b[0]);   // elbow stays to the outside
+    const farCy = lerp(-82, -100, u1*(1-u2));
+    const kneeY = lerp(-33, -51, u2), footY = lerp(-4, -24, u2), kx = lerp(7, 16, u2), fx2 = lerp(7, 14, u2);
+    const body = c.girl
+      ? 'M-13,-104 Q-17,-82 -21,-52 L21,-52 Q17,-82 13,-104 Q0,-110 -13,-104 Z'
+      : 'M-14,-104 Q-18,-82 -14,-59 L14,-59 Q18,-82 14,-104 Q0,-111 -14,-104 Z';
+    const hair = c.girl
+      ? `<ellipse cx="-19" cy="-131" rx="5" ry="8" style="fill:var(--hair);fill-opacity:.95;stroke-width:1"/>
+         <ellipse cx="19" cy="-131" rx="5" ry="8" style="fill:var(--hair);fill-opacity:.95;stroke-width:1"/>
+         <path d="M-16,-128 Q-16,-146 0,-145 Q16,-146 16,-128 Q10,-138 ${2+fx},-138 Q-6,-140 -16,-128 Z" style="fill:var(--hair);fill-opacity:.95;stroke-width:1"/>
+         <path d="M-16,-128 Q-18,-118 -14,-111 M16,-128 Q18,-118 14,-111" style="stroke-width:.9"/>`
+      : `<path d="M-16,-130 Q-15,-146 0,-145 Q15,-146 16,-130 Q8,-139 ${-2+fx},-138 Q-10,-137 -16,-130 Z" style="fill:var(--hair);fill-opacity:.95;stroke-width:1"/>`;
+    return `<g transform="translate(${c.tx.toFixed(1)} ${c.ty.toFixed(1)}) scale(${c.side*c.s} ${c.s})" style="stroke:var(--line);stroke-width:${(1.3/c.s).toFixed(2)};fill:none;stroke-linecap:round;stroke-linejoin:round">
+      ${limb(`M-6,-62 L${-kx},${kneeY} L${-fx2},${footY} M6,-62 L${kx},${kneeY} L${fx2},${footY}`, 9.5)}
+      ${c.girl ? '' : (() => {
+        const leg = sd => { const H = [sd*6,-62], K = [sd*kx, kneeY], P = [lerp(H[0],K[0],0.55), lerp(H[1],K[1],0.55)];
+          const l = Math.hypot(K[0]-H[0], K[1]-H[1]) || 1, n = [-(K[1]-H[1])/l, (K[0]-H[0])/l], w = 6.5;
+          return [[P[0]+n[0]*w, P[1]+n[1]*w], [P[0]-n[0]*w, P[1]-n[1]*w]].sort((a,b) => sd*(b[0]-a[0])); };
+        const L1 = leg(-1), R1 = leg(1);
+        return `<path d="M-14,-64 L14,-64 L${f1(R1[0])} L${f1(R1[1])} L0,${(Math.max(L1[1][1], R1[1][1]) - 6).toFixed(1)} L${f1(L1[1])} L${f1(L1[0])} Z" style="fill:#34475E"/>`;
+      })()}
+      <ellipse cx="${-fx2-2.5}" cy="${footY+1}" rx="5.2" ry="2.6" style="fill:var(--skin)"/>
+      <ellipse cx="${fx2+2.5}" cy="${footY+1}" rx="5.2" ry="2.6" style="fill:var(--skin)"/>
+      ${limb(`M14,-100 L${f1(far.E)} L${f1(far.H)}`, 8)}
+      ${limbHand(far.E, far.H, 0.62, false)}
+      <path d="${body}" style="fill:var(--${c.girl ? 'girlc' : 'boyc'})"/>
+      <g clip-path="url(#kc-${c.girl?'g':'b'})">${c.girl ? UNICORN : CAR}</g>
+      <path d="${body}" style="fill:url(#hatch);fill-opacity:.08;stroke:none"/>
+      <clipPath id="kc-${c.girl?'g':'b'}"><path d="${body}"/></clipPath>
+      <path d="${body}"/>
+      ${hugFront ? '' : limb(`M-14,-100 L${f1(near.E)} L${f1(near.H)}`, 8) + limbHand(near.E, near.H, 0.62, true)}
+      <line x1="0" y1="-114" x2="0" y2="-108" style="stroke-width:7;stroke:var(--skin)"/>
+      <ellipse cx="0" cy="-127" rx="16" ry="17" style="fill:var(--skin)"/>
+      ${hair}
+      <path d="M16,-129 q4,2 0,7" style="opacity:${turn.toFixed(2)};stroke-width:1"/>
+      <path d="M${-9+fx},${-131-cs} l5,${-cs*2} M${9+fx},${-131-cs} l-5,${-cs*2}" style="stroke-width:1"/>
+      <circle cx="${-6+fx*1.3}" cy="-126" r="1.4" style="fill:var(--line);stroke:none"/>
+      <circle cx="${6+fx*1.3}" cy="-126" r="1.4" style="fill:var(--line);stroke:none"/>
+      ${mouthPath(fx, -117, cMood < 0.75 ? Math.min(cMood, 0.59) : 0.6 + (cMood-0.75)/0.25*0.3, 0.8)}
+    </g>`;
+  };
+
+  /* ----- the woman behind the girl: visible with sport (from day 30), close and embracing only with NoFap ----- */
+  const gate = clamp((dayNow - 30) / 7);
+  const wSeen = gate * clamp(m.sport);
+  const wNear = clamp(m.nofap);
+  const wx = 30 + 70*wNear, lean = 6*wNear, lr = lean*Math.PI/180;
+  const hug = clamp((wNear-0.7)/0.3);
+  const wl = ([x,y]) => { const dx = x-wx, dy = y-322; return [dx*Math.cos(lr) + dy*Math.sin(lr), -dx*Math.sin(lr) + dy*Math.cos(lr)]; };
+  const girl = kids[1];
+  const handW = toWorld([156, 132]);                                               // her arm goes around behind dad's back
+  const WA1 = 34, WA2 = 32;
+  const rArm = arm2([21,-208], P([25,-143], wl(handW), hug), WA1, WA2, (a,b) => a[0] > b[0]);
+  const gHug = u2*hug;                                                              // wraps the girl from the side once she's lifted
+  const gHandW = girl.W([17,-92]);
+  const lArm = arm2([-21,-208], P([-25,-143], wl(gHandW), gHug), WA1, WA2, (a,b) => gHug > 0 ? a[1] > b[1] : a[0] < b[0]);
+  const wStyle = `opacity:${(0.03+0.97*wSeen).toFixed(2)};stroke:var(--line);stroke-width:1.2;fill:none;stroke-linecap:round;stroke-linejoin:round`;
+  const wT = `translate(${wx.toFixed(1)} 322) rotate(${lean.toFixed(1)})`;
+  // an opaque silhouette in the background colour sits under her, so the sun goes behind her instead of shining through
+  const occ = clamp(wSeen*4);
+  const woman = `
+    <g transform="${wT}" style="opacity:${occ.toFixed(2)};fill:var(--paper);stroke:none">
+      <path d="${W_HAIR}"/><path d="${W_BODY}"/><ellipse cx="0" cy="-237" rx="11" ry="14"/>
+      <path d="M-21,-208 L${f1(lArm.E)} L${f1(lArm.H)} M21,-208 L${f1(rArm.E)} L${f1(rArm.H)}"
+            style="stroke:var(--paper);stroke-width:8;fill:none;stroke-linecap:round"/>
+    </g>
+    <g transform="${wT}" style="${wStyle}">
+      <path d="${W_HAIR}" style="fill:var(--hair);fill-opacity:.95"/>
+      <path d="${W_BODY}" style="fill:var(--skin)"/>
+      <clipPath id="wdress"><path d="${W_BODY}"/></clipPath>
+      <g clip-path="url(#wdress)"><rect x="-40" y="-230" width="80" height="169" style="fill:var(--cloth);stroke:none"/>${floralDress()}</g>
+      <path d="M-31,-61 L31,-61" style="stroke-width:1"/>
+      <path d="${W_BODY}" style="fill:url(#hatch);fill-opacity:.1;stroke:none"/>
+      <path d="${W_BODY}"/>
+      <ellipse cx="0" cy="-237" rx="11" ry="14" style="fill:var(--skin)"/>
+      <path d="M-12,-240 Q-12,-254 0,-253 Q12,-254 12,-240 Q4,-247 -12,-240 Z" style="fill:var(--hair);fill-opacity:.95"/>
+      <path d="M-6.5,-238 q2.7,-2 5.4,0 q-2.7,1.5 -5.4,0 M1.1,-238 q2.7,-2 5.4,0 q-2.7,1.5 -5.4,0" style="fill:#FBF6EE;stroke-width:0.8"/>
+      <circle cx="-3.8" cy="-238.1" r="1.1" style="fill:var(--line);stroke:none"/><circle cx="3.8" cy="-238.1" r="1.1" style="fill:var(--line);stroke:none"/>
+      <path d="M-7,-242 q3,-1.6 6,-.3 M1,-242.3 q3,-1.3 6,.3" style="stroke-width:0.8"/>
+      ${mouthPath(0, -229, 0.5 + 0.4*clamp((wNear-0.6)/0.4), 0.7)}
+    </g>`;
+  // the arm by the girl: limb behind the girl, hand on top once it rests on her shoulder
+  const womanGirlArm = `<g transform="${wT}" style="${wStyle}">${gHug > 0.5 ? handSVG(lArm.H[0], lArm.H[1], 8 - lean, 0.7, false) : limbHand(lArm.E, lArm.H, 0.7, false)}</g>`;
+  const womanGirlLimb = `<g transform="${wT}" style="${wStyle}">${limb(`M-21,-208 L${f1(lArm.E)} L${f1(lArm.H)}`, 8)}</g>`;
+  // the arm on dad's side always stays behind dad
+  const womanArm = `<g transform="${wT}" style="${wStyle}">${limb(`M21,-208 L${f1(rArm.E)} L${f1(rArm.H)}`, 8)}${limbHand(rArm.E, rArm.H, 0.7, true)}</g>`;
+  const womanHand = hug > 0.05 ? `<g style="${wStyle}"><ellipse cx="${handW[0].toFixed(1)}" cy="${(handW[1]+1).toFixed(1)}" rx="6" ry="4" transform="rotate(-15 ${handW[0].toFixed(1)} ${handW[1].toFixed(1)})" style="fill:var(--skin);opacity:${hug.toFixed(2)}"/><path d="M${handW[0]-3},${handW[1]+3} l2,3 M${handW[0]},${handW[1]+4} l1.5,3 M${handW[0]+3},${handW[1]+3} l1,3" style="opacity:${hug.toFixed(2)};stroke-width:.9"/></g>` : '';
+
+  // injury markers
+  const lpL = legPts(-1), lpR = legPts(1);
+  const zp = {
+    galva:toWorld([170,50+hy]), kaklas:toWorld([170,86]), petysK:toWorld(S(-1)), petysD:toWorld(S(1)),
+    alkuneK:toWorld(fk(-1,...arm[-1])), alkuneD:toWorld(fk(1,...arm[1])),
+    riesasK:toWorld(fk(-1,...arm[-1],40)), riesasD:toWorld(fk(1,...arm[1],40)),
+    nugaraV:toWorld([170,112]), nugaraA:toWorld([170,172]),
+    klubasK:lpL.H, klubasD:lpR.H, kelisK:lpL.K, kelisD:lpR.K, kulkK:lpL.A, kulkD:lpR.A
+  };
+  const zones = state.injuries.map(z=>{
+    const p = zp[z.zone]; if(!p) return '';
+    return `<g class="zone" data-id="${z.id}" tabindex="0" role="button" aria-label="${ZONES[z.zone]}, skausmas ${z.pain}">
+      <circle cx="${p[0]}" cy="${p[1]}" r="13" style="fill:transparent;stroke:none"/>
+      <circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:${painColor(z.pain)};fill-opacity:.7;stroke:${painColor(z.pain)};stroke-width:1.2"/>
+    </g>`;
+  }).join('');
+
+  // all titles down the right side: faint until reached, the current one highlighted
+  const curLvl = preview !== null ? 1 + Math.round(preview*29) : xpData().level;
+  const curTitle = (TITLES.filter(t => t[0] <= curLvl).pop() || [0])[0];
+  const titlesCol = `<g style="font-style:italic">${TITLES.map(([lv, name], i) => {
+      const y = -20 + i*15.4, got = lv <= curLvl, cur = lv === curTitle;
+      return `<text x="333" y="${y.toFixed(1)}" text-anchor="end" style="font-size:${cur ? 13.8 : 12.4}px;font-weight:${cur ? 700 : 400};fill:${cur ? 'var(--sanguine)' : (got ? 'var(--ink)' : 'var(--ink-soft)')};opacity:${got ? (cur ? 1 : 0.85) : 0.22}">${esc(name)}</text>`;
+    }).join('')}</g>`;
+  // kids' speech bubble
+  let bubble = '';
+  {
+    let lvl = null;
+    if(preview !== null) lvl = 1 + Math.round(preview*29);
+    else { const ups = state.levelUps || {}; const todays = Object.keys(ups).filter(n => ups[n] === today()).map(Number); if(todays.length) lvl = Math.max(...todays); }
+    if(lvl && lvl > 1 && KID_SAYS[lvl]){
+      const [txt, who] = KID_SAYS[lvl];
+      const words = txt.split(' '), lines = []; let cur = '';
+      words.forEach(w => { if((cur + ' ' + w).trim().length > 17){ lines.push(cur.trim()); cur = w; } else cur += ' ' + w; });
+      if(cur.trim()) lines.push(cur.trim());
+      const kid = who === 'girl' ? kids[1] : kids[0];
+      const hd = kid.W([0, -146]);
+      const bw = Math.max(...lines.map(l => l.length)) * 5.4 + 16, bh = lines.length * 12 + 10;
+      let bx = who === 'girl' ? hd[0] - bw + 22 : hd[0] - bw + 14;   // both bubbles open towards the middle, away from the titles
+      if(who === 'both') bx = 170 - bw/2;
+      bx = Math.max(4, Math.min(276 - bw, bx));
+      let by = (who === 'both' ? 0 : hd[1] - 14) - bh;
+      by = Math.max(-42, by);
+      const tx = who === 'both' ? 170 : hd[0], ty = who === 'both' ? by + bh + 8 : hd[1] - 4;
+      const tailX = Math.max(bx + 10, Math.min(bx + bw - 10, tx));
+      // the words next to the child who says them: white on the dark start, black with a thin white edge from 60 %
+      const dark = L >= 0.60;
+      const kidInk = dark ? '#1E140C' : '#FFF4E2';
+      const edge = dark ? 'stroke:#FFF8EC;stroke-width:1.3px;paint-order:stroke;stroke-linejoin:round;' : '';
+      const halfW = Math.max(...lines.map(l => l.length)) * 3.1;
+      const lineY0 = (who === 'both' ? -6 : hd[1] - 10) - (lines.length-1)*12;
+      let lx;
+      if(who === 'both') lx = 170;
+      else if(who === 'girl') lx = halfW + 4;          // pushed right to the left edge, so it covers mom as little as possible
+      else lx = Math.min(276 - halfW, Math.max(halfW + 4, hd[0] - 6));
+      // a short dash from the mouth towards the words
+      let tick = '';
+      if(who !== 'both'){
+        const mouth = kid.W([0, -118]), tp = [lx, lineY0 + (lines.length-1)*12 + 4];
+        const dx = tp[0]-mouth[0], dy = tp[1]-mouth[1], dl = Math.hypot(dx,dy);
+        if(dl > 18){
+          const a1 = [mouth[0] + dx/dl*8, mouth[1] + dy/dl*8], a2 = [mouth[0] + dx/dl*Math.min(dl-6, 22), mouth[1] + dy/dl*Math.min(dl-6, 22)];
+          tick = `<path d="M${a1[0].toFixed(1)},${a1[1].toFixed(1)} L${a2[0].toFixed(1)},${a2[1].toFixed(1)}" style="stroke:${kidInk};stroke-width:1.2;stroke-linecap:round;fill:none"/>`;
+        }
+      }
+      bubble = `<g style="font-style:italic;font-weight:600">${lines.map((l,i) =>
+        `<text x="${lx.toFixed(1)}" y="${(lineY0 + i*12).toFixed(1)}" text-anchor="middle" style="font-size:11.5px;fill:${kidInk};${edge}">${esc(l)}</text>`).join('')}</g>`;
+    }
+  }
+  // emotion words
+  const slots = [[12,-26,'start'],[12,-9,'start'],[12,8,'start'],[12,25,'start']];
+  // until 50 %: the old states fade away letter by letter from the left; from 50 %: the new states fill in from the left
+  const goodPhase = L >= 0.5;
+  const pp = goodPhase ? clamp((L-0.5)/0.5) : clamp(L/0.5);
+  const FAINT = 0, SOFT = 0.12;
+  const grad = (id, color) => {
+    // old: faded part grows from the left; new: bright part grows from the left
+    const edge = -SOFT + pp*(1 + 2*SOFT);
+    const [left, right] = goodPhase ? [1, FAINT] : [FAINT, 1];
+    return `<linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" style="stop-color:${color};stop-opacity:${left}"/>
+      <stop offset="${clamp(edge - SOFT).toFixed(3)}" style="stop-color:${color};stop-opacity:${left}"/>
+      <stop offset="${clamp(edge + SOFT).toFixed(3)}" style="stop-color:${color};stop-opacity:${right}"/>
+      <stop offset="1" style="stop-color:${color};stop-opacity:${right}"/></linearGradient>`;
+  };
+  const list = goodPhase ? state.words.to : state.words.from;
+  const col = 'var(--ink)';   // same as the titles: light on the dark start, dark on the bright end
+  const words = list.slice(0, slots.length).map((w, i) => {
+    const s = slots[i];
+    // hollow outline everywhere, the filled part painted on top
+    return `<defs>${grad('wg'+i, col)}</defs>
+      <text x="${s[0]}" y="${s[1]}" text-anchor="${s[2]}" style="fill:none;stroke:${col};stroke-width:.6;opacity:.75">${esc(w)}</text>
+      <text x="${s[0]}" y="${s[1]}" text-anchor="${s[2]}" style="fill:url(#wg${i})">${esc(w)}</text>`;
+  }).join('');
+
+  // the sun rises from the lower left and settles behind the head; fog clears around it
+  const th = L*Math.PI/2;
+  const sunX = 170 - 128*Math.cos(th), sunY = 335 - 280*Math.sin(th);
+  const sunR = 16 + 16*L, clearR = 30 + 330*L;
+  const rays = Array.from({length:16},(_,i)=>{
+    const a = i*Math.PI/8, r1 = sunR + 6, r2 = sunR + 6 + (6 + 30*L)*(i%2 ? 0.6 : 1);
+    return `M${(sunX+r1*Math.cos(a)).toFixed(1)},${(sunY+r1*Math.sin(a)).toFixed(1)} L${(sunX+r2*Math.cos(a)).toFixed(1)},${(sunY+r2*Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+  const sun = `
+    <circle cx="${sunX}" cy="${sunY}" r="${sunR*4}" style="fill:url(#sunGlow);opacity:${(0.2+0.8*L).toFixed(2)}"/>
+    <path d="${rays}" style="stroke:var(--amber);stroke-width:1.4;stroke-linecap:round;opacity:${(L*0.85).toFixed(2)}"/>
+    <circle cx="${sunX}" cy="${sunY}" r="${sunR}" style="fill:var(--amber);fill-opacity:${(0.3+0.6*L).toFixed(2)};stroke:var(--amber);stroke-width:1.2"/>`;
+  const fog = `<rect x="0" y="-45" width="340" height="405" mask="url(#fogMask)" style="fill:var(--paper2);opacity:${(0.92*(1-L)).toFixed(2)}"/>`;
+  const wisps = `
+    <g filter="url(#blur)" style="fill:var(--paper2);opacity:${((1-L)*0.75).toFixed(2)}">
+      <ellipse cx="80" cy="285" rx="120" ry="16"/><ellipse cx="270" cy="230" rx="110" ry="13"/>
+      <ellipse cx="170" cy="330" rx="180" ry="20"/><ellipse cx="120" cy="150" rx="90" ry="10"/>
+    </g>`;
+
+  // lifted children hug dad: the near arm goes over his shoulder, the hand rests by his neck
+  const hugParts = c => {
+    const sh = c.W([-14,-100]), Ltot = 44*c.s;
+    const dx = c.nearT[0]-sh[0], dy = c.nearT[1]-sh[1], dl = Math.hypot(dx,dy) || 1;
+    const tgt = [sh[0] + dx/dl*Ltot*0.94, sh[1] + dy/dl*Ltot*0.94];         // nearly straight, along the diagonal
+    const arm = arm2(sh, tgt, 22*c.s, 22*c.s, (a,b) => a[1] > b[1]);
+    return { arm: `<g style="stroke-linecap:round">${limb(`M${f1(sh)} L${f1(arm.E)} L${f1(arm.H)}`, 8*c.s)}</g>`,
+             hand: handSVG(arm.H[0], arm.H[1], c.side > 0 ? 120 : 60, 0.62*c.s, c.side > 0) };   // fingers rest over the shoulder
+  };
+  const hugOn = u2 > 0.55;
+  const boyHug = hugOn ? hugParts(kids[0]) : {arm:'', hand:''};
+  const girlHug = {arm:'', hand:''};
+  const kidsHug = boyHug.hand + girlHug.hand;
+  const dadStyle = `stroke:var(--line);fill:none;stroke-width:${sw};stroke-linecap:round;stroke-linejoin:round;opacity:${fo}`;
+  const upperT = `translate(0 ${drop.toFixed(1)})`;
+
+  $('#stage').innerHTML = `
+    <defs>
+      <pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+        <line x1="0" y1="0" x2="0" y2="4.5" style="stroke:var(--shade);stroke-width:.6"/>
+      </pattern>
+      <radialGradient id="warm"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.85"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:0"/></radialGradient>
+      <radialGradient id="heartGlow"><stop offset="0" style="stop-color:#7FE39A;stop-opacity:.7"/><stop offset="1" style="stop-color:#7FE39A;stop-opacity:0"/></radialGradient>
+      <radialGradient id="sunGlow"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:0"/></radialGradient>
+      <radialGradient id="clear"><stop offset="0.35" stop-color="black"/><stop offset="1" stop-color="white"/></radialGradient>
+      <mask id="fogMask" maskUnits="userSpaceOnUse" x="0" y="-45" width="340" height="405">
+        <rect x="0" y="-45" width="340" height="405" fill="white"/>
+        <circle cx="${sunX}" cy="${sunY}" r="${clearR}" fill="url(#clear)"/>
+      </mask>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <clipPath id="cUpper"><rect x="-60" y="-80" width="460" height="253"/></clipPath>
+      <filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    ${sun}
+    ${fog}
+    ${titlesCol}
+    ${woman}
+    ${womanArm}
+    ${womanGirlLimb}
+    <g style="${dadStyle}">
+      ${legs}
+      <g transform="${upperT}">${armG(-1, ...arm[-1])}${armG(1, ...arm[1])}</g>
+    </g>
+    ${drawKid(kids[1])}${drawKid(kids[0])}
+    ${womanGirlArm}
+    ${boyHug.arm}
+    <g style="${dadStyle}">
+      <g transform="${upperT}">
+        <g clip-path="url(#cUpper)"><g transform="${T}">
+          <path d="${BODY}" style="fill:var(--skin)"/>
+          <path d="${BODY}" style="fill:url(#hatch);fill-opacity:${hO};stroke:none"/>
+          ${gut}${lungs}
+          <path d="${MUSCLES}" style="opacity:${def};stroke-width:0.9"/>
+          <path d="${BODY}"/>
+          <path d="M141,94 Q134,102 137,112 Q139,117 143,118 M199,94 Q206,102 203,112 Q201,117 197,118" style="stroke:var(--skin);stroke-width:${(sw*1.15).toFixed(2)};opacity:.8"/>
+        </g></g>
+        ${head}
+      </g>
+      ${shorts}
+    </g>
+    ${kidsHug}
+    <g style="${dadStyle}">
+    </g>
+    ${wisps}
+    ${bubble}
+    ${zones}`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- render ---------- */
+const PAL = [   // [form, paper, paper2, card, accent, green, amber, skin, cloth]
+  [0.00, '#1B1714','#2B241F','#241E1A', '#D9542B','#A3B18A','#E8792B', '#9E6E50','#4E3E33'],
+  [0.30, '#2C261B','#3A3224','#332B20', '#D9822B','#B3BE90','#F0A030', '#A67A58','#4E4436'],
+  [0.41, '#6B5530','#7D6538','#745D34', '#E0952E','#B9C493','#F5B440', '#C08A62','#5E5040'],
+  [0.51, '#EDCF8A','#DDB96A','#F3DCA6', '#B8631F','#4F7A5C','#E8A12A', '#D9A077','#6E5A44'],
+  [1.00, '#FBF3E4','#EEE1C6','#FFF9EE', '#C2622A','#4F7A5C','#F2A33A', '#E6BC96','#6F7F86']
+];
+const INK_DARK = ['#E9DCC7','#9C8B76'], INK_LIGHT_BG = ['#2E1E14','#7A5A44'];
+const hx = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mixHex = (a,b,t) => '#' + hx(a).map((v,i) => Math.round(v + (hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+function applyDayTheme(L){
+  let i = 0; while(i < PAL.length-2 && L > PAL[i+1][0]) i++;
+  const A = PAL[i], B = PAL[i+1], t = clamp((L - A[0]) / (B[0] - A[0]));
+  const v = k => mixHex(A[k], B[k], t);
+  const r = document.documentElement.style;
+  r.setProperty('--paper', v(1)); r.setProperty('--paper2', v(2)); r.setProperty('--card', v(3));
+  r.setProperty('--sanguine', v(4)); r.setProperty('--verdigris', v(5)); r.setProperty('--amber', v(6));
+  r.setProperty('--skin', v(7)); r.setProperty('--cloth', v(8));
+  // text, outlines and button labels: whichever of light or dark ink contrasts more with the current background
+  const lum = h => { const c = hx(h).map(v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; };
+  const contrast = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+  const best = (bg, light, dark) => contrast(bg, light) >= contrast(bg, dark) ? light : dark;
+  const paper = v(1), ink = best(paper, '#FFF4E2', '#1E140C');
+  r.setProperty('--ink', ink);
+  r.setProperty('--ink-soft', mixHex(ink, paper, 0.28));
+  r.setProperty('--onacc', best(v(4), '#FFF8EC', '#1E140C'));
+  const f = ink === '#1E140C' ? 1 : 0;
+  r.setProperty('--hair', mixHex('#2B1C13', '#4A3326', clamp(L)));
+  r.setProperty('--boyc', mixHex('#3C4327', '#6F8148', clamp(L*1.25)));
+  r.setProperty('--girlc', mixHex('#6A5524', '#E6B73F', clamp(L*1.25)));
+  r.colorScheme = f < 0.5 ? 'dark' : 'light';
+}
+
+// Progress line of states across the width: Apatija Nerimas Liūdesys | Džiaugsmas Aiškumas Ramybė.
+// One boundary moves left -> right with the form: behind it the old states fade out and the new ones light up;
+// the new states first appear (faintly) from 35 %.
+function drawWordLine(L){
+  const W = 340, b = clamp(L) * W, soft = 10;
+  const bad = (state.words.from || []).slice(0,3), good = (state.words.to || []).slice(0,3);
+  const xs = [24, 80, 136, 196, 262, 316];
+  const ghost = clamp((L - 0.35) / 0.15) * 0.25;
+  const g = (id, leftA, rightA) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0">
+      <stop offset="0" style="stop-color:var(--ink);stop-opacity:${leftA}"/>
+      <stop offset="${clamp((b-soft)/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${leftA}"/>
+      <stop offset="${clamp((b+soft)/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${rightA}"/>
+      <stop offset="1" style="stop-color:var(--ink);stop-opacity:${rightA}"/></linearGradient>`;
+  $('#wordLine').innerHTML = `<defs>${g('wlBad', 0.16, 1)}${g('wlGood', 1, ghost)}</defs>
+    <line x1="2" y1="24" x2="${W-2}" y2="24" style="stroke:var(--paper2);stroke-width:2.4;stroke-linecap:round"/>
+    <line x1="2" y1="24" x2="${Math.max(2, b-2).toFixed(1)}" y2="24" style="stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:.8"/>
+    <g id="wlWords" style="font-style:italic;font-size:17px;font-weight:700;letter-spacing:-.2px" text-anchor="middle">
+      ${bad.map((w,i) => `<text x="${xs[i]}" y="15" style="fill:url(#wlBad)">${esc(w)}</text>`).join('')}
+      ${good.map((w,i) => `<text x="${xs[i+3]}" y="15" style="fill:url(#wlGood)">${esc(w)}</text>`).join('')}
+    </g>`;
+  try{
+    const ts = [...$('#wordLine').querySelectorAll('text')];
+    let lens = ts.map(t => t.getComputedTextLength());
+    let total = lens.reduce((a,b) => a+b, 0);
+    if(total > W - 4 - 5*4){   // too wide: shrink the font just enough
+      const fs = 17 * (W - 4 - 5*4) / total;
+      $('#wlWords').style.fontSize = fs.toFixed(2) + 'px';
+      lens = ts.map(t => t.getComputedTextLength()); total = lens.reduce((a,b) => a+b, 0);
+    }
+    if(total > 0){
+      const gap = (W - 4 - total) / (ts.length - 1);
+      let x = 2;
+      ts.forEach((t,i) => { t.setAttribute('x', (x + lens[i]/2).toFixed(1)); x += lens[i] + gap; });
+    }
+  }catch(e){}
+}
+function render(){
+  const m = metrics(), t = today(), mon = mondayKey();
+  applyDayTheme(m.L);
+  const ern = earnings(), total = ern.total, todayV = ern.todayV;
+  const xd = xpData();
+  const shownLvl = preview !== null ? 1 + Math.round(preview*(MAX_LEVEL-1)) : xd.level;
+  $('#lvlBig').innerHTML = `<small class="lbl">Lvl</small> ${shownLvl}/${MAX_LEVEL}`;
+  const pc = pace(xd.xp); $('#paceWord').textContent = pc.txt; $('#paceWord').className = pc.cls;
+  $('#xpTotal').textContent = xd.xp; $('#xpToday').textContent = `+${xpOn(today())}`;
+  $('#totalValue').textContent = eur(total);
+  $('#todayValue').textContent = `+${eur(todayV)}`;
+  const day = Math.max(1, daysBetween(state.start, t) + 1);
+  const all = Math.max(1, daysBetween(state.start, state.end) + 1);
+  const shownDay = preview !== null ? Math.round(1 + preview*(all-1)) : day;
+  $('#dayLabel').textContent = `${shownDay} / ${all}`;
+
+  drawAvatar(m);
+  drawWordLine(m.L);
+
+  if(preview === null) $('#progress').value = Math.round(m.real*100);
+  $('#progLabel').textContent = `Forma: ${Math.round(m.L*100)}%`;
+
+  const todayMin = state.workouts.filter(w=>w.d===t).reduce((a,w)=>a+w.min,0);
+  for(const h of ['food','nofap','smoke']){
+    const btn = document.querySelector(`[data-habit="${h}"]`);
+    btn.classList.toggle('on', state.habits[h].includes(t));
+    $('#s-'+h).textContent = streak(state.habits[h]) + ' d.';
+  }
+
+  $('#zoneList').innerHTML = state.injuries.map(z=>`
+    <div class="item"><span><span class="dot" style="background:${painColor(z.pain)}"></span>${ZONES[z.zone]} · ${z.pain}/10${z.name?`<br><small style="color:var(--ink-soft)">${esc(z.name)}</small>`:''}</span>
+    <span><button class="btn ghost" data-edit="${z.id}" style="padding:5px 10px">Atnaujinti</button><button class="x" data-delz="${z.id}" aria-label="Ištrinti">×</button></span></div>`).join('');
+
+  const ws = [...state.weights].sort((a,b)=>a.d<b.d?-1:1);
+  $('#weightList').innerHTML = ws.slice(-6).reverse().map(w=>`
+    <div class="item"><span>${w.d}</span><span>${w.kg} kg${w.fat?` · ${w.fat}% r.`:''}${w.mus?` · ${w.mus}% raum.`:''}<button class="x" data-delw="${w.d}" aria-label="Ištrinti">×</button></span></div>`).join('');
+  const sp = $('#spark');
+  if(ws.length >= 2){
+    const kgs = ws.map(w=>w.kg), mn = Math.min(...kgs)-0.5, mx = Math.max(...kgs)+0.5;
+    const pts = ws.map((w,i)=>`${(10+i*(280/(ws.length-1))).toFixed(1)},${(62-(w.kg-mn)/(mx-mn)*54).toFixed(1)}`).join(' ');
+    sp.innerHTML = `<polyline points="${pts}" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`;
+    sp.style.display = 'block';
+  } else sp.style.display = 'none';
+
+  $('#goalList').innerHTML = state.goals.map((g,i)=>`
+    <div class="goal ${g.done?'done':''}"><input type="checkbox" data-goal="${i}" ${g.done?'checked':''} aria-label="Pasiekta"><span style="flex:1">${esc(g.t)}</span><button class="x" data-delg="${i}" aria-label="Ištrinti">×</button></div>`).join('');
+}
+
+function renderOff(){
+  const l = [...(state.daysOff || [])].sort();
+  $('#offList').innerHTML = l.map(d => `<div class="item"><span>${d}</span><button class="x" data-deloff="${d}" aria-label="Ištrinti">×</button></div>`).join('') || '<p class="hint" style="margin:0">Nėra.</p>';
+}
+function renderEdit(){
+  const d = $('#editDate').value; if(!d){ $('#editBox').innerHTML = ''; return; }
+  const has = ex => state.workouts.some(w => w.d === d && w.ex === ex);
+  const offDay = state.workouts.some(w => w.d === d && w.off);
+  const box = (key, label, on) => `<label class="offbox" style="margin:0 0 6px"><input type="checkbox" data-edit-key="${key}" ${on ? 'checked' : ''}> ${label}</label>`;
+  $('#editBox').innerHTML =
+    box('r9', '9 min rutina', has('r9')) +
+    EXTRAS.map(e => box('ex:' + e.id, e.n, has(e.id))).join('') +
+    box('off', 'Pratimai tą dieną ne darbo metu <small>(be gold, +50 % XP)</small>', offDay) +
+    box('h:food', 'Sveiki pietūs', state.habits.food.includes(d)) +
+    box('h:nofap', 'NFP', state.habits.nofap.includes(d)) +
+    box('h:smoke', 'Nerūkiau', state.habits.smoke.includes(d));
+}
+function fillSettings(){
+  renderOff();
+  $('#editDate').min = state.start; $('#editDate').max = today(); if(!$('#editDate').value) $('#editDate').value = today();
+  $('#smokedBefore').value = state.smokedBefore || 0;
+  renderEdit();
+  $('#startDate').value = state.start; $('#endDate').value = state.end;
+  $('#wordsFrom').value = state.words.from.join(', '); $('#wordsTo').value = state.words.to.join(', ');
+  $('#zoneSel').innerHTML = Object.entries(ZONES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+}
+
+/* ---------- events ---------- */
+let devPreview = false;
+$('#progress').oninput = e => {
+  const real = Math.round(metrics().real * 100);
+  if(!devPreview && +e.target.value > real) e.target.value = real;     // look back only, never ahead
+  preview = e.target.value/100; render();
+};
+$('#progress').onchange = () => { if(!devPreview){ preview = null; render(); } };   // let go -> back to today
+$('#devChk').onchange = e => { devPreview = e.target.checked; if(!devPreview){ preview = null; render(); } };
+
+const dlgMove = $('#dlgMove'), dlgZone = $('#dlgZone');
+// Main daily routine: 9 movements x 60 s, all standing
+const ROUTINE9 = [
+  {n:'Lymphatic hops', cue:'Spyruokliuok ant pėdų pagalvėlių, kulnai vos kyla. Rankos laisvos, kratosi kartu.'},
+  {n:'Body waves', cue:'Pasilenk į priekį, rankos atgal. Tada lenk kelius, stumk klubus pirmyn ir banga išsitiesk iki krūtinės.'},
+  {n:'Trunk twists', cue:'Keliai minkšti. Sukis liemeniu į šonus, rankos sulenktos ir laisvai sukasi kartu, galinis kulnas pasisuka.'},
+  {n:'Arm waves', cue:'Pakaitomis švelniai kelk vieną ranką virš galvos, kol kita leidžiasi žemyn. Judesys minkštas, kaip vandenyje.'},
+  {n:'Dead arms', cue:'Sukis iš klubų, o rankos visiškai pasyvios: jos pačios švytuoja ir apsivynioja apie kūną.'},
+  {n:'Golf swings', cue:'Rankos kartu mojuoja įstrižai aukštyn į šoną. Galinis kulnas pakyla ir klubas pasisuka kartu. Kaitalok puses.'},
+  {n:'Marches', cue:'Žygiuok vietoje, kelius kelk aukštai, o rankas kiekvienu žingsniu plačiai išskėsk.'},
+  {n:'Ballet squats', cue:'Platus stovas, pirštai į šonus. Rankomis apsuk ratą virš galvos ir giliai nusileisk į plié.'},
+  {n:'Horseback stance', cue:'Gilus, platus raitelio stovas, rankos prieš krūtinę. Laikyk ir ramiai kvėpuok, keliai virš pėdų.'}
+];
+// Stick-figure reference animation for each routine movement (front view, 120x112 box)
+// Front view unless noted. Ground at y=106. F = ankle, T = toes. bl/br = 1 when that arm is behind the body (drawn faint).
+const N = {h:[60,20], lS:[50,34], rS:[70,34], lE:[47,50], lH:[46,64], rE:[73,50], rH:[74,64],
+           lP:[54,64], rP:[66,64], lK:[53,84], lF:[53,102], lT:[48,106], rK:[67,84], rF:[67,102], rT:[72,106], bl:0, br:0};
+const PZ = (...o) => Object.assign({}, N, ...o);
+const UPPER_K = ['h','lS','rS','lE','lH','rE','rH'];
+const shiftP = (p, dx, dy, keys) => { const q = {...p}; (keys || Object.keys(q).filter(k => Array.isArray(q[k]))).forEach(k => q[k] = [q[k][0]+dx, q[k][1]+dy]); return q; };
+const SWAP = {lS:'rS',rS:'lS',lE:'rE',rE:'lE',lH:'rH',rH:'lH',lP:'rP',rP:'lP',lK:'rK',rK:'lK',lF:'rF',rF:'lF',lT:'rT',rT:'lT',h:'h',bl:'br',br:'bl'};
+const mir = q => { const o = {}; for(const k in q) o[SWAP[k]] = Array.isArray(q[k]) ? [120 - q[k][0], q[k][1]] : q[k]; return o; };
+const SHOULDER_W = {lK:[51,84], rK:[69,84], lF:[51,102], rF:[69,102], lT:[46,106], rT:[74,106]};
+const WIDE_LEGS  = {lK:[48,84], rK:[72,84], lF:[45,102], rF:[75,102], lT:[40,106], rT:[80,106]};
+
+// 1 Lymphatic hops: small bounce, knees and ankles flex on landing, elbows soften
+const hopDown = PZ({h:[60,23], lS:[50,37], rS:[70,37], lE:[47,52], lH:[51,63], rE:[73,52], rH:[69,63],
+                    lP:[54,67], rP:[66,67], lK:[51,85], rK:[69,85]});
+const hopUp = shiftP(PZ({lE:[46,50], lH:[45,64], rE:[74,50], rH:[75,64], lF:[53,100], lT:[51,105], rF:[67,100], rT:[69,105]}), 0, -4);
+
+// 2 Body waves (front): slight dip at the knees with hands down, then straighten with hands overhead
+const wTall = PZ({h:[60,19], lE:[48,20], lH:[48,6], rE:[72,20], rH:[72,6]});
+const wDip  = shiftP(PZ({lP:[54,69], rP:[66,69], lK:[49,87], rK:[71,87], lE:[46,53], lH:[49,67], rE:[74,53], rH:[71,67]}), 0, 5, UPPER_K);
+
+// 3 Trunk twists: feet shoulder width, hands together at the chest, turning at the waist
+const twBase = PZ(SHOULDER_W, {lE:[42,46], lH:[58,42], rE:[78,46], rH:[62,42]});
+const twL = PZ(SHOULDER_W, {h:[56,20], lS:[52,34], rS:[64,34], lE:[40,40], lH:[50,42], rE:[62,47], rH:[54,42]});
+
+// 4 Arm waves: one arm straight up overhead, the other straight down, switching
+const awL = PZ({lE:[48,20], lH:[47,6], rE:[72,50], rH:[73,65]});
+
+// 5 Dead arms: wide stance, big turn at the waist and shoulders; the forearms whip up onto the chest (front arm) and up behind to the shoulder blade (back arm)
+const daL = PZ(WIDE_LEGS, {h:[55,20], lS:[54,34], rS:[62,34], lP:[55,64], rP:[65,64],
+                           rE:[67,47], rH:[51,37], lE:[43,46], lH:[60,37], bl:1});
+const daMid = PZ(WIDE_LEGS, {lE:[43,48], lH:[34,60], rE:[77,48], rH:[86,60]});
+
+// 6 Golf swings: wide stance; big turn of shoulders and hips to the left, right heel high and the foot pivots in,
+// left arm straight up past head height, right elbow bent with the hand onto the chest; swing through the middle to the other side
+const gL = PZ(WIDE_LEGS, {h:[59,20], lS:[55,34], rS:[62,35], lP:[56,64], rP:[63,64],
+                          lE:[42,25], lH:[29,14], rE:[67,48], rH:[52,40],
+                          lK:[49,84], rK:[60,83], rF:[70,94], rT:[63,105]});
+const gMid = PZ(WIDE_LEGS, {lE:[52,50], lH:[58,70], rE:[68,50], rH:[62,70], lK:[49,85], rK:[71,85]});
+
+// 7 Marches: arms straight out to the sides; knee up and both hands come in to touch it; knee down, arms out again
+const mOut = PZ({lE:[37,34], lH:[23,34], rE:[83,34], rH:[97,34]});
+const mL = PZ({h:[59,22], lS:[50,35], rS:[70,35], lK:[51,70], lF:[52,88], lT:[47,92], lE:[44,52], lH:[50,67], rE:[64,53], rH:[54,67]});
+
+// 8 Ballet squats: wide stance; sink with loose hands almost to the floor between the legs, rise with arms out and up to meet overhead
+const bStand = {lP:[54,62], rP:[66,62], lK:[47,82], lF:[43,102], lT:[37,106], rK:[73,82], rF:[77,102], rT:[83,106]};
+const bDeep  = {lP:[53,80], rP:[67,80], lK:[38,86], lF:[42,102], lT:[36,106], rK:[82,86], rF:[78,102], rT:[84,106]};
+const bBottom = shiftP(PZ(bDeep, {h:[60,22], lE:[51,52], lH:[57,68], rE:[69,52], rH:[63,68]}), 0, 22, UPPER_K);
+const bSide   = PZ(bStand, {lE:[36,32], lH:[22,30], rE:[84,32], rH:[98,30]});
+const bTop    = PZ(bStand, {h:[60,19], lE:[45,18], lH:[58,5], rE:[75,18], rH:[62,5]});
+const bHalf   = shiftP(PZ({lP:[54,71], rP:[66,71], lK:[42,85], lF:[43,102], lT:[37,106], rK:[78,85], rF:[77,102], rT:[83,106]},
+                          {lE:[38,44], lH:[30,56], rE:[82,44], rH:[90,56]}), 0, 9, UPPER_K);
+
+// 9 Horseback stance: wide stance, thighs about level, palms together at the chest, steady breathing
+const hs1 = shiftP(PZ({lP:[53,84], rP:[67,84], lK:[37,85], lF:[38,102], lT:[32,106], rK:[83,85], rF:[82,102], rT:[88,106]},
+                      {lE:[43,48], lH:[59,42], rE:[77,48], rH:[61,42]}), 0, 18, UPPER_K);
+const hs2 = shiftP(hs1, 0, 1.5, UPPER_K);
+
+const STICK = [
+  {t:0.55, k:[hopDown, hopUp]},                         // Lymphatic hops
+  {t:2.4,  k:[wTall, wDip]},                            // Body waves
+  {t:2.2,  k:[twL, twBase, mir(twL), twBase]},          // Trunk twists
+  {t:2.4,  k:[awL, mir(awL)]},                          // Arm waves
+  {t:1.8,  k:[daL, daMid, mir(daL), daMid]},            // Dead arms
+  {t:2.6,  k:[gL, gMid, mir(gL), gMid]},                // Golf swings
+  {t:3.2,  k:[mOut, mL, mOut, mir(mL)]},                // Marches
+  {t:5.2,  k:[bBottom, bHalf, bSide, bTop, bSide, bHalf]}, // Ballet squats
+  {t:4.0,  k:[hs1, hs2]}                                // Horseback stance
+];
+function stickPose(i, ms){
+  const st = STICK[i], n = st.k.length;
+  const ph = ((ms/1000) / st.t) % 1 * n, a = Math.floor(ph), f = ph - a;
+  const e = f*f*(3-2*f), A = st.k[a], B = st.k[(a+1) % n], q = {};
+  for(const key in A) q[key] = Array.isArray(A[key]) ? [lerp(A[key][0], B[key][0], e), lerp(A[key][1], B[key][1], e)] : lerp(A[key], B[key] ?? 0, e);
+  return q;
+}
+function stickSVG(q){
+  const L = (a,b) => `M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+  const neck = [(q.lS[0]+q.rS[0])/2, (q.lS[1]+q.rS[1])/2], pel = [(q.lP[0]+q.rP[0])/2, (q.lP[1]+q.rP[1])/2];
+  const st = o => `stroke:var(--ink);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:${o.toFixed(2)}`;
+  const body = [L(neck,q.h), L(neck,pel), L(q.lS,q.rS), L(q.lP,q.rP), L(q.lP,q.lK), L(q.lK,q.lF), L(q.lF,q.lT), L(q.rP,q.rK), L(q.rK,q.rF), L(q.rF,q.rT)].join(' ');
+  const lArm = L(q.lS,q.lE) + ' ' + L(q.lE,q.lH), rArm = L(q.rS,q.rE) + ' ' + L(q.rE,q.rH);
+  const bl = q.bl || 0, br = q.br || 0;
+  return `<path d="M16,106 L104,106" style="stroke:var(--paper2);stroke-width:2"/>
+    ${bl > 0.5 ? `<path d="${lArm}" style="${st(1-0.6*bl)}"/>` : ''}${br > 0.5 ? `<path d="${rArm}" style="${st(1-0.6*br)}"/>` : ''}
+    <path d="${body}" style="${st(1)}"/>
+    ${bl <= 0.5 ? `<path d="${lArm}" style="${st(1-0.6*bl)}"/>` : ''}${br <= 0.5 ? `<path d="${rArm}" style="${st(1-0.6*br)}"/>` : ''}
+    <circle cx="${q.h[0].toFixed(1)}" cy="${q.h[1].toFixed(1)}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:3"/>`;
+}
+let figRAF = null;
+function figLoop(ms){
+  const el = document.getElementById('tFig');
+  if(!el){ figRAF = null; return; }
+  const i = (tPhase === 'rest' && !tDone) ? Math.min(tIdx+1, ROUTINE9.length-1) : tIdx;
+  el.innerHTML = stickSVG(stickPose(i, ms));
+  figRAF = requestAnimationFrame(figLoop);
+}
+
+// Starter extras: little space, standing, a band and a table at most
+const EXTRAS = [
+  {id:'row',   n:'Band row',               reps:'3 × 12 reps', min:3, how:'Guma už durų rankenos ar stulpo. Trauk alkūnes atgal pro šonus, suspausk mentes, 1 s pauzė.'},
+  {id:'apart', n:'Banded pull-aparts',     reps:'2 × 15 reps', min:2, how:'Rankos tiesios pečių aukštyje. Tempk gumą į šonus iki krūtinės, pečiai žemyn.'},
+  {id:'extrot',n:'Band external rotation', reps:'2 × 12 reps kiekviena ranka', min:3, how:'Alkūnė prispausta prie šono, sulenkta 90°. Sukk dilbį į išorę. Dešiniam pečiui tik tiek, kiek neskauda.'},
+  {id:'tuck',  n:'Wall chin tuck',         reps:'10 reps, laikyk po 5 s', min:2, how:'Nugara ir pakaušis prie sienos. Įtrauk smakrą tiesiai atgal, lyg darytum dvigubą smakrą.'},
+  {id:'slide', n:'Wall slides',            reps:'2 × 10 reps', min:2, how:'Dilbiai prie sienos. Slink rankas aukštyn ir žemyn, juosmuo neatsikelia nuo sienos.'},
+  {id:'plank', n:'Incline plank',          reps:'3 × 20–30 s', min:3, how:'Dilbiai ant stalo, kūnas tiesus nuo galvos iki kulnų, core ir sėdmenys įtempti.'},
+  {id:'pallof',n:'Pallof press',           reps:'2 × 10 reps kiekviena pusė', min:3, how:'Guma iš šono krūtinės aukštyje. Stumk tiesiai į priekį ir neleisk kūnui pasisukti.'},
+  {id:'sts',   n:'Sit-to-stand',           reps:'2 × 10 reps', min:2, how:'Nuo kėdės krašto atsistok be rankų, lėtai nusileisk. Keliai virš pėdų.'},
+  {id:'calf',  n:'Slow calf raises',       reps:'2 × 12 reps', min:2, how:'Kilk ant pirštų 2 s, nusileisk per 3 s. Prisilaikyk už stalo.'},
+  {id:'bal',   n:'Single-leg balance',     reps:'3 × 30 s kiekviena koja', min:3, how:'Stovėk ant vienos kojos, kelis minkštas. Sunkiau: užsimerk. Kai užeina kryžkaulio skausmas, praleisk.'}
+];
+// 3 extras a day, rotating: upper body, core and legs mixed
+const ROTATION = [['row','plank','calf'],['apart','pallof','sts'],['extrot','tuck','bal'],['slide','row','plank'],['apart','pallof','calf']];
+const exName = id => id === 'r9' ? '9 min rutina' : ((EXTRAS.find(e=>e.id===id)||{}).n || '');
+const doneToday = id => state.workouts.some(w=>w.d===today() && w.ex===id);
+function todaysPicks(){
+  const i = Math.max(0, daysBetween(state.start, today())) % ROTATION.length;
+  return ROTATION[i].map(id => EXTRAS.find(e=>e.id===id));
+}
+let showAll = false;
+function exCard(e){
+  const d = doneToday(e.id);
+  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':''}${e.n}<span class="reps">${e.reps}</span><small>${e.how}</small></button>`;
+}
+let offWork = null;   // null = automatic (on for weekends, holidays and own days off)
+const isOff = () => offWork === null ? !isWorkday(today()) : offWork;
+const offBox = () => `<label class="offbox"><input type="checkbox" id="offChk" ${isOff() ? 'checked' : ''}> Darau ne darbo metu <small>(be gold, +50 % XP)</small></label>`;
+function moveList(){
+  stopTimer();
+  const r9 = doneToday('r9');
+  const list = showAll ? EXTRAS : todaysPicks();
+  $('#moveBody').innerHTML = `${offBox()}
+    <div class="routine"><b>9 min rutina ${r9?'<span style="color:var(--verdigris)">✓</span>':''}</b>
+      <small>Kasdien · 9 judesiai po 60 s, viskas stovint</small>
+      <button class="go" id="startR9">▶ ${r9 ? 'Daryti dar kartą' : 'Pradėti'}</button>
+      ${r9 ? '' : '<button class="credit" id="creditR9">✓ Įskaityti be laikmačio</button>'}</div>
+    <div class="sec-h">${showAll ? 'Visi papildomi pratimai' : 'Papildomi šiandien · 3 pratimai'}</div>
+    ${list.map(exCard).join('')}
+    <button class="linkbtn" id="toggleAll">${showAll ? 'Rodyti tik šiandienos 3' : 'Rodyti visus papildomus'}</button>`;
+  workText();
+}
+function moveDetail(id){
+  const e = EXTRAS.find(x=>x.id===id), d = doneToday(id);
+  $('#moveBody').innerHTML = `${offBox()}<h3>${e.n}</h3><p class="reps" style="color:var(--sanguine);margin:0 0 6px">${e.reps}</p><p class="hint">${e.how}</p>
+    <button class="go" data-log="${id}">${d ? '✓ Jau padaryta šiandien' : (isOff() ? 'Padaryta (+15 XP)' : 'Padaryta (+0,50 €)')}</button>
+    <button class="linkbtn" id="backList">← Atgal</button>`;
+  workText();
+}
+
+/* ----- 9 min timer ----- */
+const DUR = 60;
+const REST = 20;
+let tPhase = 'work';
+let tIdx = 0, tLeft = DUR, tRun = false, tLast = 0, tInt = null, tDone = false, tSpent = 0, wake = null;
+let actx;
+function beep(f=880, ms=180){
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(.2, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + ms/1000);
+    o.start(); o.stop(actx.currentTime + ms/1000); }catch(e){}
+}
+function timerView(){
+  $('#moveBody').innerHTML = `<div class="timer">
+    <div class="cnt" id="tCnt"></div><div class="now" id="tLabel">Dabar</div><h3 id="tName"></h3>
+    <svg id="tFig" class="tfig" viewBox="0 0 120 112" aria-hidden="true"></svg>
+    <div class="clock" id="tClock">1:00</div><div class="bar"><i id="tBar"></i></div>
+    <p class="cue" id="tCue"></p>
+    <div class="ctl"><button id="tPrev" aria-label="Ankstesnis">◀</button><button class="main" id="tPlay">Pauzė</button><button id="tNext" aria-label="Kitas">▶</button></div>
+    <div class="up" id="tUp"></div>
+    <button class="credit" id="creditR9">✓ Įskaityti visą rutiną</button>${offBox()}</div>`;
+}
+function timerShow(){
+  if(!$('#tName')) return;
+  const ex = ROUTINE9[tIdx], rest = tPhase === 'rest' && !tDone, dur = rest ? REST : DUR;
+  document.querySelector('.timer').classList.toggle('rest', rest);
+  $('#tCnt').textContent = tDone ? '' : `${tIdx+1} / ${ROUTINE9.length}`;
+  $('#tLabel').textContent = tDone ? '' : (rest ? 'Get ready' : '');
+  $('#tName').textContent = tDone ? 'Atlikta!' : (rest ? 'Toliau: ' + ROUTINE9[tIdx+1].n : ex.n);
+  $('#tCue').textContent = tDone ? `${Math.round((ROUTINE9.length*DUR + (ROUTINE9.length-1)*REST)/60)} min įrašyta. Gali pereiti prie papildomų pratimų.` : (rest ? ROUTINE9[tIdx+1].cue : ex.cue);
+  $('#tUp').textContent = tDone || rest ? '' : (tIdx < ROUTINE9.length-1 ? 'Po to: ' + ROUTINE9[tIdx+1].n : 'Paskutinis judesys');
+  $('#tPlay').textContent = tDone ? 'Grįžti' : (tRun ? 'Pauzė' : 'Tęsti');
+  const t = Math.ceil(tLeft);
+  $('#tClock').textContent = tDone ? '✓' : `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  $('#tBar').style.width = tDone ? '100%' : ((dur-tLeft)/dur*100) + '%';
+}
+function goWork(i){ tIdx = i; tPhase = 'work'; tLeft = DUR; }
+function timerTick(){
+  const now = Date.now(), dt = tLast ? (now - tLast)/1000 : 0; tLast = now;
+  if(!tRun || tDone) return;
+  const before = tLeft; tLeft -= dt;
+  tSpent += dt;                                  // rest time counts too
+  if(before > 3 && tLeft <= 3) beep(660, 120);
+  if(tLeft <= 0){
+    if(tPhase === 'work'){
+      if(tIdx < ROUTINE9.length-1){ beep(520, 300); tPhase = 'rest'; tLeft = REST; }
+      else { beep(990, 500); finishTimer(true); }
+    } else { beep(990, 260); goWork(tIdx+1); }
+  }
+  timerShow();
+}
+async function startTimer(){
+  goWork(0); tRun = true; tDone = false; tSpent = 0; tLast = Date.now();
+  timerView(); beep(); timerShow();
+  if(!figRAF) figRAF = requestAnimationFrame(figLoop);
+  clearInterval(tInt); tInt = setInterval(timerTick, 200);
+  try{ wake = await navigator.wakeLock?.request('screen'); }catch(e){}
+}
+function stopTimer(){ clearInterval(tInt); tInt = null; tRun = false; try{ wake && wake.release(); }catch(e){} wake = null; }
+function finishTimer(full){
+  const min = full ? (ROUTINE9.length*DUR + (ROUTINE9.length-1)*REST)/60 : Math.floor(tSpent/60);
+  stopTimer(); tDone = true;
+  if(min >= 1){ state.workouts.push({d:today(), min, ex:'r9', off:isOff()}); commit(); }
+  if(full) timerShow(); else moveList();
+}
+
+// mark the whole routine as done today (e.g. done without the timer)
+function creditRoutine(){
+  stopTimer(); tDone = true;
+  if(!doneToday('r9')){ state.workouts.push({d:today(), min:(ROUTINE9.length*DUR + (ROUTINE9.length-1)*REST)/60, ex:'r9', off:isOff()}); commit(); }
+  moveList();
+}
+function workText(){
+  const ern = earnings(), v = ern.days[today()], wi = ern.weekInfo;
+  let txt = 'Šiandien dar nesportavai.';
+  if(v){
+    const parts = [];
+    if(v.r9Paid) parts.push(`rutina ${eur(PRICE_ROUTINE)}`);
+    if(v.np) parts.push(`${v.np} papild. × ${eur(PRICE_EXTRA)}`);
+    const offN = (v.r9 && !v.r9Paid ? 1 : 0) + (v.n - v.np);
+    txt = parts.length ? `Šiandien: ${parts.join(' + ')}` + (v.pct ? ` · +${v.pct} %` : '') + ` → ${eur(v.value)}.` : 'Šiandien gold: 0,00 €.';
+    if(offN) txt += ` Ne darbo metu: ${offN} (tik XP).`;
+    txt += ` XP +${xpOn(today())}.`;
+    if(v.r9Paid && v.np < 3) txt += ` Dar ${3 - v.np} papild. iki +15 %.`;
+    else if(v.r9Paid && v.np < 5) txt += ` Dar ${5 - v.np} papild. iki +20 %.`;
+  }
+  if(wi.total) txt += ` Savaitė: rutina ${wi.routine}/${wi.total} d.`;
+  const wb = ern.bonuses.filter(b => b.date === today());
+  wb.forEach(b => { txt += ` ${b.kind === 'week' ? 'Savaitės' : 'Mėnesio'} priedas +${b.pct} % = ${eur(b.amount)}!`; });
+  $('#workToday').textContent = txt;
+}
+const openMove = ()=>{ showAll = false; offWork = null; moveList(); dlgMove.showModal(); };
+$('#moveBody').addEventListener('change', e => { if(e.target.id === 'offChk'){ offWork = e.target.checked; if(!document.querySelector('.timer')){ const det = document.querySelector('[data-log]'); det ? moveDetail(det.dataset.log) : moveList(); } } });
+$('#moveBtn').onclick = openMove;
+dlgMove.addEventListener('close', ()=>{ if(tInt && !tDone) finishTimer(false); stopTimer(); });
+$('#moveBody').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.ex) moveDetail(b.dataset.ex);
+  else if(b.dataset.log){ const x = EXTRAS.find(q=>q.id===b.dataset.log); state.workouts.push({d:today(), min:x.min, ex:x.id, off:isOff()}); commit(); moveList(); }
+  else if(b.id === 'toggleAll'){ showAll = !showAll; moveList(); }
+  else if(b.id === 'backList') moveList();
+  else if(b.id === 'startR9') startTimer();
+  else if(b.id === 'tPlay'){ if(tDone){ moveList(); } else { tRun = !tRun; tLast = Date.now(); timerShow(); } }
+  else if(b.id === 'tNext'){ if(!tDone && tIdx < ROUTINE9.length-1){ goWork(tIdx+1); timerShow(); } }
+  else if(b.id === 'tPrev'){ if(!tDone){ goWork(tPhase === 'rest' ? tIdx : Math.max(0, tIdx-1)); timerShow(); } }
+  else if(b.id === 'creditR9') creditRoutine();
+});
+$('#closeWork').onclick = ()=>dlgMove.close();
+
+document.querySelectorAll('[data-habit]').forEach(b=>b.onclick = ()=>{
+  const arr = state.habits[b.dataset.habit], t = today(), i = arr.indexOf(t);
+  i>=0 ? arr.splice(i,1) : arr.push(t); commit();
+});
+
+$('#zonePain').oninput = e=>$('#zonePainVal').textContent = e.target.value;
+$('#addZone').onclick = ()=>{
+  const pain = +$('#zonePain').value;
+  state.injuries.push({id:Date.now().toString(36), zone:$('#zoneSel').value, name:$('#zoneName').value.trim(), pain, hist:[{d:today(),p:pain}]});
+  $('#zoneName').value=''; commit();
+};
+let editing = null;
+function openZone(id){
+  const z = state.injuries.find(x=>x.id===id); if(!z) return; editing = z;
+  $('#zTitle').textContent = ZONES[z.zone] + (z.name?` — ${z.name}`:'');
+  $('#zPain').value = z.pain; $('#zPainVal').textContent = z.pain;
+  $('#zHist').textContent = 'Istorija: ' + z.hist.slice(-6).map(h=>`${h.d.slice(5)} – ${h.p}`).join(', ');
+  dlgZone.showModal();
+}
+$('#zPain').oninput = e=>$('#zPainVal').textContent = e.target.value;
+$('#zSave').onclick = ()=>{
+  if(editing){ const p = +$('#zPain').value; editing.pain = p;
+    const h = editing.hist.find(x=>x.d===today()); h ? h.p=p : editing.hist.push({d:today(),p}); }
+  dlgZone.close(); commit();
+};
+$('#zCancel').onclick = ()=>dlgZone.close();
+$('#stage').addEventListener('click', e=>{ const g = e.target.closest('.zone'); if(g) openZone(g.dataset.id); });
+$('#stage').addEventListener('keydown', e=>{ const g = e.target.closest('.zone'); if(g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openZone(g.dataset.id);} });
+
+$('#addWeight').onclick = ()=>{
+  const kg = parseFloat($('#wKg').value); if(!kg) return;
+  const w = {d:today(), kg, fat:parseFloat($('#wFat').value)||null, mus:parseFloat($('#wMus').value)||null};
+  state.weights = state.weights.filter(x=>x.d!==w.d); state.weights.push(w);
+  ['#wKg','#wFat','#wMus'].forEach(s=>$(s).value=''); commit();
+};
+$('#addGoal').onclick = ()=>{ const t = $('#goalText').value.trim(); if(!t) return; state.goals.push({t,done:false}); $('#goalText').value=''; commit(); };
+
+document.body.addEventListener('click', e=>{
+  const d = e.target.dataset;
+  if(d.deloff){ state.daysOff = (state.daysOff||[]).filter(x=>x!==d.deloff); renderOff(); commit(); }
+  if(d.edit) openZone(d.edit);
+  if(d.delz){ state.injuries = state.injuries.filter(z=>z.id!==d.delz); commit(); }
+  if(d.delw){ state.weights = state.weights.filter(w=>w.d!==d.delw); commit(); }
+  if(d.delg){ state.goals.splice(+d.delg,1); commit(); }
+});
+document.body.addEventListener('change', e=>{
+  const d = e.target.dataset;
+  if(d.goal!==undefined){ state.goals[+d.goal].done = e.target.checked; commit(); }
+});
+
+
+$('#startDate').onchange = e=>{ if(e.target.value){ state.start = e.target.value; commit(); } };
+$('#endDate').onchange = e=>{ if(e.target.value){ state.end = e.target.value; commit(); } };
+const splitWords = v => v.split(',').map(s=>s.trim()).filter(Boolean).slice(0,4);
+$('#wordsFrom').onchange = e=>{ state.words.from = splitWords(e.target.value); commit(); };
+$('#wordsTo').onchange = e=>{ state.words.to = splitWords(e.target.value); commit(); };
+$('#reset').onclick = ()=>{
+  if(confirm('Ištrinti visus įrašus ir pradėti iš naujo?')){ state = defaults(); fillSettings(); commit(); }
+};
+
+/* ---------- backup: copy / restore all data as a text code ---------- */
+const dlgData = $('#dlgData');
+const toCode = () => 'SD1:' + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+function fromCode(txt){
+  txt = txt.trim();
+  const json = txt.startsWith('SD1:') ? decodeURIComponent(escape(atob(txt.slice(4).replace(/\s+/g,'')))) : txt;
+  const d = JSON.parse(json);
+  if(!d || typeof d !== 'object' || !Array.isArray(d.workouts) || !d.habits) throw new Error('bad');
+  return d;
+}
+$('#exportBtn').onclick = async () => {
+  const code = toCode();
+  try{
+    await navigator.clipboard.writeText(code);
+    $('#backupMsg').textContent = 'Nukopijuota. Įsiklijuok į užrašus arba iš karto į naują versiją.';
+  }catch(e){
+    // clipboard blocked: show the code so it can be copied by hand
+    $('#dataTitle').textContent = 'Tavo duomenys';
+    $('#dataHint').textContent = 'Pažymėk visą tekstą ir nukopijuok.';
+    $('#dataText').value = code; $('#dataText').readOnly = true;
+    $('#dataGo').hidden = true;
+    dlgData.showModal(); $('#dataText').select();
+  }
+};
+$('#importBtn').onclick = () => {
+  $('#dataTitle').textContent = 'Įkelti duomenis';
+  $('#dataHint').textContent = 'Įklijuok nukopijuotą tekstą. Dabartiniai duomenys bus pakeisti.';
+  $('#dataText').value = ''; $('#dataText').readOnly = false;
+  $('#dataGo').hidden = false;
+  dlgData.showModal();
+};
+$('#dataClose').onclick = () => dlgData.close();
+$('#dataGo').onclick = () => {
+  try{
+    const d = fromCode($('#dataText').value);
+    state = Object.assign(defaults(), d);
+    state.habits = Object.assign(defaults().habits, d.habits || {});
+    state.startFixed = true;
+    fillSettings(); commit();
+    dlgData.close();
+    $('#backupMsg').textContent = 'Duomenys įkelti.';
+  }catch(e){
+    $('#dataHint').textContent = 'Nepavyko perskaityti. Patikrink, ar įklijavai visą tekstą, nuo SD1: iki galo.';
+  }
+};
+
+$('#addOff').onclick = () => {
+  const v = $('#offDate').value; if(!v) return;
+  state.daysOff = [...new Set([...(state.daysOff || []), v])];
+  $('#offDate').value = ''; renderOff(); commit();
+};
+
+$('#smokePrev').onchange = e => { smokePreview = e.target.value === '' ? null : +e.target.value; render(); };
+
+$('#editDate').onchange = renderEdit;
+$('#smokedBefore').onchange = e => { state.smokedBefore = Math.max(0, parseInt(e.target.value) || 0); commit(); };
+$('#editBox').addEventListener('change', e => {
+  const k = e.target.dataset.editKey; if(!k) return;
+  const d = $('#editDate').value, on = e.target.checked;
+  const offDay = state.workouts.some(w => w.d === d && w.off);
+  if(k === 'r9' || k.startsWith('ex:')){
+    const ex = k === 'r9' ? 'r9' : k.slice(3);
+    state.workouts = state.workouts.filter(w => !(w.d === d && w.ex === ex));
+    if(on){
+      const min = ex === 'r9' ? (ROUTINE9.length*DUR + (ROUTINE9.length-1)*REST)/60 : (EXTRAS.find(x => x.id === ex) || {min:2}).min;
+      state.workouts.push({d, min, ex, off: offDay || !isWorkday(d)});
+    }
+  } else if(k === 'off'){
+    state.workouts.forEach(w => { if(w.d === d) w.off = on; });
+  } else if(k.startsWith('h:')){
+    const h = k.slice(2), arr = state.habits[h];
+    const i = arr.indexOf(d); if(on && i < 0) arr.push(d); if(!on && i >= 0) arr.splice(i, 1);
+  }
+  commit(); renderEdit();
+});
+
+// installable app when served from a website (ignored inside Claude)
+try{
+  if('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+}catch(e){}
+
+load();
+</script>
+</body>
+</html>
