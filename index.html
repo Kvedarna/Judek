@@ -1465,57 +1465,126 @@ function figLoop(ms){
   figRAF = requestAnimationFrame(figLoop);
 }
 
-// Starter extras: little space, standing, a band and a table at most
+// ---------- exercise programme (from "Pratimų programa") ----------
+// grp: 'daily' = every workday · 'mwf' = Mon/Wed/Fri legs & core · 'tt' = Tue/Thu shoulders · 'home' = on the floor at home · 'extra' = optional
 const EXTRAS = [
-  {id:'row',   n:'Band row',               reps:'3 × 12 reps', min:3, how:'Guma už durų rankenos ar stulpo. Trauk alkūnes atgal pro šonus, suspausk mentes, 1 s pauzė.'},
-  {id:'apart', n:'Banded pull-aparts',     reps:'2 × 15 reps', min:2, how:'Rankos tiesios pečių aukštyje. Tempk gumą į šonus iki krūtinės, pečiai žemyn.'},
-  {id:'extrot',n:'Band external rotation', reps:'2 × 12 reps kiekviena ranka', min:3, how:'Alkūnė prispausta prie šono, sulenkta 90°. Sukk dilbį į išorę. Dešiniam pečiui tik tiek, kiek neskauda.'},
-  {id:'tuck',  n:'Wall chin tuck',         reps:'10 reps, laikyk po 5 s', min:2, how:'Nugara ir pakaušis prie sienos. Įtrauk smakrą tiesiai atgal, lyg darytum dvigubą smakrą.'},
-  {id:'slide', n:'Wall slides',            reps:'2 × 10 reps', min:2, how:'Dilbiai prie sienos. Slink rankas aukštyn ir žemyn, juosmuo neatsikelia nuo sienos.'},
-  {id:'plank', n:'Incline plank',          reps:'3 × 20–30 s', min:3, how:'Dilbiai ant stalo, kūnas tiesus nuo galvos iki kulnų, core ir sėdmenys įtempti.'},
-  {id:'pallof',n:'Pallof press',           reps:'2 × 10 reps kiekviena pusė', min:3, how:'Guma iš šono krūtinės aukštyje. Stumk tiesiai į priekį ir neleisk kūnui pasisukti.'},
-  {id:'sts',   n:'Sit-to-stand',           reps:'2 × 10 reps', min:2, how:'Nuo kėdės krašto atsistok be rankų, lėtai nusileisk. Keliai virš pėdų.'},
-  {id:'calf',  n:'Slow calf raises',       reps:'2 × 12 reps', min:2, how:'Kilk ant pirštų 2 s, nusileisk per 3 s. Prisilaikyk už stalo.'},
-  {id:'bal',   n:'Single-leg balance',     reps:'3 × 30 s kiekviena koja', min:3, how:'Stovėk ant vienos kojos, kelis minkštas. Sunkiau: užsimerk. Kai užeina kryžkaulio skausmas, praleisk.'}
+  // Kasdien darbe · every workday
+  {id:'tuck',  grp:'daily', n:'Chin tuck', reps:'2 × 10 reps, laikyk po 5 s · 2 kartus per pamainą', min:2, two:true,
+   how:'Įtrauk smakrą tiesiai atgal, lyg darytum dvigubą smakrą, kaklas ilgėja. Antrą kartą daryk ne anksčiau kaip po 4 val.'},
+  {id:'splank',grp:'daily', n:'Side plank (straight arm)', reps:'1 × 30 s kiekviena pusė', min:2,
+   how:'Delnas tiksliai po petimi, stumk grindis nuo savęs, kūnas tiesus. Jei dešinį petį gelia, atsiremk į stalą. Nuo 3 sav. 2 × 30 s, toliau kas 2 sav. +5 s iki 60 s.'},
+  {id:'row',   grp:'daily', n:'Band row', reps:'3 × 12–15 reps, 2 s suspaudimas', min:3,
+   how:'Trauk alkūnes atgal pro šonus, suspausk mentes. Kai 3 × 15 lengva, stipresnė guma ir vėl nuo 12.'},
+  {id:'slide', grp:'daily', n:'Wall slides', reps:'2 × 10 reps, 3 s aukštyn, 3 s žemyn', min:2,
+   how:'Nugara ir dilbiai prie sienos, juosmuo prispaustas. Kilk tik tiek, kiek neatplėši rankų ir be skausmo.'},
+  {id:'bal',   grp:'daily', n:'Single-leg balance', reps:'3 × 30 s kiekviena koja', min:3,
+   how:'Kelis minkštas, žvilgsnis priekyje. Vėliau akys užmerktos, tada minkštas paviršius. Kai užeina kryžkaulio skausmas, praleisk.'},
+  {id:'k2w',   grp:'daily', n:'Knee-to-wall ankle mobilization', reps:'2 × 10 reps kiekviena koja, laikyk 2 s', min:2,
+   how:'Kulnas ant grindų, stumk kelį link sienos virš antro piršto. Kai liečia lengvai, atitrauk pėdą ~1 cm.'},
+  // Pr, Tr, Pn · legs & core
+  {id:'plank', grp:'mwf', n:'Plank', reps:'2 × 40 s', min:2,
+   how:'Ant dilbių, kūnas tiesus, sėdmenys suspausti. Kas 2 sav. +5 s iki 2 × 60 s.'},
+  {id:'sts',   grp:'mwf', n:'Sit-to-stand', reps:'2 × 15 reps, žemyn per 3 s', min:2,
+   how:'Nuo kėdės krašto atsistok be rankų, keliai virš pėdų. Vėliau 3 × 15, žemesnė kėdė ar pauzė apačioje.'},
+  {id:'hinge', grp:'mwf', n:'Hip hinge', reps:'2 × 10 reps', min:2,
+   how:'Sėdmenis stumk atgal, nugara tiesi, žemyn per 3 s iki tempimo šlaunų gale. Kai užeina kryžkaulio skausmas, praleisk.'},
+  {id:'calf',  grp:'mwf', n:'Slow calf raises', reps:'3 × 15 reps, žemyn per 3 s', min:2,
+   how:'Prisilaikyk už stalo. Nuo 3 sav. ant vienos kojos, vėliau ant laiptelio krašto.'},
+  {id:'wsit',  grp:'mwf', n:'Wall sit', reps:'3 × 30 s, keliai 30–60°', min:2,
+   how:'Nugara prie sienos, keliai virš pėdų. 3–4 sav. 3 × 45 s, toliau giliau link 90°.'},
+  // An, Kt · shoulders
+  {id:'apart', grp:'tt', n:'Banded pull-aparts', reps:'2 × 15 reps', min:2,
+   how:'Rankos tiesios, tempk iki menčių suspaudimo, 1 s pauzė, atgal per 2 s. 3–4 sav. 3 × 15.'},
+  {id:'pass',  grp:'tt', n:'Banded pass-throughs', reps:'2 × 10 reps', min:2,
+   how:'Platus suėmimas, lėtai per galvą ir atgal, juosmuo neišsiriečia. Dešinį petį spaudžia? Platink suėmimą.'},
+  // Namuose ant grindų · An, Kt, Sk
+  {id:'b9090', grp:'home', n:'90/90 breathing', reps:'5 lėti įkvėpimai × 2', min:2, how:'Ant nugaros, blauzdos ant kėdės. Įkvėpk pro nosį į šonus, iškvėpk ilgai, šonkauliai leidžiasi.'},
+  {id:'dbug',  grp:'home', n:'Dead bug', reps:'2 × 8 kiekviena pusė', min:3, how:'Juosmuo prispaustas prie grindų, lėtai tiesk priešingą ranką ir koją.'},
+  {id:'bridge',grp:'home', n:'Glute bridge', reps:'2 × 12', min:2, how:'Kelk dubenį sėdmenimis, viršuje 2 s pauzė, juosmens neišriesk.'},
+  {id:'bdog',  grp:'home', n:'Bird dog', reps:'2 × 8 kiekviena pusė, laikyk 8–10 s', min:3, how:'Ant keturių, tiesk priešingą ranką ir koją, nugara stabili kaip stalas.'},
+  {id:'curl',  grp:'home', n:'McGill curl-up', reps:'10 s laikymai: 6-4-2', min:3, how:'Viena koja sulenkta, delnai po juosmeniu, galva ir pečiai vos pakyla.'},
+  {id:'clam',  grp:'home', n:'Clamshell', reps:'2 × 12 kiekviena pusė', min:2, how:'Ant šono, keliai sulenkti, kelk viršutinį kelį, dubuo nesisuka atgal.'},
+  {id:'h9090', grp:'home', n:'90/90 hip switch', reps:'2 × 8 kiekviena pusė', min:2, how:'Sėdint keliai 90/90, lėtai versk abu kelius į kitą pusę.'},
+  {id:'obook', grp:'home', n:'Open book', reps:'2 × 8 kiekviena pusė', min:2, how:'Ant šono, keliai sulenkti, atverk viršutinę ranką, sukasi krūtinė, ne juosmuo.'},
+  {id:'catcow',grp:'home', n:'Cat-cow', reps:'1 × 8 lėtai', min:1, how:'Ant keturių, lėtai apvalink ir tiesink nugarą, be skausmo.'},
+  // Papildomi · optional
+  {id:'extrot',grp:'extra', n:'Band external rotation', reps:'2 × 12 kiekviena ranka', min:3, how:'Alkūnė prispausta prie šono, sukk dilbį į išorę. Dešiniam pečiui tik be skausmo.'},
+  {id:'hipflex',grp:'extra',n:'Standing hip flexor stretch', reps:'2 × 30 s kiekviena pusė', min:2, how:'Žingsnis atgal, pakišk dubenį, jausk tempimą galinės kojos klubo priekyje.'},
+  {id:'pallof',grp:'extra', n:'Pallof press', reps:'2 × 10 kiekviena pusė', min:3, how:'Guma iš šono, stumk tiesiai į priekį, kūnas nesisuka.'},
+  {id:'lwalk', grp:'extra', n:'Lateral band walk', reps:'2 × 10 žingsnių į kiekvieną pusę', min:2, how:'Guma virš kelių, pusiau pritūpęs, žingsniuok į šoną, keliai neina vidun.'},
+  {id:'stepup',grp:'extra', n:'Step-up', reps:'2 × 8 kiekviena koja', min:3, how:'Lipk ant laiptelio visa pėda, keliai virš pėdos. Kai užeina kryžkaulio skausmas, praleisk.'},
+  {id:'yraise',grp:'extra', n:'Bent-over Y raise', reps:'2 × 10', min:2, how:'Pasilenk klubais, kelk tiesias rankas Y raide, nykščiai į viršų, lengvai.'},
+  {id:'pushup',grp:'extra', n:'Incline push-up plus', reps:'2 × 10', min:2, how:'Rankos ant stalo, atsispausk, viršuje dar stumk mentes į priekį.'},
+  {id:'pec',   grp:'extra', n:'Doorway pec stretch', reps:'2 × 30 s', min:2, how:'Dilbis į durų staktą, žingsnis pirmyn, tempimas krūtinėje, ne petyje.'},
+  {id:'walk',  grp:'extra', n:'Walking', reps:'30 min ar daugiau', min:30, how:'Greitesniu žingsniu, mojuojant rankomis. Šeštadienį kaip pagrindinis judėjimas.'},
+  {id:'goal',  grp:'extra', n:'Goal post openers', reps:'2 × 10', min:2, how:'Alkūnės 90°, atverk dilbius atgal, mentės žemyn.'},
+  {id:'tspine',grp:'extra', n:'T-spine openers', reps:'2 × 8 kiekviena pusė', min:2, how:'Sukis krūtine, ne juosmeniu, žvilgsnis seka ranką.'},
+  {id:'babd',  grp:'extra', n:'Banded abductions', reps:'2 × 12', min:2, how:'Guma virš kelių, lėtai skėsk kelius, dubuo stabilus.'},
+  {id:'slrdl', grp:'extra', n:'Single-leg RDL', reps:'2 × 6 kiekviena koja', min:3, how:'Pasilenk ant vienos kojos, nugara tiesi, klubai lygūs. Ilgaamžiškumo patikra 2–3 k./sav.'},
+  {id:'sqreach',grp:'extra',n:'Squat and reach', reps:'2 × 8', min:2, how:'Pritūpk ir išsitiesk siekdamas rankomis aukštyn.'},
+  {id:'sumo',  grp:'extra', n:'Sumo squat hold', reps:'2 × 30 s', min:2, how:'Platus pritūpimas, keliai virš pėdų, nugara tiesi.'},
+  {id:'pcpush',grp:'extra', n:'Posterior chain push-up', reps:'2 × 8', min:2, how:'Atsispaudimas su aktyviomis mentėmis ir tvirtu korpusu.'},
+  {id:'slabd', grp:'extra', n:'Side-lying hip abduction', reps:'2 × 12 kiekviena koja', min:2, how:'Ant šono, kelk tiesią viršutinę koją šiek tiek atgal, dubuo nesisuka.'}
 ];
-// 3 extras a day, rotating: upper body, core and legs mixed
-const ROTATION = [['row','plank','calf'],['apart','pallof','sts'],['extrot','tuck','bal'],['slide','row','plank'],['apart','pallof','calf']];
+const ROTATION = [];   // no random picks any more: the plan is fixed
 const exName = id => id === 'r9' ? '9 min rutina' : ((EXTRAS.find(e=>e.id===id)||{}).n || '');
 const doneToday = id => state.workouts.some(w=>w.d===today() && w.ex===id);
-function todaysPicks(){
-  const i = Math.max(0, daysBetween(state.start, today())) % ROTATION.length;
-  return ROTATION[i].map(id => EXTRAS.find(e=>e.id===id));
+// what the plan says for a given day
+function planFor(k){
+  const g = fromKey(k).getDay();   // 0 Sun .. 6 Sat
+  const work = g >= 1 && g <= 5;
+  const ids = [];
+  if(work){
+    EXTRAS.filter(e => e.grp === 'daily').forEach(e => ids.push(e.id));
+    EXTRAS.filter(e => e.grp === (g === 2 || g === 4 ? 'tt' : 'mwf')).forEach(e => ids.push(e.id));
+  }
+  const home = (g === 2 || g === 4 || g === 0) ? EXTRAS.filter(e => e.grp === 'home').map(e => e.id) : [];
+  const walk = g === 6;
+  return {work, ids, home, walk, label: work ? (g === 2 || g === 4 ? 'Kasdien darbe + pečiai' : 'Kasdien darbe + kojos ir core') : ''};
 }
 let showAll = false;
 const repsFor = e => (state.reps && state.reps[e.id]) || e.reps;
 function exCard(e){
   const d = doneToday(e.id);
-  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':''}${e.n}<span class="reps">${esc(repsFor(e))}</span><small>${e.how}</small></button>`;
+  const half = e.two && !d && state.partial && state.partial[today()] && state.partial[today()][e.id];
+  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':(half?'<span class="ok">1/2</span>':'')}${e.n}<span class="reps">${esc(repsFor(e))}</span></button>`;
 }
 let offWork = null;   // null = automatic (on for weekends, holidays and own days off)
 const isOff = () => offWork === null ? !isWorkday(today()) : offWork;
 const offBox = () => `<label class="offbox"><input type="checkbox" id="offChk" ${isOff() ? 'checked' : ''}> Darau ne darbo metu <small>(be gold, +50 % XP)</small></label>`;
 function moveList(){
   stopTimer();
-  const r9 = doneToday('r9');
-  const list = showAll ? EXTRAS : todaysPicks();
-  $('#moveBody').innerHTML = `${offBox()}
+  const r9 = doneToday('r9'), pl = planFor(today());
+  const byId = id => EXTRAS.find(e => e.id === id);
+  const cnt = ids => `${ids.filter(doneToday).length}/${ids.length}`;
+  let html = `${offBox()}
     <div class="routine"><b>9 min rutina ${r9?'<span style="color:var(--verdigris)">✓</span>':''}</b>
       <small>Kasdien · 9 judesiai po 60 s, viskas stovint</small>
       <button class="go" id="startR9">▶ ${r9 ? 'Daryti dar kartą' : 'Pradėti'}</button>
-      ${r9 ? '' : '<button class="credit" id="creditR9">✓ Įskaityti be laikmačio</button>'}</div>
-    <div class="sec-h">${showAll ? 'Visi papildomi pratimai' : 'Papildomi šiandien · 3 pratimai'}</div>
-    ${list.map(exCard).join('')}
-    <button class="linkbtn" id="toggleAll">${showAll ? 'Rodyti tik šiandienos 3' : 'Rodyti visus papildomus'}</button>`;
+      ${r9 ? '' : '<button class="credit" id="creditR9">✓ Įskaityti be laikmačio</button>'}</div>`;
+  if(pl.ids.length) html += `<div class="sec-h">${pl.label} · ${cnt(pl.ids)}</div>` + pl.ids.map(id => exCard(byId(id))).join('');
+  if(pl.walk) html += `<div class="sec-h">Šiandien · ${cnt(['walk'])}</div>` + exCard(byId('walk'));
+  if(pl.home.length) html += `<div class="sec-h">Namuose ant grindų · ${cnt(pl.home)}</div>` + pl.home.map(id => exCard(byId(id))).join('');
+  html += showAll
+    ? `<div class="sec-h">Papildomi (neprivalomi)</div>` + EXTRAS.filter(e => e.grp === 'extra' || (!pl.ids.includes(e.id) && !pl.home.includes(e.id) && e.grp !== 'extra')).map(exCard).join('') + `<button class="linkbtn" id="toggleAll">Slėpti papildomus</button>`
+    : `<button class="linkbtn" id="toggleAll">Rodyti papildomus pratimus</button>`;
+  $('#moveBody').innerHTML = html;
   workText();
 }
 function moveDetail(id){
   const e = EXTRAS.find(x=>x.id===id), d = doneToday(id);
+  const part = state.partial && state.partial[today()] && state.partial[today()][id];
+  let btn;
+  if(d) btn = '✓ Jau padaryta šiandien';
+  else if(e.two && !part) btn = 'Padaryta 1-as kartas iš 2';
+  else if(e.two) btn = 'Padaryta 2-as kartas (užbaigti)';
+  else btn = (isOff() || e.grp === 'home') ? 'Padaryta (+XP)' : 'Padaryta (+0,50 €)';
   $('#moveBody').innerHTML = `${offBox()}<h3>${e.n}</h3>
     <label for="repsEdit" class="hint" style="display:block;margin:0 0 4px">Setai ir reps (keisk pagal save)</label>
     <div class="row" style="margin:0 0 8px"><input id="repsEdit" data-reps-for="${id}" value="${esc(repsFor(e))}" style="flex:1;color:var(--sanguine)">${state.reps && state.reps[id] ? `<button class="linkbtn" id="repsReset" data-reps-for="${id}">Grąžinti</button>` : ''}</div>
     <p class="hint">${e.how}</p>
-    <button class="go" data-log="${id}">${d ? '✓ Jau padaryta šiandien' : (isOff() ? 'Padaryta (+15 XP)' : 'Padaryta (+0,50 €)')}</button>
+    <p class="hint" id="twoMsg"></p>
+    <button class="go" data-log="${id}">${btn}</button>
     <button class="linkbtn" id="backList">← Atgal</button>`;
   workText();
 }
@@ -1620,7 +1689,18 @@ dlgMove.addEventListener('close', ()=>{ if(tInt && !tDone) finishTimer(false); s
 $('#moveBody').addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.ex) moveDetail(b.dataset.ex);
-  else if(b.dataset.log){ const x = EXTRAS.find(q=>q.id===b.dataset.log); state.workouts.push({d:today(), min:x.min, ex:x.id, off:isOff()}); commit(); moveList(); }
+  else if(b.dataset.log){
+    const x = EXTRAS.find(q=>q.id===b.dataset.log), t = today();
+    if(doneToday(x.id)){ moveList(); return; }
+    if(x.two){
+      state.partial = state.partial || {}; state.partial[t] = state.partial[t] || {};
+      const first = state.partial[t][x.id];
+      if(!first){ state.partial[t][x.id] = Date.now(); save(); moveList(); return; }
+      const wait = 4*3600e3 - (Date.now() - first);
+      if(wait > 0){ const tm = Math.ceil(wait/60e3), h = Math.floor(tm/60), mi = tm%60; $('#twoMsg').textContent = `Antrą kartą galėsi pažymėti po ${h} val. ${mi} min.`; return; }
+    }
+    state.workouts.push({d:t, min:x.min, ex:x.id, off: x.grp === 'home' ? true : isOff()}); commit(); moveList();
+  }
   else if(b.id === 'toggleAll'){ showAll = !showAll; moveList(); }
   else if(b.id === 'backList') moveList();
   else if(b.id === 'repsReset'){ delete state.reps[b.dataset.repsFor]; save(); moveDetail(b.dataset.repsFor); }
