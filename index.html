@@ -174,7 +174,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
   <div class="scrub">
     <input type="range" id="progress" min="0" max="100" value="0" aria-label="Formos peržiūra">
     <div class="scrub-row">
-      <span id="progLabel">Forma: 0%</span>
+      <span id="progLabel"></span>
     </div>
   </div>
 
@@ -372,16 +372,16 @@ function xpData(){
   return {xp, level, title: titleFor(level), frac: b > a ? (xp - a)/(b - a) : 1};
 }
 const KID_SAYS = {   // level: [text, 'boy' | 'girl' | 'both']
-  1:['Tėti, pradedam!','boy'], 2:['Tėti, tu stiprus!','girl'], 3:['Tėti, aš irgi noriu sportuoti su tavim!','boy'],
-  4:['Tėti, pakelk mane!','girl'], 5:['Tu geriausias tėtis!','boy'], 6:['Tėti, aš tave myliu!','girl'],
-  7:['Tėti, tavo raumenys auga!','boy'], 8:['Tėti, apkabink mane!','girl'], 9:['Kai užaugsiu, būsiu kaip tu!','boy'],
-  10:['Tėti, tu kaip superherojus!','girl'], 11:['Tėti, lenktyniaukim!','boy'], 12:['Tėti, pagauk mane!','girl'],
-  13:['Tėti, nesustok, tau puikiai sekasi!','boy'], 14:['Tėti, tu šviesus kaip saulytė!','girl'], 15:['Aš didžiuojuosi tavimi, tėti!','boy'],
-  16:['Tėti, eime žaisti lauke!','girl'], 17:['Tėti, tu niekada nepasiduodi!','boy'], 18:['Tėti, tu vis daugiau juokiesi!','girl'],
-  19:['Tėti, tu tvirtas kaip ąžuolas!','boy'], 20:['Tėti, pakelk mus abu!','girl'], 21:['Tėti, išmokyk mane būti stipriu!','boy'],
-  22:['Tėti, man su tavim smagiausia!','girl'], 23:['Tėti, tu laikai savo žodį!','boy'], 24:['Tėti, tu mano didvyris!','girl'],
-  25:['Tėti, tu mums rodai kelią!','boy'], 26:['Tėti, nešk mane ant pečių!','girl'], 27:['Tėti, tu jau beveik viršūnėje!','boy'],
-  28:['Tėti, tu gražiausiai šypsaisi!','girl'], 29:['Tėti, mes visada su tavim!','boy'], 30:['Tėti, tu tai padarei! Mes tave mylim!','both']
+  2:['Tėti, tu tai gali!','boy'], 3:['Tėti, tu labai drąsus!','girl'], 4:['Tėti, tu ir vėl sportuoji, šaunuolis!','boy'],
+  5:['Tėti, aš irgi noriu sportuoti su tavim!','boy'], 6:['Tėti, aš tave myliu!','girl'], 7:['Tėti, aš irgi noriu mokėti taip kaip tu!','boy'],
+  8:['Tėti, apkabink mane!','girl'], 9:['Tėti, nesustok, tau puikiai sekasi!','boy'], 10:['Tau pavyks, tėti!','girl'],
+  11:['Mes tavimi tikime, tėti!','both'], 12:['Tėti, man su tavimi labai smagu!','girl'], 13:['Tėti, tu laikaisi savo žodžio!','boy'],
+  14:['Tėti, mylėk save, kaip mes tave mylim!','girl'], 15:['Tėti, tu vis daugiau juokiesi!','girl'], 16:['Aš tavimi labai didžiuojuosi, tėti!','boy'],
+  17:['Tu geriausias tėtis!','girl'], 18:['Tėti, tu žinai, ką darai!','boy'], 19:['Oho, tėti, tavo raumenys auga!','boy'],
+  20:['Kai užaugsiu, būsiu kaip tu!','boy'], 21:['Tėti, nepasiduok!','boy'], 22:['Tėti, ačiū, kad tu nerūkai ir nesmirdi!','girl'],
+  23:['Tėti, pakelk mus abu!','girl'], 24:['Tėti, mes su tavimi!','boy'], 25:['Tėti, mes džiaugiamės, jog tu laimingas!','both'],
+  26:['Tėti, tu esi nuostabus pavyzdys!','boy'], 27:['Tėti, tu tvirtas kaip ąžuolas!','boy'], 28:['Tėti, tu jau beveik pasiekei tikslą!','boy'],
+  29:['Tėti, tu mano didvyris!','girl'], 30:['Tėti, tu tai padarei! Mes tave mylim!','both']
 };
 function xpOn(k){
   return exerciseXP(k) + (state.habits.food.includes(k) ? 10 : 0) + (state.habits.nofap.includes(k) ? 15 : 0) + (state.habits.smoke.includes(k) ? 15 : 0);
@@ -430,10 +430,10 @@ function metrics(){
   const m = {
     sport: gauge(sportDays, 0.08, 0.93),
     food:  gauge(state.habits.food, 0.10, 0.90),
-    nofap: gauge(state.habits.nofap, 1/30, 0.90),
-    smoke: gauge(state.habits.smoke, 1/45, 0.85)
+    nofap: gauge(state.habits.nofap, 1/90, 0.90),
+    smoke: gauge(state.habits.smoke, 1/100, 0.85)
   };
-  m.L = 0.4*m.sport + 0.2*m.food + 0.2*m.nofap + 0.2*m.smoke;
+  m.L = clamp(xpData().xp / XP_TOTAL);   // overall picture = progress towards level 30 (~early May on the plan)
   // recent unmarked "Nerūkiau" days (yesterday counts most) -> red spots on the lungs
   const sset = new Set(state.habits.smoke); let miss = 0;
   const firstCounted = addDays(state.start, -(state.smokedBefore || 0));   // days smoked right before the start count too
@@ -1238,8 +1238,8 @@ function drawWordLine(L){
   const ghost = clamp((L - 0.35) / 0.15) * 0.25;
   const g = (id, leftA, rightA) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0">
       <stop offset="0" style="stop-color:var(--ink);stop-opacity:${leftA}"/>
-      <stop offset="${clamp((b-soft)/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${leftA}"/>
-      <stop offset="${clamp((b+soft)/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${rightA}"/>
+      <stop offset="${clamp((b-2*soft)/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${leftA}"/>
+      <stop offset="${clamp(b/W).toFixed(4)}" style="stop-color:var(--ink);stop-opacity:${rightA}"/>
       <stop offset="1" style="stop-color:var(--ink);stop-opacity:${rightA}"/></linearGradient>`;
   $('#wordLine').innerHTML = `<defs>${g('wlBad', 0.16, 1)}${g('wlGood', 1, ghost)}</defs>
     <line x1="2" y1="24" x2="${W-2}" y2="24" style="stroke:var(--paper2);stroke-width:2.4;stroke-linecap:round"/>
@@ -1285,7 +1285,9 @@ function render(){
 
   if(preview === null && !devPreview && VIEW_DATE === null) $('#progress').value = 100;   // resting on today
   else if(preview === null && devPreview) $('#progress').value = Math.round(m.real*100);
-  $('#progLabel').textContent = `Forma: ${Math.round(m.L*100)}%`;
+  const LT_MONTHS = ['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+  $('#progLabel').textContent = devPreview ? `Kūrėjo peržiūra: ${Math.round(m.L*100)} %`
+    : (VIEW_DATE ? `Žiūri: ${LT_MONTHS[+VIEW_DATE.slice(5,7)-1]} ${+VIEW_DATE.slice(8)} d.` : '');
 
   const todayMin = state.workouts.filter(w=>w.d===t).reduce((a,w)=>a+w.min,0);
   for(const h of ['food','nofap','smoke']){
