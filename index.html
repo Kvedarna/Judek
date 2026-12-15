@@ -215,16 +215,6 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     </div>
   </details>
 
-  <details>
-    <summary>Tikslai 90 dienų</summary>
-    <div class="sec">
-      <div id="goalList"></div>
-      <div class="row">
-        <input id="goalText" placeholder="Naujas tikslas" style="flex:1">
-        <button class="btn" id="addGoal">Pridėti</button>
-      </div>
-    </div>
-  </details>
 
   <details>
     <summary>Nustatymai</summary>
@@ -295,7 +285,9 @@ const pad = n => String(n).padStart(2,'0');
 const dk = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fromKey = k => new Date(k + 'T12:00:00');
 const addDays = (k,n) => { const d = fromKey(k); d.setDate(d.getDate()+n); return dk(d); };
-const today = () => dk(new Date());
+let VIEW_DATE = null;                       // set while looking back with the slider
+const realToday = () => dk(new Date());
+const today = () => VIEW_DATE || realToday();
 const daysBetween = (a,b) => Math.round((fromKey(b)-fromKey(a))/86400000);
 const mondayKey = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay()+6)%7); return dk(d); };
 const eur = v => v.toFixed(2).replace('.',',') + ' €';
@@ -1047,7 +1039,7 @@ function drawAvatar(m){
   let bubble = '';
   {
     let lvl = null;
-    if(preview !== null) lvl = 1 + Math.round(preview*29);
+    if(preview !== null && devPreview) lvl = 1 + Math.round(preview*29);
     else { const ups = state.levelUps || {}; const todays = Object.keys(ups).filter(n => ups[n] === today()).map(Number); if(todays.length) lvl = Math.max(...todays); }
     if(lvl && lvl > 1 && KID_SAYS[lvl]){
       const [txt, who] = KID_SAYS[lvl];
@@ -1291,7 +1283,8 @@ function render(){
   drawAvatar(m);
   drawWordLine(m.L);
 
-  if(preview === null) $('#progress').value = Math.round(m.real*100);
+  if(preview === null && !devPreview && VIEW_DATE === null) $('#progress').value = 100;   // resting on today
+  else if(preview === null && devPreview) $('#progress').value = Math.round(m.real*100);
   $('#progLabel').textContent = `Forma: ${Math.round(m.L*100)}%`;
 
   const todayMin = state.workouts.filter(w=>w.d===t).reduce((a,w)=>a+w.min,0);
@@ -1316,8 +1309,7 @@ function render(){
     sp.style.display = 'block';
   } else sp.style.display = 'none';
 
-  $('#goalList').innerHTML = state.goals.map((g,i)=>`
-    <div class="goal ${g.done?'done':''}"><input type="checkbox" data-goal="${i}" ${g.done?'checked':''} aria-label="Pasiekta"><span style="flex:1">${esc(g.t)}</span><button class="x" data-delg="${i}" aria-label="Ištrinti">×</button></div>`).join('');
+
 }
 
 function renderOff(){
@@ -1350,12 +1342,15 @@ function fillSettings(){
 /* ---------- events ---------- */
 let devPreview = false;
 $('#progress').oninput = e => {
-  const real = Math.round(metrics().real * 100);
-  if(!devPreview && +e.target.value > real) e.target.value = real;     // look back only, never ahead
-  preview = e.target.value/100; render();
+  if(devPreview){ VIEW_DATE = null; preview = e.target.value/100; render(); return; }
+  // look back only: the right end is today, the left end the first day
+  const span = Math.max(0, daysBetween(state.start, realToday()));
+  const back = Math.round((1 - e.target.value/100) * span);
+  VIEW_DATE = back > 0 ? addDays(realToday(), -back) : null;
+  preview = null; render();
 };
-$('#progress').onchange = () => { if(!devPreview){ preview = null; render(); } };   // let go -> back to today
-$('#devChk').onchange = e => { devPreview = e.target.checked; if(!devPreview){ preview = null; render(); } };
+$('#progress').onchange = () => { if(!devPreview){ VIEW_DATE = null; preview = null; render(); } };   // let go -> back to today
+$('#devChk').onchange = e => { devPreview = e.target.checked; VIEW_DATE = null; preview = null; render(); };
 
 const dlgMove = $('#dlgMove'), dlgZone = $('#dlgZone');
 // Main daily routine: 9 movements x 60 s, all standing
@@ -1490,9 +1485,10 @@ function todaysPicks(){
   return ROTATION[i].map(id => EXTRAS.find(e=>e.id===id));
 }
 let showAll = false;
+const repsFor = e => (state.reps && state.reps[e.id]) || e.reps;
 function exCard(e){
   const d = doneToday(e.id);
-  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':''}${e.n}<span class="reps">${e.reps}</span><small>${e.how}</small></button>`;
+  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':''}${e.n}<span class="reps">${esc(repsFor(e))}</span><small>${e.how}</small></button>`;
 }
 let offWork = null;   // null = automatic (on for weekends, holidays and own days off)
 const isOff = () => offWork === null ? !isWorkday(today()) : offWork;
@@ -1513,7 +1509,10 @@ function moveList(){
 }
 function moveDetail(id){
   const e = EXTRAS.find(x=>x.id===id), d = doneToday(id);
-  $('#moveBody').innerHTML = `${offBox()}<h3>${e.n}</h3><p class="reps" style="color:var(--sanguine);margin:0 0 6px">${e.reps}</p><p class="hint">${e.how}</p>
+  $('#moveBody').innerHTML = `${offBox()}<h3>${e.n}</h3>
+    <label for="repsEdit" class="hint" style="display:block;margin:0 0 4px">Setai ir reps (keisk pagal save)</label>
+    <div class="row" style="margin:0 0 8px"><input id="repsEdit" data-reps-for="${id}" value="${esc(repsFor(e))}" style="flex:1;color:var(--sanguine)">${state.reps && state.reps[id] ? `<button class="linkbtn" id="repsReset" data-reps-for="${id}">Grąžinti</button>` : ''}</div>
+    <p class="hint">${e.how}</p>
     <button class="go" data-log="${id}">${d ? '✓ Jau padaryta šiandien' : (isOff() ? 'Padaryta (+15 XP)' : 'Padaryta (+0,50 €)')}</button>
     <button class="linkbtn" id="backList">← Atgal</button>`;
   workText();
@@ -1611,7 +1610,9 @@ function workText(){
   $('#workToday').textContent = txt;
 }
 const openMove = ()=>{ showAll = false; offWork = null; moveList(); dlgMove.showModal(); };
-$('#moveBody').addEventListener('change', e => { if(e.target.id === 'offChk'){ offWork = e.target.checked; if(!document.querySelector('.timer')){ const det = document.querySelector('[data-log]'); det ? moveDetail(det.dataset.log) : moveList(); } } });
+$('#moveBody').addEventListener('change', e => {
+  if(e.target.id === 'repsEdit'){ state.reps = state.reps || {}; const v = e.target.value.trim(); const id = e.target.dataset.repsFor; if(v) state.reps[id] = v; else delete state.reps[id]; save(); return; }
+  if(e.target.id === 'offChk'){ offWork = e.target.checked; if(!document.querySelector('.timer')){ const det = document.querySelector('[data-log]'); det ? moveDetail(det.dataset.log) : moveList(); } } });
 $('#moveBtn').onclick = openMove;
 dlgMove.addEventListener('close', ()=>{ if(tInt && !tDone) finishTimer(false); stopTimer(); });
 $('#moveBody').addEventListener('click', e=>{
@@ -1620,6 +1621,7 @@ $('#moveBody').addEventListener('click', e=>{
   else if(b.dataset.log){ const x = EXTRAS.find(q=>q.id===b.dataset.log); state.workouts.push({d:today(), min:x.min, ex:x.id, off:isOff()}); commit(); moveList(); }
   else if(b.id === 'toggleAll'){ showAll = !showAll; moveList(); }
   else if(b.id === 'backList') moveList();
+  else if(b.id === 'repsReset'){ delete state.reps[b.dataset.repsFor]; save(); moveDetail(b.dataset.repsFor); }
   else if(b.id === 'startR9') startTimer();
   else if(b.id === 'tPlay'){ if(tDone){ moveList(); } else { tRun = !tRun; tLast = Date.now(); timerShow(); } }
   else if(b.id === 'tNext'){ if(!tDone && tIdx < ROUTINE9.length-1){ goWork(tIdx+1); timerShow(); } }
@@ -1663,7 +1665,6 @@ $('#addWeight').onclick = ()=>{
   state.weights = state.weights.filter(x=>x.d!==w.d); state.weights.push(w);
   ['#wKg','#wFat','#wMus'].forEach(s=>$(s).value=''); commit();
 };
-$('#addGoal').onclick = ()=>{ const t = $('#goalText').value.trim(); if(!t) return; state.goals.push({t,done:false}); $('#goalText').value=''; commit(); };
 
 document.body.addEventListener('click', e=>{
   const d = e.target.dataset;
@@ -1671,11 +1672,9 @@ document.body.addEventListener('click', e=>{
   if(d.edit) openZone(d.edit);
   if(d.delz){ state.injuries = state.injuries.filter(z=>z.id!==d.delz); commit(); }
   if(d.delw){ state.weights = state.weights.filter(w=>w.d!==d.delw); commit(); }
-  if(d.delg){ state.goals.splice(+d.delg,1); commit(); }
 });
 document.body.addEventListener('change', e=>{
   const d = e.target.dataset;
-  if(d.goal!==undefined){ state.goals[+d.goal].done = e.target.checked; commit(); }
 });
 
 
