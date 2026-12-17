@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .money{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:0;line-height:1.25}
 .lbl{font-size:.68em;opacity:.85;letter-spacing:.02em}
 .stagewrap{position:relative}
+#fxLayer{position:absolute;left:0;top:6px;width:100%;height:auto;pointer-events:none;overflow:visible}
 .rewards{position:absolute;left:8px;top:42px;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .rw{border:0;background:transparent;padding:1px 0;font:inherit;font-size:12.6px;font-weight:700;letter-spacing:.02em;color:#EBA800;text-shadow:0 0 7px rgba(240,180,41,.35);cursor:pointer;text-align:left}
 .rwrow{display:flex;align-items:center;gap:6px}
@@ -162,6 +163,27 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
 .mins button{border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:12px 0}
 .dlg-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .stagepace.pace{font-size:11.5px}
+@keyframes auraPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
+@keyframes flameFlick{0%,100%{transform:scaleY(1) translateY(0);opacity:.75}50%{transform:scaleY(1.35) translateY(-2px);opacity:.45}}
+@keyframes sparkUp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes boltFlash{0%{opacity:0}8%{opacity:1}22%{opacity:.25}30%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+@keyframes whiteFlash{0%,20%{opacity:0}28%{opacity:.85}100%{opacity:0}}
+@keyframes darkDip{0%{opacity:0}12%{opacity:.45}45%{opacity:.25}100%{opacity:0}}
+@keyframes boltLive{0%{opacity:.95}3%{opacity:1}6%{opacity:.25}9%{opacity:1}14%{opacity:.8}45%{opacity:.6}70%{opacity:.75}100%{opacity:.95}}
+.bolt-live{animation:boltLive 3.2s ease-in-out infinite}
+@keyframes zapFlick{0%,100%{opacity:0}6%{opacity:1}12%{opacity:.2}18%{opacity:.9}30%{opacity:0}}
+.zap{opacity:0;animation:zapFlick 1.3s steps(1,end) infinite}
+@keyframes bandMove{0%{transform:translateY(0);opacity:.15}10%{opacity:.6}50%{transform:translateY(270px);opacity:.6}60%{opacity:.6}100%{transform:translateY(0);opacity:.15}}
+.energy-band{animation:bandMove 5s ease-in-out infinite}
+@keyframes sweepDown{0%{transform:translateY(0);opacity:0}30%{opacity:0}40%{opacity:.7}100%{transform:translateY(280px);opacity:0}}
+.aura-pulse{transform-box:fill-box;transform-origin:center;animation:auraPulse 2.4s ease-in-out infinite}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flameFlick 1.1s ease-in-out infinite}
+.spark{animation:sparkUp 2.2s linear infinite}
+.fx-bolt{opacity:0;animation:boltFlash 1.4s ease-out forwards}
+.fx-white{opacity:0;animation:whiteFlash 1.5s ease-out forwards}
+.fx-dark{opacity:0;animation:darkDip 1.5s ease-out forwards}
+.fx-sweep{opacity:0;animation:sweepDown 1.6s ease-in forwards}
+@media (prefers-reduced-motion: reduce){.aura-pulse,.flame,.spark,.energy-band{animation:none}.zap{animation:none;opacity:.6}.fx-bolt,.fx-white,.fx-dark,.fx-sweep{animation-duration:.01s}}
 </style>
 </head>
 <body>
@@ -180,6 +202,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
 
   <div class="stagewrap">
     <svg id="stage" viewBox="0 -45 340 405" role="img" aria-label="Tavo avataras"></svg>
+    <svg id="fxLayer" viewBox="0 -45 340 405" aria-hidden="true"><defs><filter id="fxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="fxBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs><g id="fxBolt"></g><g id="fxIntro"></g></svg>
     <div class="stageinfo"><div><small class="lbl">Day</small> <span id="dayLabel">1 / 143</span></div><div id="lvlBig">Lvl 1/30</div></div>
     <div class="rewards" id="rewards"></div>
     <div class="stagepace pace" style="justify-content:center">Tempas: <b id="paceWord">Geras</b></div>
@@ -359,6 +382,8 @@ async function load(){
   fillSettings();
   if(state.lastLevel === undefined) state.lastLevel = xpData().level;
   render();
+  if(levelFx() && state.fxShown !== realToday()){ state.fxShown = realToday(); state.levelUpTs = Date.now(); save(); setTimeout(playStrike, 300); }
+  else if(boltActive()) setTimeout(playStrike, 300);   // reopening within the hour: show the strike again
 }
 async function save(){
   if(!canSave) return;
@@ -408,11 +433,52 @@ const KID_SAYS = {   // level: [text, 'boy' | 'girl' | 'both']
 function xpOn(k){
   return exerciseXP(k) + (state.habits.food.includes(k) ? 10 : 0) + (state.habits.nofap.includes(k) ? 15 : 0) + (state.habits.smoke.includes(k) ? 15 : 0);
 }
+// level-up effect: lightning strike (once a day, first time the app opens) and an energy aura all day long
+let fxPreview = null, fxPreviewUntil = 0, previewBoltUntil = 0, lastPrevLvl = null;
+const BOLT_MS = 4*60*60*1000;   // the lightning stays for 4 hours after the level-up (or after first opening the app that day)
+const PREVIEW_FX_LEVELS = [2, 7, 10, 17, 23, 30];   // developer preview: 3 normal (2, 7, 17) + 3 title levels (10, 23, 30)
+function levelFx(){
+  if(fxPreview) return fxPreview;
+  if(devPreview && preview !== null){ const pl = 1 + Math.round(preview*29); return PREVIEW_FX_LEVELS.includes(pl) ? {level: pl, strong: TITLES.some(x => x[0] === pl)} : null; }
+  const ups = state.levelUps || {}, t = today();
+  const lv = Object.keys(ups).filter(n => ups[n] === t).map(Number);
+  if(!lv.length) return null;
+  const L = Math.max(...lv);
+  return {level: L, strong: TITLES.some(x => x[0] === L)};
+}
+function boltActive(){
+  if(fxPreview) return Date.now() < fxPreviewUntil;
+  if(devPreview && preview !== null) return Date.now() < previewBoltUntil;
+  return !!levelFx() && VIEW_DATE === null && state.levelUpTs && (Date.now() - state.levelUpTs) < BOLT_MS;
+}
+// the bolt itself: stays on, flickering, while active
+function renderFx(){
+  const g = document.getElementById('fxBolt'); if(!g) return;
+  const fx = levelFx();
+  if(!fx || !boltActive()){ g.innerHTML = ''; return; }
+  const st = fx.strong ? 1.35 : 1, hy = (window._headY || 60) - 16;
+  const bolt = `M238,-45 L224,-20 L238,-14 L212,10 L224,14 L188,34 L172,${hy}`;
+  g.innerHTML = `<g class="bolt-live">
+    <path d="${bolt}" style="fill:none;stroke:#FFD54A;stroke-width:${7*st};stroke-linejoin:miter;opacity:.85" filter="url(#fxGlow)"/>
+    <path d="${bolt}" style="fill:none;stroke:#FFFFFF;stroke-width:${2.6*st};stroke-linejoin:miter"/>
+    ${fx.strong ? `<path d="M224,-20 L206,-8 L214,-4 L198,10" style="fill:none;stroke:#FFFFFF;stroke-width:1.8"/><path d="M212,10 L222,30 L214,32 L222,52" style="fill:none;stroke:#FFF3B0;stroke-width:1.5"/>` : ''}
+    <circle cx="172" cy="${hy}" r="${10*st}" style="fill:#FFF6D0;opacity:.55" filter="url(#fxGlow)"/>
+  </g>`;
+}
+// the dramatic opening: darkening, flash, light sweep (plays once per trigger)
+function playIntro(){
+  const g = document.getElementById('fxIntro'); if(!g) return;
+  g.innerHTML = `<rect class="fx-sweep" x="110" y="30" width="120" height="16" style="fill:#FFF6D8" filter="url(#fxBlur)"/>
+    <rect class="fx-white" x="0" y="-45" width="340" height="405" style="fill:#FFFDF4"/>`;
+  clearTimeout(window._introT); window._introT = setTimeout(() => { g.innerHTML = ''; }, 1700);
+}
+function playStrike(){ renderFx(); playIntro(); }
+setInterval(renderFx, 30000);   // let the bolt switch off by itself after the hour
 function checkLevelUp(){
   const x = xpData();
   state.levelUps = state.levelUps || {};
   if(state.lastLevel === undefined){ state.lastLevel = x.level; return; }
-  if(x.level > state.lastLevel){ for(let n = state.lastLevel + 1; n <= x.level; n++) state.levelUps[n] = today(); }
+  if(x.level > state.lastLevel){ for(let n = state.lastLevel + 1; n <= x.level; n++) state.levelUps[n] = today(); if(VIEW_DATE === null){ state.fxShown = realToday(); state.levelUpTs = Date.now(); setTimeout(playStrike, 50); } }
   state.lastLevel = x.level;
 }
 // pace towards level 30 by the last day: compare XP with a "good plan" schedule (routine + 3 extras on workdays, habits daily)
@@ -1194,6 +1260,40 @@ function drawAvatar(m){
   const boyHug = hugOn ? hugParts(kids[0]) : {arm:'', hand:''};
   const girlHug = {arm:'', hand:''};
   const kidsHug = boyHug.hand + girlHug.hand;
+  // aura + lightning on a level-up day
+  const fx = levelFx();
+  window._headY = 60 + drop;
+  const auraDay = clamp((L - 0.4) / 0.3);   // 0 on the dark start, 1 once the day is bright
+  let auraBack = '', auraFront = '', strike = '';
+  if(fx){
+    const st = fx.strong ? 1.35 : 1;
+    const headY = 60 + drop;
+    const flamePts = [[128,110],[122,140],[126,175],[132,210],[136,250],[138,290],[212,110],[218,140],[214,175],[208,210],[204,250],[202,290],[150,40],[170,32],[190,40],[140,60],[200,60]];
+    auraBack = `<g style="pointer-events:none">
+      ${fx.strong ? `<ellipse class="aura-pulse" cx="170" cy="${178+drop/2}" rx="${70*st}" ry="${158*st}" style="fill:url(#auraGrad)"/>` : ''}
+      ${flamePts.map(([x,y],i) => {
+        // short crackling arcs pointing away from the body
+        const yy = y + (y > 150 ? drop : drop/2), out = x < 170 ? -1 : (x > 170 ? 1 : 0);
+        const ang = out === 0 ? -Math.PI/2 : (out < 0 ? Math.PI + (i%3-1)*0.35 : (i%3-1)*0.35);
+        let px = x, py = yy, d = `M${px.toFixed(1)},${py.toFixed(1)}`;
+        for(let k = 0; k < 4; k++){
+          const len = (4 + ((i*3+k)%3)) * st, jit = (k%2 ? 1 : -1) * (3 + (i%2)) * st;
+          px += Math.cos(ang)*len - Math.sin(ang)*jit*0.5; py += Math.sin(ang)*len + Math.cos(ang)*jit*0.5;
+          d += ` L${px.toFixed(1)},${py.toFixed(1)}`;
+        }
+        const col = mixHex('#FFD54A', '#E86A00', auraDay);
+        return `<g class="zap" style="animation-delay:${((i*0.17)%1.3).toFixed(2)}s">
+          <path d="${d}" style="fill:none;stroke:${col};stroke-width:${2.4*st};stroke-linejoin:miter;opacity:.55" filter="url(#glow)"/>
+          <path d="${d}" style="fill:none;stroke:${auraDay > 0.5 ? '#FFF2C4' : '#FFFFFF'};stroke-width:${0.9*st};stroke-linejoin:miter"/>
+        </g>`;
+      }).join('')}
+    </g>`;
+    const sparks = Array.from({length: fx.strong ? 16 : 10}, (_,i) => {
+      const x = 120 + ((i*37) % 100), y = 300 - ((i*53) % 200);
+      return `<circle class="spark" cx="${x}" cy="${y}" r="${1.2 + (i%3)*0.5}" style="fill:${mixHex('#FFE38A', '#E07800', auraDay)};stroke:#8A4600;stroke-width:.4;stroke-opacity:${(0.7*auraDay).toFixed(2)};animation-delay:${((i*0.27)%2.2).toFixed(2)}s"/>`;
+    }).join('');
+    auraFront = `<g style="pointer-events:none">${fx.strong ? sparks : ''}<rect class="energy-band" x="115" y="${36+drop}" width="110" height="16" style="fill:#FFF6D8" filter="url(#blur)"/></g>`;
+  }
   const dadStyle = `stroke:var(--line);fill:none;stroke-width:${sw};stroke-linecap:round;stroke-linejoin:round;opacity:${fo}`;
   const upperT = `translate(0 ${drop.toFixed(1)})`;
 
@@ -1204,6 +1304,8 @@ function drawAvatar(m){
       </pattern>
       <radialGradient id="warm"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.85"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:0"/></radialGradient>
       <radialGradient id="heartGlow"><stop offset="0" style="stop-color:#7FE39A;stop-opacity:.7"/><stop offset="1" style="stop-color:#7FE39A;stop-opacity:0"/></radialGradient>
+      <radialGradient id="auraGrad"><stop offset="0" style="stop-color:#FFE38A;stop-opacity:0"/><stop offset=".55" style="stop-color:${mixHex('#FFD54A', '#FF8C00', clamp((L-0.4)/0.3))};stop-opacity:${(0.28 + 0.2*clamp((L-0.4)/0.3)).toFixed(2)}"/><stop offset=".85" style="stop-color:${mixHex('#FFB020', '#E56A00', clamp((L-0.4)/0.3))};stop-opacity:${(0.22 + 0.2*clamp((L-0.4)/0.3)).toFixed(2)}"/><stop offset="1" style="stop-color:#FFB020;stop-opacity:0"/></radialGradient>
+      <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:${mixHex('#FFB020', '#F07800', clamp((L-0.4)/0.3))};stop-opacity:.85"/><stop offset="1" style="stop-color:${mixHex('#FFF3B0', '#FFC24A', clamp((L-0.4)/0.3))};stop-opacity:0"/></linearGradient>
       <radialGradient id="sunGlow"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:0"/></radialGradient>
       <radialGradient id="clear"><stop offset="0.35" stop-color="black"/><stop offset="1" stop-color="white"/></radialGradient>
       <mask id="fogMask" maskUnits="userSpaceOnUse" x="0" y="-45" width="340" height="405">
@@ -1220,6 +1322,7 @@ function drawAvatar(m){
     ${woman}
     ${womanArm}
     ${womanGirlLimb}
+    ${auraBack}
     <g style="${dadStyle}">
       ${legs}
       <g transform="${upperT}">${armG(-1, ...arm[-1])}${armG(1, ...arm[1])}</g>
@@ -1244,8 +1347,10 @@ function drawAvatar(m){
     ${kidsHug}
     <g style="${dadStyle}">
     </g>
+    ${auraFront}
     ${wisps}
     ${bubble}
+    ${strike}
     `;
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -1341,6 +1446,7 @@ function render(){
   drawAvatar(m);
   drawWordLine(m.L);
   renderRewards();
+  renderFx();
   $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
 
   if(preview === null && !devPreview && VIEW_DATE === null) $('#progress').value = 100;   // resting on today
@@ -1445,7 +1551,10 @@ function fillSettings(){
 /* ---------- events ---------- */
 let devPreview = false;
 $('#progress').oninput = e => {
-  if(devPreview){ VIEW_DATE = null; preview = e.target.value/100; render(); return; }
+  if(devPreview){ VIEW_DATE = null; preview = e.target.value/100;
+    const pl = 1 + Math.round(preview*29);
+    if(pl !== lastPrevLvl){ lastPrevLvl = pl; if(PREVIEW_FX_LEVELS.includes(pl)){ previewBoltUntil = Date.now() + 6000; render(); playIntro(); setTimeout(renderFx, 6100); return; } }
+    render(); return; }
   // look back only: the right end is today, the left end the first day
   const span = Math.max(0, daysBetween(state.start, realToday()));
   const back = Math.round((1 - e.target.value/100) * span);
@@ -1705,12 +1814,16 @@ const REST = 20;
 let tPhase = 'work';
 let tIdx = 0, tLeft = DUR, tRun = false, tLast = 0, tInt = null, tDone = false, tSpent = 0, wake = null;
 let actx;
-function beep(f=880, ms=180){
+function beep(f=880, ms=180, vol=.2, at=0){
   try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination);
-    g.gain.setValueAtTime(.2, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + ms/1000);
-    o.start(); o.stop(actx.currentTime + ms/1000); }catch(e){}
+    if(actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime + at;
+    const o = actx.createOscillator(), g = actx.createGain(); o.type = 'square'; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + ms/1000);
+    o.start(t0); o.stop(t0 + ms/1000 + .02); }catch(e){}
 }
+// loud, clearly recognisable signals so the screen doesn't need watching
+function signalMinuteEnd(){ beep(1100, 700, 1, 0); }   // one loud tone, no vibration
 function timerView(){
   $('#moveBody').innerHTML = `<div class="timer">
     <div class="cnt" id="tCnt"></div><div class="now" id="tLabel">Dabar</div><h3 id="tName"></h3>
@@ -1741,18 +1854,18 @@ function timerTick(){
   if(!tRun || tDone) return;
   const before = tLeft; tLeft -= dt;
   tSpent += dt;                                  // rest time counts too
-  if(before > 3 && tLeft <= 3) beep(660, 120);
   if(tLeft <= 0){
     if(tPhase === 'work'){
-      if(tIdx < ROUTINE9.length-1){ beep(520, 300); tPhase = 'rest'; tLeft = REST; }
-      else { beep(990, 500); finishTimer(true); }
-    } else { beep(990, 260); goWork(tIdx+1); }
+      signalMinuteEnd();   // the only sound: one loud signal when the movement's minute is over
+      if(tIdx < ROUTINE9.length-1){ tPhase = 'rest'; tLeft = REST; }
+      else { finishTimer(true); }
+    } else { goWork(tIdx+1); }
   }
   timerShow();
 }
 async function startTimer(){
   goWork(0); tRun = true; tDone = false; tSpent = 0; tLast = Date.now();
-  timerView(); beep(); timerShow();
+  timerView(); beep(1100, 1, .001); timerShow();   // silent tick: just unlocks audio on the tap
   if(!figRAF) figRAF = requestAnimationFrame(figLoop);
   clearInterval(tInt); tInt = setInterval(timerTick, 200);
   try{ wake = await navigator.wakeLock?.request('screen'); }catch(e){}
@@ -1975,6 +2088,7 @@ $('#rewards').addEventListener('click', e => {
   renderRewards();
   $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
 });
+
 
 load();
 </script>
