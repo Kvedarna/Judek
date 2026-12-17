@@ -33,9 +33,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .value{font-size:32px;line-height:1.1;font-style:italic}
 .value-note{font-size:14px;color:var(--ink-soft)}
-.money{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:2px}
+.money{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:0;line-height:1.25}
 .lbl{font-size:.68em;opacity:.85;letter-spacing:.02em}
 .stagewrap{position:relative}
+.rewards{position:absolute;left:8px;top:42px;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.rw{border:0;background:transparent;padding:1px 0;font:inherit;font-size:12.6px;font-weight:700;letter-spacing:.02em;color:#EBA800;text-shadow:0 0 7px rgba(240,180,41,.35);cursor:pointer;text-align:left}
+.rwrow{display:flex;align-items:center;gap:6px}
+.rwcost{font-size:12px;font-style:italic;color:var(--ink);opacity:.8}
+.rwx{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:50%;width:26px;height:26px;font-size:15px;line-height:1;padding:0;cursor:pointer}
+.rwnext{font-size:11px;font-style:italic;color:var(--ink-soft);opacity:.75;pointer-events:none}
+.leafrow{display:flex;align-items:center;gap:3px}
+.leafrow svg{width:18px;height:14px}
+.leafrow #leafDays{font-size:12.1px;line-height:23px}
 .stageinfo{position:absolute;left:8px;top:3px;font-size:12.5px;font-style:italic;line-height:1.25;opacity:.65;pointer-events:none}
 .stagepace{position:absolute;left:0;right:0;bottom:6px;text-align:center;pointer-events:none}
 .topbar{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-style:italic;opacity:.7;line-height:1.2;margin-bottom:2px}
@@ -160,6 +169,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     <div>
       <div class="money"><small class="lbl">Gold</small> <span id="totalValue">0,00 €</span> <span class="money-today" id="todayValue">+0,00 €</span></div>
       <div class="money"><small class="lbl">XP</small> <span id="xpTotal">0</span> <span class="money-today" id="xpToday">+0</span></div>
+      <div class="money leafrow" title="Dienos be kanapių"><svg viewBox="3.2 1.9 17.6 14" aria-hidden="true"><g transform="translate(12 14) rotate(0)"><path d="M0.00,0.00 L-0.49,-0.82 L-0.66,-1.64 L-1.24,-2.46 L-1.12,-3.29 L-1.70,-4.11 L-1.34,-4.93 L-1.82,-5.75 L-1.29,-6.57 L-1.58,-7.39 L-0.99,-8.21 L-1.02,-9.04 L-0.47,-9.86 L-0.18,-10.68 L-0.00,-11.50 L0.00,-11.50 L0.00,-11.50 L0.18,-10.68 L0.47,-9.86 L1.02,-9.04 L0.99,-8.21 L1.58,-7.39 L1.29,-6.57 L1.82,-5.75 L1.34,-4.93 L1.70,-4.11 L1.12,-3.29 L1.24,-2.46 L0.66,-1.64 L0.49,-0.82 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-10.58" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-30)"><path d="M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-9.20" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(30)"><path d="M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-9.20" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-64)"><path d="M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-7.36" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(64)"><path d="M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-7.36" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-100)"><path d="M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-4.60" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(100)"><path d="M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-4.60" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g></svg><span id="leafDays">0</span></div>
     </div>
     <button class="move" id="moveBtn">Judėk</button>
   </div>
@@ -168,6 +178,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
   <div class="stagewrap">
     <svg id="stage" viewBox="0 -45 340 405" role="img" aria-label="Tavo avataras"></svg>
     <div class="stageinfo"><div><small class="lbl">Day</small> <span id="dayLabel">1 / 143</span></div><div id="lvlBig">Lvl 1/30</div></div>
+    <div class="rewards" id="rewards"></div>
     <div class="stagepace pace" style="justify-content:center">Tempas: <b id="paceWord">Geras</b></div>
   </div>
 
@@ -185,7 +196,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
   </div>
 
 
-  <details>
+  <details hidden style="display:none">
     <summary>Kūnas ir traumos</summary>
     <div class="sec">
       <p class="hint">Pažymėk, kas skauda. Kartą per savaitę atnaujink skausmą — taškas ant avataro keis spalvą nuo raudonos iki žalios. Paspausk tašką ant avataro, kad greitai atnaujintum.</p>
@@ -220,16 +231,13 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     <summary>Nustatymai</summary>
     <div class="sec">
       <label class="offbox" style="margin-top:6px"><input type="checkbox" id="devChk"> Kūrėjo peržiūra <small>(slankiklis iki 100 %, neatšoka)</small></label>
-      <label for="smokePrev">Peržiūra: kaip atrodo praleistos „Nerūkiau“ dienos</label>
-      <select id="smokePrev" style="width:100%;margin:4px 0 14px"><option value="">Tikri duomenys</option><option value="1">1 diena</option><option value="3">3 dienos iš eilės</option><option value="5">5 dienos iš eilės</option><option value="7">7 dienos iš eilės</option></select>
       <label for="editDate">Redaguoti dieną</label>
       <input type="date" id="editDate" style="width:100%;margin:4px 0 8px">
       <div id="editBox" style="margin-bottom:14px"></div>
-      <div class="row"><label for="smokedBefore" style="flex:1">Rūkiau dienų iš eilės prieš pradžią</label><input type="number" id="smokedBefore" min="0" step="1"></div>
       <label for="offDate">Mano laisvos dienos (neįskaičiuojamos į savaitės ir mėnesio priedus)</label>
       <div class="row"><input type="date" id="offDate"><button class="btn ghost" id="addOff">Pridėti</button></div>
       <div id="offList" style="margin-bottom:12px"></div>
-      <p class="hint">Uždarbis: rutina 1,50 €, kiekvienas papildomas pratimas 0,50 €. Diena su rutina ir 3 papildomais +15 %, su 5 papildomais +20 %. Visa savaitė su rutina +10 %, su rutina ir 3 papildomais kasdien +15 %. Visas mėnuo su rutina kiekvieną darbo dieną +15 %. Lietuvos valstybinės šventės nelaikomos darbo dienomis.</p>
+      <p class="hint">Uždarbis: rutina 1,50 €, kiekvienas papildomas pratimas 0,33 €. Diena su rutina ir 3 papildomais +15 %, su 5 papildomais +20 %. Visa savaitė su rutina +10 %, su rutina ir 3 papildomais kasdien +15 %. Visas mėnuo su rutina kiekvieną darbo dieną +15 %. Lietuvos valstybinės šventės nelaikomos darbo dienomis.</p>
       <div class="row"><label for="startDate" style="flex:1">Pradžios data</label><input type="date" id="startDate"></div>
       <div class="row"><label for="endDate" style="flex:1">Pabaigos data</label><input type="date" id="endDate"></div>
       <label for="wordsFrom">Būsenos, iš kurių išeini (per kablelį)</label>
@@ -349,18 +357,18 @@ async function save(){
     try{ window.localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}   // only used outside Claude
   }
 }
-// XP per day: routine 20, each extra exercise 10 (max 5), healthy lunch 10, NFP 15, no smoking 15
+// XP per day: routine 20, each extra exercise 10, healthy lunch 10, NFP 15, no smoking 15
 const MAX_LEVEL = 30, XP_TOTAL = 8900;
 const xpFor = n => n <= 1 ? 0 : Math.round(XP_TOTAL * Math.pow((n-1)/(MAX_LEVEL-1), 1.25));   // a bit more needed for every next level
 const TITLES = [[3,'Drąsus'],[5,'Ryžtingas'],[10,'Atkaklus'],[12,'Kantrus'],[14,'Save mylintis'],[16,'Sąžiningas'],[18,'Pasitikintis'],[20,'Atsidavęs'],[23,'Disciplinuotas'],[25,'Tvirtas'],[27,'Sveikas'],[29,'Įkvepiantis'],[30,'Vyras']];
 const titleFor = n => (TITLES.filter(t => t[0] <= n).pop() || [0,''])[1];
-// exercise XP for one day: routine 20, extras 10 each (max 5); done outside work time = +50 %
+// exercise XP for one day: routine 20, every extra exercise 10; done outside work time = +50 %
 function exerciseXP(k){
   const r9 = state.workouts.filter(w => w.d === k && w.ex === 'r9');
   const ex = {};
   state.workouts.forEach(w => { if(w.d === k && w.ex && w.ex !== 'r9') ex[w.ex] = ex[w.ex] || !!w.off; });
   const r9xp = r9.length ? (r9.some(w => w.off) ? 30 : 20) : 0;
-  const exVals = Object.values(ex).map(off => off ? 15 : 10).sort((a,b) => b-a).slice(0,5);
+  const exVals = Object.values(ex).map(off => off ? 15 : 10);   // every exercise counts, no daily cap
   return r9xp + exVals.reduce((a,b) => a+b, 0);
 }
 function xpData(){
@@ -405,7 +413,40 @@ function pace(xp){
   if(r >= 0.9) return {txt:'Geras', cls:'ok'};
   return {txt:'Susikaupk', cls:'bad'};
 }
-function commit(){ checkLevelUp(); render(); save(); }
+// ---------- rewards bought with gold: unlocked in order, the price is taken off the gold balance ----------
+const REWARDS = [
+  {id:'imax',  name:'IMAX',       cost:15},
+  {id:'liepk', name:'Liepkalnis', cost:30},
+  {id:'konc',  name:'Koncertas',  cost:50}
+];
+const spentGold = () => (state.rewardsGot || []).reduce((a,r) => a + r.cost, 0);
+function checkRewards(){
+  state.rewardsGot = state.rewardsGot || [];
+  let balance = earnings().total - spentGold();
+  while(state.rewardsGot.length < REWARDS.length){
+    const nx = REWARDS[state.rewardsGot.length];
+    if(balance + 1e-9 < nx.cost) break;
+    state.rewardsGot.push({id:nx.id, name:nx.name, cost:nx.cost, date:realToday(), used:false});
+    balance -= nx.cost;
+  }
+}
+const CANNABIS_AT_START = 45;   // days already clean on the first day of the programme (to be confirmed)
+const previewUsed = {};
+let armedReward = null;   // reward that shows its ✕ (second tap removes it)
+const DEV_BUILD = false;   // working copy only: rewards also appear in the developer preview (the website copy sets this to false)
+function renderRewards(){
+  let got = state.rewardsGot || [];
+  if(DEV_BUILD && devPreview && preview !== null){
+    // preview only: show how the rewards look as the slider moves (no gold is actually spent)
+    got = REWARDS.filter((r,i) => preview >= [0.2, 0.45, 0.75][i]).map(r => ({...r, used: !!previewUsed[r.id], preview:true}));
+  }
+  $('#rewards').innerHTML = got.map((r,i) => {
+    if(r.used) return '';
+    const key = r.preview ? 'p:' + r.id : 'r:' + i;
+    return `<div class="rwrow"><button class="rw" data-rwk="${key}" title="Paspausk, kai išnaudosi">★ ${esc(r.name)}</button>${armedReward === key ? `<span class="rwcost">${eur(r.cost)}</span><button class="rwx" data-rwx="${key}" aria-label="Pašalinti ${esc(r.name)}">✕</button>` : ''}</div>`;
+  }).join('');
+}
+function commit(){ checkLevelUp(); checkRewards(); render(); save(); }
 
 /* ---------- metrics ---------- */
 function gauge(dates, gain, decay){
@@ -436,7 +477,7 @@ function metrics(){
   m.L = clamp(xpData().xp / XP_TOTAL);   // overall picture = progress towards level 30 (~early May on the plan)
   // recent unmarked "Nerūkiau" days (yesterday counts most) -> red spots on the lungs
   const sset = new Set(state.habits.smoke); let miss = 0;
-  const firstCounted = addDays(state.start, -(state.smokedBefore || 0));   // days smoked right before the start count too
+  const firstCounted = addDays(state.start, -1);   // one smoked day right before the start, fixed   // days smoked right before the start count too
   [1,2,3].forEach((n,i) => { const k = addDays(today(), -n); if(k >= firstCounted && !sset.has(k)) miss += [1, 0.55, 0.25][i]; });
   m.smokeMiss = clamp(miss);
   let run = 0; for(let n = 1; n < 400; n++){ const k = addDays(today(), -n); if(k < firstCounted || sset.has(k)) break; run++; }
@@ -452,7 +493,7 @@ function metrics(){
 //        routine + at least 3 extras: +15 % on the day; routine + at least 5 extras: +20 % instead
 // Week:  routine on every workday (Mon–Fri, Lithuanian public holidays excluded): +10 % on the week's sum; routine + 3 extras on every workday: +15 % instead
 // Month: routine on every workday of the calendar month: +15 % on the month's sum
-const PRICE_ROUTINE = 1.5, PRICE_EXTRA = 0.5;
+const PRICE_ROUTINE = 1.5, PRICE_EXTRA = 0.33;
 // Lithuanian public holidays (days off): fixed dates + Easter Sunday and Monday
 function easterKey(y){
   const a = y%19, b = Math.floor(y/100), c = y%100, d = Math.floor(b/4), e = b%4, f = Math.floor((b+8)/25), g = Math.floor((b-f+1)/3);
@@ -1032,6 +1073,7 @@ function drawAvatar(m){
   const curLvl = preview !== null ? 1 + Math.round(preview*29) : xpData().level;
   const curTitle = (TITLES.filter(t => t[0] <= curLvl).pop() || [0])[0];
   const titlesCol = `<g style="font-style:italic">${TITLES.map(([lv, name], i) => {
+      if(lv > curLvl) return '';   // unreached titles stay hidden
       const y = -20 + i*15.4, got = lv <= curLvl, cur = lv === curTitle;
       return `<text x="333" y="${y.toFixed(1)}" text-anchor="end" style="font-size:${cur ? 13.8 : 12.4}px;font-weight:${cur ? 700 : 400};fill:${cur ? 'var(--sanguine)' : (got ? 'var(--ink)' : 'var(--ink-soft)')};opacity:${got ? (cur ? 1 : 0.85) : 0.22}">${esc(name)}</text>`;
     }).join('')}</g>`;
@@ -1190,7 +1232,7 @@ function drawAvatar(m){
     </g>
     ${wisps}
     ${bubble}
-    ${zones}`;
+    `;
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -1273,7 +1315,9 @@ function render(){
   $('#lvlBig').innerHTML = `<small class="lbl">Lvl</small> ${shownLvl}/${MAX_LEVEL}`;
   const pc = pace(xd.xp); $('#paceWord').textContent = pc.txt; $('#paceWord').className = pc.cls;
   $('#xpTotal').textContent = xd.xp; $('#xpToday').textContent = `+${xpOn(today())}`;
-  $('#totalValue').textContent = eur(total);
+  $('#totalValue').textContent = eur(total - spentGold());
+  renderRewards();
+  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
   $('#todayValue').textContent = `+${eur(todayV)}`;
   const day = Math.max(1, daysBetween(state.start, t) + 1);
   const all = Math.max(1, daysBetween(state.start, state.end) + 1);
@@ -1282,6 +1326,8 @@ function render(){
 
   drawAvatar(m);
   drawWordLine(m.L);
+  renderRewards();
+  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
 
   if(preview === null && !devPreview && VIEW_DATE === null) $('#progress').value = 100;   // resting on today
   else if(preview === null && devPreview) $('#progress').value = Math.round(m.real*100);
@@ -1318,23 +1364,25 @@ function renderOff(){
   const l = [...(state.daysOff || [])].sort();
   $('#offList').innerHTML = l.map(d => `<div class="item"><span>${d}</span><button class="x" data-deloff="${d}" aria-label="Ištrinti">×</button></div>`).join('') || '<p class="hint" style="margin:0">Nėra.</p>';
 }
+let editOpen = false;
 function renderEdit(){
   const d = $('#editDate').value; if(!d){ $('#editBox').innerHTML = ''; return; }
   const has = ex => state.workouts.some(w => w.d === d && w.ex === ex);
   const offDay = state.workouts.some(w => w.d === d && w.off);
   const box = (key, label, on) => `<label class="offbox" style="margin:0 0 6px"><input type="checkbox" data-edit-key="${key}" ${on ? 'checked' : ''}> ${label}</label>`;
-  $('#editBox').innerHTML =
+  const n = state.workouts.filter(w => w.d === d).length + ['food','nofap','smoke'].filter(h => state.habits[h].includes(d)).length;
+  $('#editBox').innerHTML = `<details id="editList" ${editOpen ? 'open' : ''}><summary style="font-size:15px;padding:6px 0">Tos dienos įrašai (${n})</summary><div style="padding:4px 0 6px">` +
     box('r9', '9 min rutina', has('r9')) +
     EXTRAS.map(e => box('ex:' + e.id, e.n, has(e.id))).join('') +
     box('off', 'Pratimai tą dieną ne darbo metu <small>(be gold, +50 % XP)</small>', offDay) +
     box('h:food', 'Sveiki pietūs', state.habits.food.includes(d)) +
     box('h:nofap', 'NFP', state.habits.nofap.includes(d)) +
-    box('h:smoke', 'Nerūkiau', state.habits.smoke.includes(d));
+    box('h:smoke', 'Nerūkiau', state.habits.smoke.includes(d)) + `</div></details>`;
+  $('#editList').ontoggle = e => { editOpen = e.target.open; };
 }
 function fillSettings(){
   renderOff();
   $('#editDate').min = state.start; $('#editDate').max = today(); if(!$('#editDate').value) $('#editDate').value = today();
-  $('#smokedBefore').value = state.smokedBefore || 0;
   renderEdit();
   $('#startDate').value = state.start; $('#endDate').value = state.end;
   $('#wordsFrom').value = state.words.from.join(', '); $('#wordsTo').value = state.words.to.join(', ');
@@ -1547,7 +1595,9 @@ const repsFor = e => (state.reps && state.reps[e.id]) || e.reps;
 function exCard(e){
   const d = doneToday(e.id);
   const half = e.two && !d && state.partial && state.partial[today()] && state.partial[today()][e.id];
-  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':(half?'<span class="ok">1/2</span>':'')}${e.n}<span class="reps">${esc(repsFor(e))}</span></button>`;
+  const openAt = half ? new Date(half + 4*3600e3) : null;
+  const halfTxt = half ? (Date.now() >= +openAt ? '1/2 · galima antrą kartą' : `1/2 · antras nuo ${pad(openAt.getHours())}:${pad(openAt.getMinutes())}`) : '';
+  return `<button class="ex ${d?'done':''}" data-ex="${e.id}">${d?'<span class="ok">✓</span>':(half?`<span class="ok">${halfTxt}</span>`:'')}${e.n}<span class="reps">${esc(repsFor(e))}</span></button>`;
 }
 let offWork = null;   // null = automatic (on for weekends, holidays and own days off)
 const isOff = () => offWork === null ? !isWorkday(today()) : offWork;
@@ -1578,15 +1628,22 @@ function moveDetail(id){
   if(d) btn = '✓ Jau padaryta šiandien';
   else if(e.two && !part) btn = 'Padaryta 1-as kartas iš 2';
   else if(e.two) btn = 'Padaryta 2-as kartas (užbaigti)';
-  else btn = (isOff() || e.grp === 'home') ? 'Padaryta (+XP)' : 'Padaryta (+0,50 €)';
+  else btn = (isOff() || e.grp === 'home') ? 'Padaryta (+XP)' : `Padaryta (+${eur(PRICE_EXTRA)})`;
+  const unlockAt = (e.two && !d && part) ? part + 4*3600e3 : 0;
+  const locked = unlockAt > Date.now();
+  const hhmm = t => { const x = new Date(t); return `${pad(x.getHours())}:${pad(x.getMinutes())}`; };
+  if(locked) btn = `2-as kartas bus galimas nuo ${hhmm(unlockAt)}`;
   $('#moveBody').innerHTML = `${offBox()}<h3>${e.n}</h3>
     <label for="repsEdit" class="hint" style="display:block;margin:0 0 4px">Setai ir reps (keisk pagal save)</label>
     <div class="row" style="margin:0 0 8px"><input id="repsEdit" data-reps-for="${id}" value="${esc(repsFor(e))}" style="flex:1;color:var(--sanguine)">${state.reps && state.reps[id] ? `<button class="linkbtn" id="repsReset" data-reps-for="${id}">Grąžinti</button>` : ''}</div>
     <p class="hint">${e.how}</p>
     <p class="hint" id="twoMsg"></p>
-    <button class="go" data-log="${id}">${btn}</button>
+    <button class="go" data-log="${id}" ${locked ? 'disabled style="opacity:.45;cursor:not-allowed"' : ''}>${btn}</button>
     <button class="linkbtn" id="backList">← Atgal</button>`;
   workText();
+  // unlock the button by itself once the 4 hours are over, if this view is still open
+  clearTimeout(window._unlockT);
+  if(locked) window._unlockT = setTimeout(() => { if(dlgMove.open && document.querySelector(`[data-log="${id}"]`)) moveDetail(id); }, Math.min(unlockAt - Date.now() + 500, 2147483000));
 }
 
 /* ----- 9 min timer ----- */
@@ -1821,10 +1878,8 @@ $('#addOff').onclick = () => {
   $('#offDate').value = ''; renderOff(); commit();
 };
 
-$('#smokePrev').onchange = e => { smokePreview = e.target.value === '' ? null : +e.target.value; render(); };
 
 $('#editDate').onchange = renderEdit;
-$('#smokedBefore').onchange = e => { state.smokedBefore = Math.max(0, parseInt(e.target.value) || 0); commit(); };
 $('#editBox').addEventListener('change', e => {
   const k = e.target.dataset.editKey; if(!k) return;
   const d = $('#editDate').value, on = e.target.checked;
@@ -1851,6 +1906,20 @@ try{
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 }catch(e){}
+
+$('#rewards').addEventListener('click', e => {
+  const x = e.target.closest('[data-rwx]');
+  if(x){
+    const [kind, id] = x.dataset.rwx.split(':');
+    if(kind === 'p') previewUsed[id] = true;            // preview only, never saved
+    else { state.rewardsGot[+id].used = true; save(); }
+    armedReward = null; renderRewards(); return;
+  }
+  const b = e.target.closest('[data-rwk]'); if(!b) return;
+  armedReward = armedReward === b.dataset.rwk ? null : b.dataset.rwk;   // first tap shows ✕, tapping the name again hides it
+  renderRewards();
+  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
+});
 
 load();
 </script>
