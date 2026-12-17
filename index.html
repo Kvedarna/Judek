@@ -91,6 +91,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .offbox input{width:20px;height:20px;accent-color:var(--verdigris)}
 .offbox small{color:var(--ink-soft);font-size:12.5px}
 .timer .offbox{justify-content:center;margin:10px 0 0}
+.xprow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--paper2);font-size:14.5px}
+.xprow small{color:var(--ink-soft)}
+.xprow.total{border-bottom:0;font-weight:700;padding-top:6px}
 .credit{width:100%;margin-top:8px;border:1.5px solid var(--verdigris);background:transparent;color:var(--verdigris);border-radius:12px;padding:11px;font-size:16px;min-height:46px}
 .backup{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink-soft)}
 .backup .row button{flex:1}
@@ -231,6 +234,12 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     <summary>Nustatymai</summary>
     <div class="sec">
       <label class="offbox" style="margin-top:6px"><input type="checkbox" id="devChk"> Kūrėjo peržiūra <small>(slankiklis iki 100 %, neatšoka)</small></label>
+      <details id="xpSec" style="border:0;padding:0;margin:0 0 12px">
+        <summary style="font-size:16px;padding:6px 0">Experience (XP) išskaidymas</summary>
+        <input type="date" id="xpDate" style="width:100%;margin:6px 0 8px">
+        <div id="xpBox"></div>
+        <div id="xpWeek" class="hint" style="margin-top:8px"></div>
+      </details>
       <label for="editDate">Redaguoti dieną</label>
       <input type="date" id="editDate" style="width:100%;margin:4px 0 8px">
       <div id="editBox" style="margin-bottom:14px"></div>
@@ -446,7 +455,7 @@ function renderRewards(){
     return `<div class="rwrow"><button class="rw" data-rwk="${key}" title="Paspausk, kai išnaudosi">★ ${esc(r.name)}</button>${armedReward === key ? `<span class="rwcost">${eur(r.cost)}</span><button class="rwx" data-rwx="${key}" aria-label="Pašalinti ${esc(r.name)}">✕</button>` : ''}</div>`;
   }).join('');
 }
-function commit(){ checkLevelUp(); checkRewards(); render(); save(); }
+function commit(){ checkLevelUp(); checkRewards(); render(); save(); try{ renderXP(); }catch(e){} }
 
 /* ---------- metrics ---------- */
 function gauge(dates, gain, decay){
@@ -1380,7 +1389,29 @@ function renderEdit(){
     box('h:smoke', 'Nerūkiau', state.habits.smoke.includes(d)) + `</div></details>`;
   $('#editList').ontoggle = e => { editOpen = e.target.open; };
 }
+// XP breakdown for one day: what each entry gave and which multipliers applied
+function renderXP(){
+  const d = $('#xpDate').value; if(!d){ $('#xpBox').innerHTML = ''; return; }
+  const rows = [];
+  const r9 = state.workouts.filter(w => w.d === d && w.ex === 'r9');
+  if(r9.length){ const off = r9.some(w => w.off); rows.push(['9 min rutina', off ? '20 × 1,5 (ne darbo metu)' : '20', off ? 30 : 20]); }
+  const ex = {};
+  state.workouts.forEach(w => { if(w.d === d && w.ex && w.ex !== 'r9') ex[w.ex] = ex[w.ex] || !!w.off; });
+  Object.entries(ex).forEach(([id, off]) => rows.push([exName(id) || id, off ? '10 × 1,5 (ne darbo metu)' : '10', off ? 15 : 10]));
+  if(state.habits.food.includes(d)) rows.push(['Sveiki pietūs', '10', 10]);
+  if(state.habits.nofap.includes(d)) rows.push(['NFP', '15', 15]);
+  if(state.habits.smoke.includes(d)) rows.push(['Nerūkiau', '15', 15]);
+  const total = rows.reduce((a,r) => a + r[2], 0);
+  $('#xpBox').innerHTML = rows.length
+    ? rows.map(r => `<div class="xprow"><span>${esc(r[0])} <small>${r[1]}</small></span><b>+${r[2]}</b></div>`).join('') + `<div class="xprow total"><span>Iš viso</span><span>${total} XP</span></div>`
+    : '<p class="hint" style="margin:0">Tą dieną nieko nepažymėta.</p>';
+  // last 7 days at a glance
+  const days = []; for(let i = 6; i >= 0; i--){ const k = addDays(realToday(), -i); if(k >= state.start) days.push(k); }
+  $('#xpWeek').innerHTML = 'Paskutinės dienos: ' + days.map(k => `<a href="#" data-xpday="${k}" style="color:var(--ink)">${k.slice(5)} – ${xpOn(k)}</a>`).join(' · ');
+}
 function fillSettings(){
+  $('#xpDate').min = state.start; $('#xpDate').max = realToday(); if(!$('#xpDate').value) $('#xpDate').value = realToday();
+  renderXP();
   renderOff();
   $('#editDate').min = state.start; $('#editDate').max = today(); if(!$('#editDate').value) $('#editDate').value = today();
   renderEdit();
@@ -1880,6 +1911,8 @@ $('#addOff').onclick = () => {
 
 
 $('#editDate').onchange = renderEdit;
+$('#xpDate').onchange = renderXP;
+$('#xpWeek').addEventListener('click', e => { const a = e.target.closest('[data-xpday]'); if(!a) return; e.preventDefault(); $('#xpDate').value = a.dataset.xpday; renderXP(); });
 $('#editBox').addEventListener('change', e => {
   const k = e.target.dataset.editKey; if(!k) return;
   const d = $('#editDate').value, on = e.target.checked;
