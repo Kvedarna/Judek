@@ -235,9 +235,12 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     <div class="sec">
       <label class="offbox" style="margin-top:6px"><input type="checkbox" id="devChk"> Kūrėjo peržiūra <small>(slankiklis iki 100 %, neatšoka)</small></label>
       <details id="xpSec" style="border:0;padding:0;margin:0 0 12px">
-        <summary style="font-size:16px;padding:6px 0">Experience (XP) išskaidymas</summary>
+        <summary style="font-size:16px;padding:6px 0">Values</summary>
         <input type="date" id="xpDate" style="width:100%;margin:6px 0 8px">
+        <div class="sec-h" style="margin:4px 0 2px">Experience (XP)</div>
         <div id="xpBox"></div>
+        <div class="sec-h" style="margin:14px 0 2px">Gold</div>
+        <div id="goldBox"></div>
         <div id="xpWeek" class="hint" style="margin-top:8px"></div>
       </details>
       <label for="editDate">Redaguoti dieną</label>
@@ -378,8 +381,10 @@ function exerciseXP(k){
   state.workouts.forEach(w => { if(w.d === k && w.ex && w.ex !== 'r9') ex[w.ex] = ex[w.ex] || !!w.off; });
   const r9xp = r9.length ? (r9.some(w => w.off) ? 30 : 20) : 0;
   const exVals = Object.values(ex).map(off => off ? 15 : 10);   // every exercise counts, no daily cap
-  return r9xp + exVals.reduce((a,b) => a+b, 0);
+  const base = r9xp + exVals.reduce((a,b) => a+b, 0);
+  return Math.round(base * (1 + xpBonusPct(r9.length > 0, exVals.length)/100));
 }
+const xpBonusPct = (r9, n) => r9 && n >= 5 ? 15 : (r9 && n >= 3 ? 10 : 0);
 function xpData(){
   let xp = 0;
   [...new Set(state.workouts.map(w => w.d))].forEach(k => xp += exerciseXP(k));
@@ -1401,10 +1406,27 @@ function renderXP(){
   if(state.habits.food.includes(d)) rows.push(['Sveiki pietūs', '10', 10]);
   if(state.habits.nofap.includes(d)) rows.push(['NFP', '15', 15]);
   if(state.habits.smoke.includes(d)) rows.push(['Nerūkiau', '15', 15]);
+  // XP day bonus on the exercise part
+  const exN = Object.keys(ex).length, bpct = xpBonusPct(r9.length > 0, exN);
+  const exBase = rows.filter(r => r[0] === '9 min rutina' || Object.keys(ex).map(exName).includes(r[0])).reduce((a,r) => a + r[2], 0);
+  if(bpct){ const add = exerciseXP(d) - exBase; rows.push([`Dienos priedas +${bpct} %`, bpct === 15 ? 'rutina + 5 pratimai' : 'rutina + 3 pratimai', add]); }
   const total = rows.reduce((a,r) => a + r[2], 0);
   $('#xpBox').innerHTML = rows.length
     ? rows.map(r => `<div class="xprow"><span>${esc(r[0])} <small>${r[1]}</small></span><b>+${r[2]}</b></div>`).join('') + `<div class="xprow total"><span>Iš viso</span><span>${total} XP</span></div>`
     : '<p class="hint" style="margin:0">Tą dieną nieko nepažymėta.</p>';
+  // gold for the same day
+  const ern = earnings(), gd = ern.days[d], grows = [];
+  if(gd){
+    if(gd.r9) grows.push(['9 min rutina', gd.r9Paid ? '' : 'ne darbo metu', gd.r9Paid ? PRICE_ROUTINE : 0]);
+    const paidIds = new Set(state.workouts.filter(w => w.d === d && w.ex && w.ex !== 'r9' && !w.off).map(w => w.ex));
+    Object.keys(ex).forEach(id => grows.push([exName(id) || id, paidIds.has(id) ? '' : 'ne darbo metu', paidIds.has(id) ? PRICE_EXTRA : 0]));
+    if(gd.pct) grows.push([`Dienos priedas +${gd.pct} %`, gd.pct === 20 ? 'rutina + 5 pratimai' : 'rutina + 3 pratimai', gd.value - gd.base]);
+  }
+  ern.bonuses.filter(bn => bn.date === d).forEach(bn => grows.push([`${bn.kind === 'week' ? 'Savaitės' : 'Mėnesio'} priedas +${bn.pct} %`, bn.kind === 'week' ? 'visos savaitės suma' : 'viso mėnesio suma', bn.amount]));
+  const gtotal = grows.reduce((a,r) => a + r[2], 0);
+  $('#goldBox').innerHTML = grows.length
+    ? grows.map(r => `<div class="xprow"><span>${esc(r[0])} <small>${r[1]}</small></span><b>+${eur(r[2])}</b></div>`).join('') + `<div class="xprow total"><span>Iš viso</span><span>${eur(gtotal)}</span></div>`
+    : '<p class="hint" style="margin:0">Tą dieną gold nesurinkta.</p>';
   // last 7 days at a glance
   const days = []; for(let i = 6; i >= 0; i--){ const k = addDays(realToday(), -i); if(k >= state.start) days.push(k); }
   $('#xpWeek').innerHTML = 'Paskutinės dienos: ' + days.map(k => `<a href="#" data-xpday="${k}" style="color:var(--ink)">${k.slice(5)} – ${xpOn(k)}</a>`).join(' · ');
