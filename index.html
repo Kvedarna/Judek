@@ -45,6 +45,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .rwnext{font-size:11px;font-style:italic;color:var(--ink-soft);opacity:.75;pointer-events:none}
 .leafrow{display:flex;align-items:center;gap:3px}
 .leafrow svg{width:18px;height:14px}
+.leafrow svg.ring{margin:-8px -6px}
+.leafrow svg.s1{width:26.4px;height:26.4px}
+.leafrow svg.s2{width:30.4px;height:30.4px}
+.leafrow svg.s3{width:36px;height:36px;margin:-11px -9px}
+.leafrow svg.s4{width:51px;height:51px;margin:-18px -16px}
+.leafTitle{font-size:12px;margin-left:6px;color:#4FAF5C;font-weight:600;letter-spacing:.02em}
 .leafrow #leafDays{font-size:12.1px;line-height:23px}
 .stageinfo{position:absolute;left:8px;top:3px;font-size:12.5px;font-style:italic;line-height:1.25;opacity:.65;pointer-events:none}
 .stagepace{position:absolute;left:0;right:0;bottom:6px;text-align:center;pointer-events:none}
@@ -194,7 +200,7 @@ dialog h3{margin:0 0 10px;font-weight:normal;font-size:21px}
     <div>
       <div class="money"><small class="lbl">Gold</small> <span id="totalValue">0,00 €</span> <span class="money-today" id="todayValue">+0,00 €</span></div>
       <div class="money"><small class="lbl">XP</small> <span id="xpTotal">0</span> <span class="money-today" id="xpToday">+0</span></div>
-      <div class="money leafrow" title="Dienos be kanapių"><svg viewBox="3.2 1.9 17.6 14" aria-hidden="true"><g transform="translate(12 14) rotate(0)"><path d="M0.00,0.00 L-0.49,-0.82 L-0.66,-1.64 L-1.24,-2.46 L-1.12,-3.29 L-1.70,-4.11 L-1.34,-4.93 L-1.82,-5.75 L-1.29,-6.57 L-1.58,-7.39 L-0.99,-8.21 L-1.02,-9.04 L-0.47,-9.86 L-0.18,-10.68 L-0.00,-11.50 L0.00,-11.50 L0.00,-11.50 L0.18,-10.68 L0.47,-9.86 L1.02,-9.04 L0.99,-8.21 L1.58,-7.39 L1.29,-6.57 L1.82,-5.75 L1.34,-4.93 L1.70,-4.11 L1.12,-3.29 L1.24,-2.46 L0.66,-1.64 L0.49,-0.82 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-10.58" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-30)"><path d="M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-9.20" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(30)"><path d="M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-9.20" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-64)"><path d="M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-7.36" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(64)"><path d="M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-7.36" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(-100)"><path d="M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-4.60" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g><g transform="translate(12 14) rotate(100)"><path d="M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z" style="fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round"/><path d="M0,0 L0,-4.60" style="stroke:#14261a;stroke-width:.4;stroke-linecap:round"/></g></svg><span id="leafDays">0</span></div>
+      <div class="money leafrow" title="Dienos be kanapių"><span id="leafIcon" style="display:inline-flex"></span><span id="leafDays">0</span><span class="leafTitle" id="leafTitle"></span></div>
     </div>
     <button class="move" id="moveBtn">Judėk</button>
   </div>
@@ -510,7 +516,59 @@ function checkRewards(){
     balance -= nx.cost;
   }
 }
-const CANNABIS_AT_START = 45;   // days already clean on the first day of the programme (to be confirmed)
+
+// ---------- clean-days milestones: 3, 6, 9, 12 months → new icon + title ----------
+const LEAF_G = "<g transform=\"translate(12 14) rotate(0)\"><path d=\"M0.00,0.00 L-0.49,-0.82 L-0.66,-1.64 L-1.24,-2.46 L-1.12,-3.29 L-1.70,-4.11 L-1.34,-4.93 L-1.82,-5.75 L-1.29,-6.57 L-1.58,-7.39 L-0.99,-8.21 L-1.02,-9.04 L-0.47,-9.86 L-0.18,-10.68 L-0.00,-11.50 L0.00,-11.50 L0.00,-11.50 L0.18,-10.68 L0.47,-9.86 L1.02,-9.04 L0.99,-8.21 L1.58,-7.39 L1.29,-6.57 L1.82,-5.75 L1.34,-4.93 L1.70,-4.11 L1.12,-3.29 L1.24,-2.46 L0.66,-1.64 L0.49,-0.82 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-10.58\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(-30)\"><path d=\"M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-9.20\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(30)\"><path d=\"M0.00,0.00 L-0.44,-0.71 L-0.59,-1.43 L-1.10,-2.14 L-0.99,-2.86 L-1.51,-3.57 L-1.19,-4.29 L-1.62,-5.00 L-1.15,-5.71 L-1.40,-6.43 L-0.88,-7.14 L-0.90,-7.86 L-0.42,-8.57 L-0.16,-9.29 L-0.00,-10.00 L0.00,-10.00 L0.00,-10.00 L0.16,-9.29 L0.42,-8.57 L0.90,-7.86 L0.88,-7.14 L1.40,-6.43 L1.15,-5.71 L1.62,-5.00 L1.19,-4.29 L1.51,-3.57 L0.99,-2.86 L1.10,-2.14 L0.59,-1.43 L0.44,-0.71 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-9.20\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(-64)\"><path d=\"M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-7.36\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(64)\"><path d=\"M0.00,0.00 L-0.36,-0.57 L-0.49,-1.14 L-0.92,-1.71 L-0.83,-2.29 L-1.26,-2.86 L-0.99,-3.43 L-1.35,-4.00 L-0.96,-4.57 L-1.17,-5.14 L-0.73,-5.71 L-0.75,-6.29 L-0.35,-6.86 L-0.14,-7.43 L-0.00,-8.00 L0.00,-8.00 L0.00,-8.00 L0.14,-7.43 L0.35,-6.86 L0.75,-6.29 L0.73,-5.71 L1.17,-5.14 L0.96,-4.57 L1.35,-4.00 L0.99,-3.43 L1.26,-2.86 L0.83,-2.29 L0.92,-1.71 L0.49,-1.14 L0.36,-0.57 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-7.36\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(-100)\"><path d=\"M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-4.60\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g><g transform=\"translate(12 14) rotate(100)\"><path d=\"M0.00,0.00 L-0.27,-0.36 L-0.37,-0.71 L-0.69,-1.07 L-0.62,-1.43 L-0.94,-1.79 L-0.74,-2.14 L-1.01,-2.50 L-0.72,-2.86 L-0.88,-3.21 L-0.55,-3.57 L-0.56,-3.93 L-0.26,-4.29 L-0.10,-4.64 L-0.00,-5.00 L0.00,-5.00 L0.00,-5.00 L0.10,-4.64 L0.26,-4.29 L0.56,-3.93 L0.55,-3.57 L0.88,-3.21 L0.72,-2.86 L1.01,-2.50 L0.74,-2.14 L0.94,-1.79 L0.62,-1.43 L0.69,-1.07 L0.37,-0.71 L0.27,-0.36 Z\" style=\"fill:#4FAF5C;stroke:#1d3a22;stroke-width:.3;stroke-linejoin:round\"/><path d=\"M0,0 L0,-4.60\" style=\"stroke:#14261a;stroke-width:.4;stroke-linecap:round\"/></g>";
+const CANNABIS_TITLES = ['Atsigavęs', 'Blaivas', 'Sąmoningas', 'Laisvas'];
+function cannabisIcon(stage){
+  // cumulative: 3 mo flame-shaped glow · 6 mo + laurel wreath · 9 mo + rays · 12 mo + golden wings (free)
+  const CX = 12, CY = 8.8;
+  if(stage <= 0) return `<svg viewBox="3.2 1.9 17.6 14" aria-hidden="true">${LEAF_G}</svg>`;
+  const gold = '#D9A21B', goldL = '#F2C14E';
+  const sil = (col) => LEAF_G.replace(/fill:#[0-9A-Fa-f]{6}/g, 'fill:' + col).replace(/stroke:#[0-9A-Fa-f]{6}/g, 'stroke:none');
+  const scaled = (k, col, op) => `<g transform="translate(${CX} ${CY}) scale(${k}) translate(${-CX} ${-CY})" style="opacity:${op}">${sil(col)}</g>`;
+  let back = '', front = '';
+  // 3 months: a glow in the leaf's own shape, like flames around it
+  back += scaled(1.62, '#F2A33A', .28) + scaled(1.38, goldL, .55) + scaled(1.17, gold, .9);
+  if(stage >= 2){ // 6 months: laurel wreath — two mirrored branches of pointed laurel leaves
+    const leafP = 'M0,0 C1.3,-1.1 1.3,-3.2 0,-4.6 C-1.3,-3.2 -1.3,-1.1 0,0 Z';
+    const R = 12.4;
+    let w = `<path d="M${(CX-4.4).toFixed(2)},${(CY+11.6).toFixed(2)} A${R},${R} 0 0 1 ${(CX-9.6).toFixed(2)},${(CY-7.8).toFixed(2)} M${(CX+4.4).toFixed(2)},${(CY+11.6).toFixed(2)} A${R},${R} 0 0 0 ${(CX+9.6).toFixed(2)},${(CY-7.8).toFixed(2)}" style="fill:none;stroke:#8A6A12;stroke-width:.55"/>`;
+    for(let i = 0; i < 7; i++){
+      const t = 112 + i*19;
+      [[t, 1], [180 - t, -1]].forEach(([deg, side]) => {
+        const a = deg*Math.PI/180, x = CX + R*Math.cos(a), y = CY + R*Math.sin(a);
+        // direction going up along the branch
+        const tx = side > 0 ? -Math.sin(a) : Math.sin(a), ty = side > 0 ? Math.cos(a) : -Math.cos(a);
+        const phi = Math.atan2(tx, -ty) * 180/Math.PI;        // rotation that points the leaf (local -y) along the branch
+        [-34, 34].forEach((off, j) => {
+          const sc = 0.78 + 0.04*i;                            // leaves grow a little towards the top
+          w += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(phi + off).toFixed(1)}) scale(${sc.toFixed(2)})"><path d="${leafP}" style="fill:${j ? '#C99A1A' : gold};stroke:#7A5A0A;stroke-width:.25"/><path d="M0,-.2 L0,-4.2" style="stroke:#7A5A0A;stroke-width:.22"/></g>`;
+        });
+      });
+    }
+    // a single leaf at the top of each branch
+    [[226, 1], [-46, -1]].forEach(([deg, side]) => {
+      const a = deg*Math.PI/180, x = CX + R*Math.cos(a), y = CY + R*Math.sin(a);
+      const tx = side > 0 ? -Math.sin(a) : Math.sin(a), ty = side > 0 ? Math.cos(a) : -Math.cos(a);
+      w += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(Math.atan2(tx, -ty)*180/Math.PI).toFixed(1)})"><path d="${leafP}" style="fill:${gold};stroke:#7A5A0A;stroke-width:.25"/></g>`;
+    });
+    front += w;
+  }
+  if(stage >= 3){ // 9 months: rays
+    back = Array.from({length:16}, (_,i) => { const a = i*Math.PI/8 + Math.PI/16, r1 = 14.6, r2 = i%2 ? 16.4 : 17.6;
+      return `<line x1="${(CX+r1*Math.cos(a)).toFixed(2)}" y1="${(CY+r1*Math.sin(a)).toFixed(2)}" x2="${(CX+r2*Math.cos(a)).toFixed(2)}" y2="${(CY+r2*Math.sin(a)).toFixed(2)}" style="stroke:${goldL};stroke-width:1.2;stroke-linecap:round"/>`; }).join('') + back;
+  }
+  if(stage >= 4){ // 12 months: golden wings — free
+    const wing = (sx) => `<g transform="translate(${CX} ${CY}) scale(${sx} 1)"><path d="M10,-1 C15,-7 20,-9 25,-8 C22,-6 21,-5 22,-3.5 C19,-3.2 18,-2 18.6,-0.4 C16,-0.6 14.6,0.6 14.8,2.2 C13,1.6 11.4,1.4 10,2 Z" style="fill:${goldL};stroke:#8A6A12;stroke-width:.35"/><path d="M12,-1.6 C16,-5 20,-6.4 23,-6.2 M13,0 C15.6,-2 17.4,-2.6 19.6,-2.4" style="fill:none;stroke:#8A6A12;stroke-width:.3"/></g>`;
+    back = wing(-1) + wing(1) + back;
+  }
+  const half = stage >= 4 ? 25.5 : (stage >= 3 ? 18 : (stage >= 2 ? 15.2 : 13.2));
+  const vb = `${CX-half} ${CY-half} ${2*half} ${2*half}`;
+  return `<svg class="ring s${stage}" viewBox="${vb}" aria-hidden="true">${back}${front}${LEAF_G}</svg>`;
+}
+const CANNABIS_FIRST_DAY = '2026-10-06';
+const CANNABIS_GOALS = ['2027-01-06', '2027-04-06', '2027-07-06', '2027-10-06'];   // 3, 6, 9 and 12 months, inclusive: the next goal appears once the previous one is reached
 const previewUsed = {};
 let armedReward = null;   // reward that shows its ✕ (second tap removes it)
 const DEV_BUILD = false;   // working copy only: rewards also appear in the developer preview (the website copy sets this to false)
@@ -1436,7 +1494,13 @@ function render(){
   $('#xpTotal').textContent = xd.xp; $('#xpToday').textContent = `+${xpOn(today())}`;
   $('#totalValue').textContent = eur(total - spentGold());
   renderRewards();
-  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
+  { const n = daysBetween(CANNABIS_FIRST_DAY, today()) + 1;
+    const goals = CANNABIS_GOALS.map(g => daysBetween(CANNABIS_FIRST_DAY, g) + 1);
+    const goal = goals.find(g => n < g) || goals[goals.length-1];
+    $('#leafDays').textContent = `${n} iš ${goal}`;
+    const stage = goals.filter(g => n >= g).length;   // 0 … 4 milestones reached
+    $('#leafIcon').innerHTML = cannabisIcon(stage);
+    $('#leafTitle').textContent = stage ? CANNABIS_TITLES[stage-1] : ''; }
   $('#todayValue').textContent = `+${eur(todayV)}`;
   const day = Math.max(1, daysBetween(state.start, t) + 1);
   const all = Math.max(1, daysBetween(state.start, state.end) + 1);
@@ -1447,7 +1511,13 @@ function render(){
   drawWordLine(m.L);
   renderRewards();
   renderFx();
-  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
+  { const n = daysBetween(CANNABIS_FIRST_DAY, today()) + 1;
+    const goals = CANNABIS_GOALS.map(g => daysBetween(CANNABIS_FIRST_DAY, g) + 1);
+    const goal = goals.find(g => n < g) || goals[goals.length-1];
+    $('#leafDays').textContent = `${n} iš ${goal}`;
+    const stage = goals.filter(g => n >= g).length;   // 0 … 4 milestones reached
+    $('#leafIcon').innerHTML = cannabisIcon(stage);
+    $('#leafTitle').textContent = stage ? CANNABIS_TITLES[stage-1] : ''; }
 
   if(preview === null && !devPreview && VIEW_DATE === null) $('#progress').value = 100;   // resting on today
   else if(preview === null && devPreview) $('#progress').value = Math.round(m.real*100);
@@ -2086,7 +2156,13 @@ $('#rewards').addEventListener('click', e => {
   const b = e.target.closest('[data-rwk]'); if(!b) return;
   armedReward = armedReward === b.dataset.rwk ? null : b.dataset.rwk;   // first tap shows ✕, tapping the name again hides it
   renderRewards();
-  $('#leafDays').textContent = `${CANNABIS_AT_START + Math.max(0, daysBetween(state.start, today()))}`;
+  { const n = daysBetween(CANNABIS_FIRST_DAY, today()) + 1;
+    const goals = CANNABIS_GOALS.map(g => daysBetween(CANNABIS_FIRST_DAY, g) + 1);
+    const goal = goals.find(g => n < g) || goals[goals.length-1];
+    $('#leafDays').textContent = `${n} iš ${goal}`;
+    const stage = goals.filter(g => n >= g).length;   // 0 … 4 milestones reached
+    $('#leafIcon').innerHTML = cannabisIcon(stage);
+    $('#leafTitle').textContent = stage ? CANNABIS_TITLES[stage-1] : ''; }
 });
 
 
